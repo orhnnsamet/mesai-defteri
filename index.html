@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesai Defteri — Aylık Mesai Takibi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        anthraciteBg: '#161618',
+                        anthraciteCard: '#202023',
+                        anthraciteInput: '#141416',
+                        anthraciteBorder: '#2e2e32',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+        body {
+            background-color: #161618;
+            color: #f4f4f6;
+        }
+        input[type="date"],
+        input[type="time"] {
+            color-scheme: dark;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            opacity: 0.75;
+            cursor: pointer;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-anthraciteBg text-[#f4f4f6] font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Bildirim Kutusu (Toast) -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Üst Başlık Çubuğu -->
+    <header class="border-b border-anthraciteBorder bg-anthraciteBg/95 backdrop-blur-md sticky top-0 z-20">
+        <div class="max-w-xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-anthraciteCard border border-anthraciteBorder flex items-center justify-center text-emerald-400 shadow-sm shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <h1 class="text-base font-bold tracking-tight leading-none text-[#f4f4f6] truncate">Mesai Defteri</h1>
+                    <p class="text-[11px] text-[#9ca3af] mt-1 truncate flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+                        Otomatik Yerel Kayıt Aktif
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana İçerik Alanı (Doğrudan Açılır) -->
+    <main class="flex-1 max-w-xl w-full mx-auto px-4 py-5 space-y-4">
+
+        <!-- 1. Aylık Dönem & "Bu Ayki Toplam Mesai Saati" Kartı -->
+        <section id="summaryCard" class="bg-anthraciteCard border border-anthraciteBorder rounded-2xl p-5 shadow-md space-y-4 transition-colors duration-200">
+            <!-- Dönem Seçici (Sadece Ay Adı ve Önceki/Sonraki Okları) -->
+            <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-anthraciteBorder">
+                <button type="button" id="prevMonthBtn" title="Önceki Ay" aria-label="Önceki Ay"
+                    class="p-2 rounded-xl bg-anthraciteInput hover:bg-zinc-800 border border-anthraciteBorder text-zinc-300 transition shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+
+                <div class="text-center min-w-0">
+                    <span id="periodMonthLabel" class="text-sm sm:text-base font-bold text-[#f4f4f6] tracking-wide">Aralık 2026</span>
+                </div>
+
+                <button type="button" id="nextMonthBtn" title="Sonraki Ay" aria-label="Sonraki Ay"
+                    class="p-2 rounded-xl bg-anthraciteInput hover:bg-zinc-800 border border-anthraciteBorder text-zinc-300 transition shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+
+            <!-- Büyük Özet Satırı: Bu Ayki Toplam Mesai Saati & Gün Sayısı -->
+            <div class="flex items-center justify-between gap-4">
+                <div>
+                    <span class="block text-xs font-medium text-[#9ca3af] mb-1">Bu ayki toplam mesai saatiniz</span>
+                    <div id="summaryTotalHours" class="text-2xl sm:text-3xl font-bold text-rose-400 tabular-nums tracking-tight">
+                        0 sa 00 dk
+                    </div>
+                </div>
+
+                <div class="text-right bg-anthraciteInput border border-anthraciteBorder rounded-xl px-4 py-2.5 shrink-0">
+                    <span class="block text-[11px] font-medium text-[#9ca3af]">Çalışılan Gün</span>
+                    <span id="summaryDays" class="text-base sm:text-lg font-bold text-[#f4f4f6] tabular-nums">0 gün</span>
+                </div>
+            </div>
+
+            <!-- 160 Saat Hedef Durum Mesajı -->
+            <div id="targetStatusMessage" class="text-xs font-medium text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-xl px-3.5 py-2.5">
+                Aylık 160 saat hedefine 160 sa 00 dk kaldı.
+            </div>
+        </section>
+
+        <!-- 2. Günlük Mesai Ekleme / Düzenleme Formu -->
+        <section class="bg-anthraciteCard border border-anthraciteBorder rounded-2xl p-5 shadow-md">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="formTitle" class="text-xs font-semibold uppercase tracking-wider text-[#9ca3af]">Günlük Mesai Ekle</h2>
+                <button type="button" id="cancelEditBtn" class="hidden text-xs font-semibold text-rose-400 hover:text-rose-300 transition">
+                    Düzenlemeyi İptal Et
+                </button>
+            </div>
+
+            <form id="shiftForm" class="space-y-4">
+                <input type="hidden" id="editingEntryId" value="">
+
+                <!-- Tarih & Hızlı Vardiya Şablonları -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div class="flex-1">
+                        <label for="shiftDate" class="block text-xs font-medium text-[#9ca3af] mb-1.5">Tarih</label>
+                        <input type="date" id="shiftDate" required
+                            class="w-full px-3.5 py-2.5 bg-anthraciteInput border border-anthraciteBorder rounded-xl text-sm font-medium text-[#f4f4f6] focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/70 transition">
+                    </div>
+                    <div>
+                        <span class="block text-[11px] font-medium text-[#9ca3af] mb-1.5">Hızlı Saat</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-start="10:30" data-end="18:30"
+                                class="quick-pill px-3 py-2.5 rounded-xl text-xs font-semibold bg-anthraciteInput hover:bg-zinc-800 text-zinc-200 hover:text-emerald-400 border border-anthraciteBorder transition">
+                                10:30 - 18:30
+                            </button>
+                            <button type="button" data-start="18:30" data-end="02:30"
+                                class="quick-pill px-3 py-2.5 rounded-xl text-xs font-semibold bg-anthraciteInput hover:bg-zinc-800 text-zinc-200 hover:text-emerald-400 border border-anthraciteBorder transition">
+                                18:30 - 02:30
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Başlangıç & Bitiş Saatleri -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="startTime" class="block text-xs font-medium text-[#9ca3af] mb-1.5">Başlangıç Saati</label>
+                        <input type="time" id="startTime" value="10:30" required
+                            class="w-full px-3.5 py-2.5 bg-anthraciteInput border border-anthraciteBorder rounded-xl text-base font-semibold text-[#f4f4f6] focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/70 transition">
+                    </div>
+                    <div>
+                        <label for="endTime" class="block text-xs font-medium text-[#9ca3af] mb-1.5">Bitiş Saati</label>
+                        <input type="time" id="endTime" value="18:30" required
+                            class="w-full px-3.5 py-2.5 bg-anthraciteInput border border-anthraciteBorder rounded-xl text-base font-semibold text-[#f4f4f6] focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/70 transition">
+                    </div>
+                </div>
+
+                <!-- Canlı Süre Önizlemesi & Kaydet Butonu -->
+                <div class="pt-1 flex items-center justify-between gap-3">
+                    <div class="px-3.5 py-2 rounded-xl bg-anthraciteInput border border-anthraciteBorder flex items-center gap-2">
+                        <span class="text-xs text-[#9ca3af]">Günlük Süre:</span>
+                        <span id="liveDurationPreview" class="text-sm font-bold text-emerald-400 tabular-nums">8 sa 00 dk</span>
+                    </div>
+
+                    <button type="submit" id="saveShiftBtn"
+                        class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition shrink-0">
+                        Kaydet
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 3. Düzenli Mesai Kayıt Listesi -->
+        <section class="bg-anthraciteCard border border-anthraciteBorder rounded-2xl overflow-hidden shadow-md">
+            <div class="px-5 py-3.5 border-b border-anthraciteBorder flex items-center justify-between gap-2">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-[#9ca3af]">Mesai Listesi</h2>
+                <span id="ledgerCountBadge" class="text-xs font-medium text-[#9ca3af]">0 kayıt</span>
+            </div>
+
+            <!-- Kayıt Satırları -->
+            <div id="ledgerList" class="divide-y divide-anthraciteBorder">
+                <!-- JS ile doldurulur -->
+            </div>
+
+            <!-- Boş Durum Görünümü -->
+            <div id="emptyState" class="py-12 px-4 text-center">
+                <p class="text-sm font-medium text-zinc-300">Bu dönem için kayıtlı mesai bulunmuyor.</p>
+                <p class="text-xs text-[#9ca3af] mt-1">Yukarıdan tarih ve saat seçerek mesai kaydınızı ekleyebilirsiniz.</p>
+            </div>
+
+            <!-- Alt Kopyalama Çubuğu -->
+            <div id="ledgerFooter" class="hidden px-5 py-3.5 bg-anthraciteInput/60 border-t border-anthraciteBorder flex items-center justify-between gap-3">
+                <span class="text-[11px] text-[#9ca3af]">Tüm kayıtlar tarayıcıda saklanır</span>
+                <button type="button" id="copyListBtn"
+                    class="px-4 py-2 rounded-xl text-xs font-semibold bg-anthraciteInput hover:bg-zinc-800 border border-anthraciteBorder text-zinc-200 transition flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    Listeyi Kopyala
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        (function () {
+            // Sabitler & Depolama Anahtarları
+            const PRIMARY_STORAGE_KEY = 'mesai_defteri_kayitlar_v1';
+            const BACKUP_STORAGE_KEY = 'mesai_defteri_yedek_v1';
+            const TARGET_MINUTES = 160 * 60; // 160 saat aylık hedef (9600 dakika)
+            const ORANGE_THRESHOLD_MINUTES = 60 * 60; // 60 saat turuncu geçiş eşiği (3600 dakika)
+            const TR_DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+            const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+            // Uygulama Durumu
+            let entries = [];
+            let currentMonthValue = '';
+
+            // DOM Elementleri
+            const summaryCard = document.getElementById('summaryCard');
+            const periodMonthLabel = document.getElementById('periodMonthLabel');
+            const prevMonthBtn = document.getElementById('prevMonthBtn');
+            const nextMonthBtn = document.getElementById('nextMonthBtn');
+            const summaryTotalHours = document.getElementById('summaryTotalHours');
+            const summaryDays = document.getElementById('summaryDays');
+            const targetStatusMessage = document.getElementById('targetStatusMessage');
+
+            const formTitle = document.getElementById('formTitle');
+            const cancelEditBtn = document.getElementById('cancelEditBtn');
+            const editingEntryIdInput = document.getElementById('editingEntryId');
+            const shiftForm = document.getElementById('shiftForm');
+            const shiftDateInput = document.getElementById('shiftDate');
+            const startTimeInput = document.getElementById('startTime');
+            const endTimeInput = document.getElementById('endTime');
+            const liveDurationPreview = document.getElementById('liveDurationPreview');
+            const saveShiftBtn = document.getElementById('saveShiftBtn');
+
+            const ledgerCountBadge = document.getElementById('ledgerCountBadge');
+            const ledgerList = document.getElementById('ledgerList');
+            const emptyState = document.getElementById('emptyState');
+            const ledgerFooter = document.getElementById('ledgerFooter');
+            const copyListBtn = document.getElementById('copyListBtn');
+
+            // Çift Katmanlı Kalıcı Yükleme (Ana + Yedek Anahtar)
+            function loadEntries() {
+                try {
+                    const rawPrimary = localStorage.getItem(PRIMARY_STORAGE_KEY);
+                    if (rawPrimary) {
+                        const parsed = JSON.parse(rawPrimary);
+                        if (Array.isArray(parsed)) return parsed;
+                    }
+                    const rawBackup = localStorage.getItem(BACKUP_STORAGE_KEY);
+                    if (rawBackup) {
+                        const parsedBackup = JSON.parse(rawBackup);
+                        if (Array.isArray(parsedBackup)) {
+                            localStorage.setItem(PRIMARY_STORAGE_KEY, rawBackup);
+                            return parsedBackup;
+                        }
+                    }
+                } catch (err) {
+                    console.error('Veri okuma hatası:', err);
+                }
+                return [];
+            }
+
+            // Çift Katmanlı Kalıcı Kaydetme
+            function persistEntries() {
+                try {
+                    const serialized = JSON.stringify(entries);
+                    localStorage.setItem(PRIMARY_STORAGE_KEY, serialized);
+                    localStorage.setItem(BACKUP_STORAGE_KEY, serialized);
+                } catch (err) {
+                    console.error('Veri kaydetme hatası:', err);
+                    showToast('Tarayıcı hafızasına yazılırken bir sorun oluştu.');
+                }
+            }
+
+            // Benzersiz ID Üretici
+            function generateId() {
+                return 'ms_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 7);
+            }
+
+            // Başlangıç Tarihlerini Ayarla
+            function initDates() {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+
+                shiftDateInput.value = `${yyyy}-${mm}-${dd}`;
+                currentMonthValue = `${yyyy}-${mm}`;
+                updateLivePreview();
+            }
+
+            // Seçili Ay Etiketini Biçimlendir (Örn: Aralık 2026)
+            function formatMonthLabel(yyyyMm) {
+                const [yearStr, monthStr] = yyyyMm.split('-');
+                const year = Number(yearStr);
+                const month = Number(monthStr);
+                if (!year || !month) return yyyyMm;
+                return `${TR_MONTHS[month - 1]} ${year}`;
+            }
+
+            // Süre Hesaplama (Gece yarısını geçen vardiyalar dahil: örn. 18:30 - 02:30 -> 480 dk)
+            function calculateMinutes(startStr, endStr) {
+                const [sh, sm] = startStr.split(':').map(Number);
+                const [eh, em] = endStr.split(':').map(Number);
+
+                const startMins = sh * 60 + sm;
+                let endMins = eh * 60 + em;
+
+                if (endMins <= startMins) {
+                    endMins += 24 * 60;
+                }
+                return endMins - startMins;
+            }
+
+            function formatDuration(totalMins) {
+                const hours = Math.floor(totalMins / 60);
+                const mins = totalMins % 60;
+                return `${hours} sa ${String(mins).padStart(2, '0')} dk`;
+            }
+
+            // Özet Kartı İçin Doğal Saat Formatı (Örn: "140 saat" veya "159 saat 30 dk")
+            function formatSummaryDuration(totalMins) {
+                const hours = Math.floor(totalMins / 60);
+                const mins = totalMins % 60;
+                if (mins === 0) {
+                    return `${hours} saat`;
+                }
+                return `${hours} saat ${mins} dk`;
+            }
+
+            function updateLivePreview() {
+                if (!startTimeInput.value || !endTimeInput.value) return;
+                const mins = calculateMinutes(startTimeInput.value, endTimeInput.value);
+                liveDurationPreview.textContent = formatDuration(mins);
+            }
+
+            startTimeInput.addEventListener('input', updateLivePreview);
+            endTimeInput.addEventListener('input', updateLivePreview);
+
+            // Hızlı Saat Şablonları
+            document.querySelectorAll('.quick-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    startTimeInput.value = btn.dataset.start;
+                    endTimeInput.value = btn.dataset.end;
+                    updateLivePreview();
+                });
+            });
+
+            // Düzenleme Modunu Sıfırla
+            function resetEditMode() {
+                editingEntryIdInput.value = '';
+                formTitle.textContent = 'Günlük Mesai Ekle';
+                saveShiftBtn.textContent = 'Kaydet';
+                cancelEditBtn.classList.add('hidden');
+            }
+
+            cancelEditBtn.addEventListener('click', () => {
+                resetEditMode();
+                showToast('Düzenleme iptal edildi.');
+            });
+
+            // Mesai Kaydet veya Güncelle
+            shiftForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const date = shiftDateInput.value;
+                const startTime = startTimeInput.value;
+                const endTime = endTimeInput.value;
+                const editingId = editingEntryIdInput.value;
+
+                if (!date || !startTime || !endTime) return;
+
+                const durationMins = calculateMinutes(startTime, endTime);
+                if (durationMins <= 0) {
+                    showToast('Lütfen geçerli bir saat aralığı seçin.');
+                    return;
+                }
+
+                if (editingId) {
+                    const idx = entries.findIndex(item => item.id === editingId);
+                    if (idx !== -1) {
+                        entries[idx] = {
+                            ...entries[idx],
+                            date,
+                            startTime,
+                            endTime,
+                            durationMins,
+                            updatedAt: Date.now()
+                        };
+                        showToast(`Kayıt güncellendi (${formatDuration(durationMins)})`);
+                    }
+                    resetEditMode();
+                } else {
+                    entries.push({
+                        id: generateId(),
+                        date,
+                        startTime,
+                        endTime,
+                        durationMins,
+                        createdAt: Date.now()
+                    });
+                    showToast(`Mesai kaydedildi (${formatDuration(durationMins)})`);
+                }
+
+                persistEntries();
+
+                // Eklenen kaydın ayına otomatik odaklan
+                const entryMonth = date.substring(0, 7);
+                if (currentMonthValue !== entryMonth) {
+                    currentMonthValue = entryMonth;
+                }
+
+                renderLedger();
+            });
+
+            // Önceki / Sonraki Ay Geçişi
+            function changeMonth(delta) {
+                const [y, m] = currentMonthValue.split('-').map(Number);
+                if (!y || !m) return;
+                const d = new Date(y, m - 1 + delta, 1);
+                const nextY = d.getFullYear();
+                const nextM = String(d.getMonth() + 1).padStart(2, '0');
+                currentMonthValue = `${nextY}-${nextM}`;
+                renderLedger();
+            }
+
+            prevMonthBtn.addEventListener('click', () => changeMonth(-1));
+            nextMonthBtn.addEventListener('click', () => changeMonth(1));
+
+            // 160 Saat Hedefine Göre 3 Aşamalı Renk ve Durum Güncellemesi
+            function updateTargetAppearance(totalMins) {
+                // Önceki durum sınıflarını temizle
+                summaryCard.classList.remove(
+                    'border-rose-500/40',
+                    'border-amber-500/40',
+                    'border-emerald-500/40',
+                    'border-anthraciteBorder'
+                );
+                summaryTotalHours.classList.remove('text-rose-400', 'text-amber-400', 'text-emerald-400');
+                targetStatusMessage.classList.remove(
+                    'text-rose-300', 'bg-rose-500/10', 'border-rose-500/25',
+                    'text-amber-300', 'bg-amber-500/10', 'border-amber-500/25',
+                    'text-emerald-300', 'bg-emerald-500/10', 'border-emerald-500/25'
+                );
+
+                if (totalMins >= TARGET_MINUTES) {
+                    // 160 saat ve üzeri -> Yeşil + Tebrik mesajı
+                    summaryCard.classList.add('border-emerald-500/40');
+                    summaryTotalHours.classList.add('text-emerald-400');
+                    targetStatusMessage.classList.add('text-emerald-300', 'bg-emerald-500/10', 'border-emerald-500/25');
+                    targetStatusMessage.textContent = 'Tebrikler, aylık 160 saatinizi doldurdunuz!';
+                } else if (totalMins >= ORANGE_THRESHOLD_MINUTES) {
+                    // 60 - 160 saat arası -> Turuncu
+                    const remainingMins = TARGET_MINUTES - totalMins;
+                    summaryCard.classList.add('border-amber-500/40');
+                    summaryTotalHours.classList.add('text-amber-400');
+                    targetStatusMessage.classList.add('text-amber-300', 'bg-amber-500/10', 'border-amber-500/25');
+                    targetStatusMessage.textContent = `160 saat hedefine ${formatDuration(remainingMins)} kaldı.`;
+                } else {
+                    // 0 - 60 saat arası -> Kırmızı
+                    const remainingMins = TARGET_MINUTES - totalMins;
+                    summaryCard.classList.add('border-rose-500/40');
+                    summaryTotalHours.classList.add('text-rose-400');
+                    targetStatusMessage.classList.add('text-rose-300', 'bg-rose-500/10', 'border-rose-500/25');
+                    targetStatusMessage.textContent = `160 saat hedefine ${formatDuration(remainingMins)} kaldı.`;
+                }
+            }
+
+            // Aylık Özeti ve Düzenli Listeyi Çiz
+            function renderLedger() {
+                const selectedMonth = currentMonthValue;
+                periodMonthLabel.textContent = formatMonthLabel(selectedMonth);
+
+                // Seçili aya ait kayıtları kronolojik tarihe göre sırala (01 -> 31)
+                const filtered = entries
+                    .filter(item => item.date && item.date.startsWith(selectedMonth))
+                    .sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || 0) - (b.createdAt || 0));
+
+                const totalMins = filtered.reduce((acc, item) => acc + (Number(item.durationMins) || 0), 0);
+                const uniqueDaysCount = new Set(filtered.map(item => item.date)).size;
+
+                summaryTotalHours.textContent = formatDuration(totalMins);
+                summaryDays.textContent = `${uniqueDaysCount} gün`;
+                ledgerCountBadge.textContent = `${filtered.length} kayıt`;
+                updateTargetAppearance(totalMins);
+
+                ledgerList.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    ledgerFooter.classList.add('hidden');
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                ledgerFooter.classList.remove('hidden');
+
+                filtered.forEach(item => {
+                    const dateObj = new Date(item.date + 'T00:00:00');
+                    const dd = String(dateObj.getDate()).padStart(2, '0');
+                    const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+                    const yyyy = dateObj.getFullYear();
+                    const dayName = TR_DAYS[dateObj.getDay()];
+
+                    const row = document.createElement('div');
+                    row.className = 'px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-anthraciteInput/60 transition animate-fade-in';
+
+                    row.innerHTML = `
+                        <div class="min-w-0">
+                            <div class="text-sm font-semibold text-[#f4f4f6] flex items-center gap-2 flex-wrap">
+                                <span class="tabular-nums">${dd}.${mm}.${yyyy}</span>
+                                <span class="text-xs font-medium text-[#9ca3af]">• ${dayName}</span>
+                            </div>
+                            <div class="text-xs text-[#9ca3af] mt-0.5 font-medium tabular-nums">
+                                ${item.startTime} - ${item.endTime}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                            <span class="px-2.5 py-1 rounded-lg bg-anthraciteInput border border-anthraciteBorder text-xs sm:text-sm font-bold text-emerald-400 tabular-nums">
+                                ${formatDuration(item.durationMins)}
+                            </span>
+
+                            <button type="button" data-id="${item.id}" aria-label="Kaydı Düzenle" title="Düzenle"
+                                class="edit-btn p-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                            </button>
+
+                            <button type="button" data-id="${item.id}" aria-label="Kaydı Sil" title="Sil"
+                                class="delete-btn p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                            </button>
+                        </div>
+                    `;
+
+                    ledgerList.appendChild(row);
+                });
+
+                // Düzenle Butonları
+                document.querySelectorAll('.edit-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = entries.find(x => x.id === btn.dataset.id);
+                        if (!target) return;
+
+                        editingEntryIdInput.value = target.id;
+                        shiftDateInput.value = target.date;
+                        startTimeInput.value = target.startTime;
+                        endTimeInput.value = target.endTime;
+                        updateLivePreview();
+
+                        formTitle.textContent = 'Mesai Kaydını Düzenle';
+                        saveShiftBtn.textContent = 'Güncelle';
+                        cancelEditBtn.classList.remove('hidden');
+
+                        shiftForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                });
+
+                // Sil Butonları
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.dataset.id;
+                        if (editingEntryIdInput.value === id) {
+                            resetEditMode();
+                        }
+                        entries = entries.filter(item => item.id !== id);
+                        persistEntries();
+                        renderLedger();
+                        showToast('Kayıt silindi.');
+                    });
+                });
+            }
+
+            // Aylık Özeti Metin Olarak Panoya Kopyala
+            copyListBtn.addEventListener('click', () => {
+                const selectedMonth = currentMonthValue;
+                const monthTitle = formatMonthLabel(selectedMonth);
+                const filtered = entries
+                    .filter(item => item.date && item.date.startsWith(selectedMonth))
+                    .sort((a, b) => a.date.localeCompare(b.date));
+
+                if (filtered.length === 0) return;
+
+                const lines = filtered.map(item => {
+                    const dateObj = new Date(item.date + 'T00:00:00');
+                    const dd = String(dateObj.getDate()).padStart(2, '0');
+                    const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+                    const yyyy = dateObj.getFullYear();
+                    const dayName = TR_DAYS[dateObj.getDay()];
+                    return `${dd}.${mm}.${yyyy} (${dayName}) | ${item.startTime} - ${item.endTime} → ${formatDuration(item.durationMins)}`;
+                });
+
+                const totalMins = filtered.reduce((acc, item) => acc + (Number(item.durationMins) || 0), 0);
+                const uniqueDaysCount = new Set(filtered.map(item => item.date)).size;
+                const statusLine = totalMins >= TARGET_MINUTES
+                    ? '\nTebrikler, aylık 160 saatinizi doldurdunuz!'
+                    : '';
+
+                const reportText =
+                    `📋 Mesai Defteri (${monthTitle})\n` +
+                    lines.join('\n') +
+                    `\n\nÇalışılan Gün: ${uniqueDaysCount} gün` +
+                    `\nBu ayki toplam mesai saatiniz: ${formatDuration(totalMins)}` +
+                    statusLine;
+
+                const textArea = document.createElement('textarea');
+                textArea.value = reportText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Aylık mesai listesi panoya kopyalandı.');
+                } catch (err) {
+                    showToast('Kopyalama başarısız oldu.');
+                }
+                document.body.removeChild(textArea);
+            });
+
+            // Bildirim Mesajı (Toast)
+            function showToast(text) {
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = 'bg-anthraciteCard text-[#f4f4f6] border border-anthraciteBorder px-4 py-2.5 rounded-xl shadow-xl text-xs font-medium animate-fade-in pointer-events-auto';
+                toast.textContent = text;
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.25s ease';
+                    setTimeout(() => toast.remove(), 250);
+                }, 2200);
+            }
+
+            // Uygulamayı Başlat
+            entries = loadEntries();
+            initDates();
+            renderLedger();
+        })();
+    </script>
+</body>
+</html>

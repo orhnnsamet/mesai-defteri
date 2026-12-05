@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mesai Defteri</title>
+  <link rel="icon" type="image/png" href="favicon.png.png?v=2" />
+  <link rel="apple-touch-icon" href="favicon.png.png?v=2" />
   <style>
     :root {
       --bg-main: #141416;
@@ -24,7 +26,6 @@
       --success: #22c55e;
       --success-bg: rgba(34, 197, 94, 0.14);
       --success-border: rgba(34, 197, 94, 0.35);
-      color-scheme: dark;
     }
 
     * {
@@ -39,6 +40,7 @@
       color: var(--text-main);
       line-height: 1.5;
       padding: 20px 14px 48px;
+      color-scheme: dark;
     }
 
     .container {
@@ -49,12 +51,11 @@
     .header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       margin-bottom: 18px;
     }
 
     .header h1 {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -86,7 +87,7 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -382,12 +383,10 @@
 </head>
 <body>
   <div class="container">
-    <!-- Üst Başlık -->
     <div class="header">
       <h1>Mesai Defteri</h1>
     </div>
 
-    <!-- Aylık Dönem Seçici & Özet Kartı -->
     <div class="card">
       <div class="month-bar">
         <button type="button" class="nav-btn" id="prevMonthBtn" title="Önceki Ay">‹</button>
@@ -410,7 +409,6 @@
       </div>
     </div>
 
-    <!-- Günlük Mesai Ekleme / Düzenleme Kartı -->
     <div class="card">
       <div class="section-title" id="formTitle">Günlük Mesai Ekle</div>
 
@@ -447,7 +445,6 @@
       </form>
     </div>
 
-    <!-- Aylık Mesai Listesi (Üstteki Ay Seçici ile Tam Entegre) -->
     <div class="card">
       <div class="list-header">
         <div class="section-title" style="margin-bottom: 0;">Mesai Listesi</div>
@@ -489,7 +486,13 @@
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
 
-    // 30 dakikalık aralıklarla saat seçeneklerini doldur (00:00 - 23:30)
+    function getLocalTodayISO() {
+      const y = today.getFullYear();
+      const m = String(today.getMonth() + 1).padStart(2, "0");
+      const d = String(today.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
     function populateHalfHourOptions() {
       const options = [];
       for (let h = 0; h < 24; h++) {
@@ -499,23 +502,11 @@
           options.push(`${hh}:${mm}`);
         }
       }
-      startSelect.innerHTML = options.map(t => `<option value="${t}">${t}</option>`).join("");
-      endSelect.innerHTML = options.map(t => `<option value="${t}">${t}</option>`).join("");
+      const html = options.map(t => `<option value="${t}">${t}</option>`).join("");
+      startSelect.innerHTML = html;
+      endSelect.innerHTML = html;
       startSelect.value = "10:30";
       endSelect.value = "18:30";
-    }
-
-    // Seçili aya göre tarih giriş kutusunu senkronize et
-    function syncDateInputToMonth() {
-      if (editingId) return;
-      const now = new Date();
-      const mm = String(currentMonth + 1).padStart(2, "0");
-      if (currentYear === now.getFullYear() && currentMonth === now.getMonth()) {
-        const dd = String(now.getDate()).padStart(2, "0");
-        dateInput.value = `${currentYear}-${mm}-${dd}`;
-      } else {
-        dateInput.value = `${currentYear}-${mm}-01`;
-      }
     }
 
     function loadEntries() {
@@ -530,11 +521,7 @@
     }
 
     function saveEntries() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-      } catch (err) {
-        console.error("Kayıt hatası:", err);
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
     }
 
     function timeToHalfHours(timeStr) {
@@ -543,7 +530,6 @@
       return roundedHalfHours * 0.5;
     }
 
-    // Gece yarısını geçen vardiyalar dahil toplam saati hesapla
     function calcHours(startStr, endStr) {
       let startH = timeToHalfHours(startStr);
       let endH = timeToHalfHours(endStr);
@@ -568,17 +554,12 @@
       dailyDurationText.textContent = formatHours(hrs);
     }
 
-    // Seçili ayın 1'inden son gününe kadar olan kayıtları ve özeti güncelle
     function renderAll() {
       monthTitleEl.textContent = `${TR_MONTHS[currentMonth]} ${currentYear}`;
 
-      const mm = String(currentMonth + 1).padStart(2, "0");
-      const lastDay = String(new Date(currentYear, currentMonth + 1, 0).getDate()).padStart(2, "0");
-      const monthStart = `${currentYear}-${mm}-01`;
-      const monthEnd = `${currentYear}-${mm}-${lastDay}`;
-
+      const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-`;
       const monthEntries = entries
-        .filter(item => item.date && item.date >= monthStart && item.date <= monthEnd)
+        .filter(item => item.date && item.date.startsWith(prefix))
         .sort((a, b) => a.date.localeCompare(b.date));
 
       const totalHours = Math.round(
@@ -610,7 +591,7 @@
       entryCountText.textContent = `${monthEntries.length} kayıt`;
 
       if (monthEntries.length === 0) {
-        entryListEl.innerHTML = `<div class="empty-state">Bu ay için henüz mesai kaydı girilmemiş.</div>`;
+        entryListEl.innerHTML = `<div class="empty-state">${TR_MONTHS[currentMonth]} ${currentYear} için henüz mesai kaydı girilmemiş.</div>`;
         return;
       }
 
@@ -661,7 +642,6 @@
       cancelEditBtn.style.display = "none";
       startSelect.value = "10:30";
       endSelect.value = "18:30";
-      syncDateInputToMonth();
       updateDailyPreview();
     }
 
@@ -723,7 +703,6 @@
         currentMonth = 11;
         currentYear--;
       }
-      syncDateInputToMonth();
       renderAll();
     });
 
@@ -733,12 +712,11 @@
         currentMonth = 0;
         currentYear++;
       }
-      syncDateInputToMonth();
       renderAll();
     });
 
     populateHalfHourOptions();
-    syncDateInputToMonth();
+    dateInput.value = getLocalTodayISO();
     updateDailyPreview();
     renderAll();
   </script>

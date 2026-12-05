@@ -868,8 +868,8 @@
       <div class="profile-section">
         <div class="profile-section-title">Kullanıcı Adı Değiştir</div>
         <div class="field">
-          <label for="profileNewUsername">Yeni Kullanıcı Adı</label>
-          <input type="text" id="profileNewUsername" name="md_new_user" placeholder="Yeni kullanıcı adınız" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
+          <label for="profileNewUsername">Mevcut Kullanıcı Adınız</label>
+          <input type="text" id="profileNewUsername" name="md_new_user" placeholder="Mevcut kullanıcı adınız" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
         </div>
         <div class="field">
           <label for="profileUsernamePass">Mevcut Şifreniz</label>
@@ -992,6 +992,39 @@
     const profileConfirmPass = document.getElementById("profileConfirmPass");
     const savePasswordBtn = document.getElementById("savePasswordBtn");
 
+    function getStoredPassKey(uid) {
+      return `md_cached_p_${uid}`;
+    }
+
+    function saveCachedPass(uid, pass) {
+      if (!uid || !pass) return;
+      try {
+        const bytes = new TextEncoder().encode(pass);
+        const bin = Array.from(bytes, b => String.fromCharCode(b)).join("");
+        localStorage.setItem(getStoredPassKey(uid), btoa(bin));
+      } catch {}
+    }
+
+    function loadCachedPass(uid) {
+      if (!uid) return "";
+      try {
+        const raw = localStorage.getItem(getStoredPassKey(uid));
+        if (!raw) return "";
+        const bin = atob(raw);
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+      } catch {
+        return "";
+      }
+    }
+
+    function clearCachedPass(uid) {
+      if (!uid) return;
+      try {
+        localStorage.removeItem(getStoredPassKey(uid));
+      } catch {}
+    }
+
     function updateLiveDateTime() {
       const now = new Date();
       const dd = String(now.getDate()).padStart(2, "0");
@@ -1085,9 +1118,10 @@
 
     function openProfileModal() {
       clearProfileMsg();
+      const savedPass = currentUser ? loadCachedPass(currentUser.uid) : "";
       profileNewUsername.value = currentDisplayName;
-      profileUsernamePass.value = "";
-      profileCurrentPass.value = "";
+      profileUsernamePass.value = savedPass;
+      profileCurrentPass.value = savedPass;
       profileNewPass.value = "";
       profileConfirmPass.value = "";
       renderProfileUI();
@@ -1220,6 +1254,7 @@
       try {
         const credential = EmailAuthProvider.credential(currentUser.email, curPass);
         await reauthenticateWithCredential(currentUser, credential);
+        saveCachedPass(currentUser.uid, curPass);
 
         const newInternalEmail = usernameToInternalEmail(newName);
         if (newInternalEmail !== currentUser.email) {
@@ -1233,7 +1268,8 @@
         }, { merge: true });
 
         currentDisplayName = newName;
-        profileUsernamePass.value = "";
+        profileUsernamePass.value = curPass;
+        profileCurrentPass.value = curPass;
         renderProfileUI();
         showProfileMsg("Kullanıcı adınız güncellendi. Bundan sonra yeni kullanıcı adınızla giriş yapabilirsiniz.", "success");
       } catch (err) {
@@ -1282,8 +1318,10 @@
         const credential = EmailAuthProvider.credential(currentUser.email, curPass);
         await reauthenticateWithCredential(currentUser, credential);
         await updatePassword(currentUser, newPass);
+        saveCachedPass(currentUser.uid, newPass);
 
-        profileCurrentPass.value = "";
+        profileUsernamePass.value = newPass;
+        profileCurrentPass.value = newPass;
         profileNewPass.value = "";
         profileConfirmPass.value = "";
         showProfileMsg("Şifreniz başarıyla değiştirildi.", "success");
@@ -1386,6 +1424,7 @@
         if (authMode === "register") {
           pendingDisplayName = rawName;
           const cred = await createUserWithEmailAndPassword(auth, internalEmail, rawPass);
+          saveCachedPass(cred.user.uid, rawPass);
           await updateProfile(cred.user, { displayName: rawName });
           currentDisplayName = rawName;
           renderProfileUI();
@@ -1395,7 +1434,8 @@
           }, { merge: true });
         } else {
           pendingDisplayName = rawName;
-          await signInWithEmailAndPassword(auth, internalEmail, rawPass);
+          const cred = await signInWithEmailAndPassword(auth, internalEmail, rawPass);
+          saveCachedPass(cred.user.uid, rawPass);
         }
       } catch (err) {
         pendingDisplayName = "";
@@ -1418,6 +1458,9 @@
 
     logoutBtn.addEventListener("click", async () => {
       try {
+        if (currentUser) {
+          clearCachedPass(currentUser.uid);
+        }
         closeProfileModal();
         if (unsubscribeShifts) {
           unsubscribeShifts();

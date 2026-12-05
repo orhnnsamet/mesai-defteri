@@ -26,6 +26,7 @@
       --success: #22c55e;
       --success-bg: rgba(34, 197, 94, 0.14);
       --success-border: rgba(34, 197, 94, 0.35);
+      --advance-orange: #fb923c;
     }
 
     * {
@@ -574,6 +575,24 @@
       border-color: var(--accent);
     }
 
+    /* İçeriden Para Aldım Alanı */
+    .advance-input-box {
+      background: var(--bg-input);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .advance-input-box label {
+      color: var(--advance-orange);
+      font-weight: 600;
+    }
+
+    .advance-input-box input:focus {
+      border-color: var(--advance-orange);
+    }
+
     .form-footer {
       display: flex;
       align-items: center;
@@ -593,7 +612,30 @@
 
     .btn-group {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .btn-advance {
+      background: var(--bg-input);
+      color: var(--advance-orange);
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-advance:hover {
+      background: rgba(251, 146, 60, 0.12);
+    }
+
+    .btn-advance.active {
+      background: rgba(251, 146, 60, 0.18);
+      border-color: var(--advance-orange);
+      color: #fdba74;
     }
 
     .btn-primary {
@@ -641,6 +683,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
@@ -682,6 +725,31 @@
       font-weight: 700;
       font-size: 0.9rem;
       color: #60a5fa;
+    }
+
+    .entry-advance {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--advance-orange);
+      margin-left: 10px;
+    }
+
+    .advance-total-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--advance-orange);
+    }
+
+    .advance-time {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .advance-amount-val {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--advance-orange);
     }
 
     .entry-actions {
@@ -820,12 +888,20 @@
           </div>
         </div>
 
+        <div class="advance-input-box" id="advanceInputBox" style="display: none;">
+          <div class="field">
+            <label for="advanceAmount">İçeriden Alınan Tutar (TL)</label>
+            <input type="number" id="advanceAmount" min="0" step="any" placeholder="Örn: 5000" />
+          </div>
+        </div>
+
         <div class="form-footer">
           <div class="daily-preview">
             Günlük Süre: <strong id="dailyDurationText">8 saat</strong>
           </div>
           <div class="btn-group">
             <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;">İptal</button>
+            <button type="button" class="btn-advance" id="toggleAdvanceBtn">İçeriden Para Aldım</button>
             <button type="submit" class="btn-primary" id="saveBtn">Kaydet</button>
           </div>
         </div>
@@ -838,6 +914,14 @@
         <span style="font-size: 0.82rem; color: var(--text-muted);" id="entryCountText">0 kayıt</span>
       </div>
       <div class="entry-list" id="entryList"></div>
+    </div>
+
+    <div class="card">
+      <div class="list-header">
+        <div class="section-title" style="margin-bottom: 0;">İçeriden Alınan Para ve Borçlarım</div>
+        <span class="advance-total-text" id="advanceTotalText">0 TL</span>
+      </div>
+      <div class="entry-list" id="advanceList"></div>
     </div>
   </div>
 
@@ -869,7 +953,7 @@
         <div class="profile-section-title">Kullanıcı Adı Değiştir</div>
         <div class="field">
           <label for="profileNewUsername">Mevcut Kullanıcı Adınız</label>
-          <input type="text" id="profileNewUsername" name="md_new_user" placeholder="Mevcut kullanıcı adınız" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
+          <input type="text" id="profileNewUsername" name="md_new_user" placeholder="Yeni kullanıcı adınız" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
         </div>
         <div class="field">
           <label for="profileUsernamePass">Mevcut Şifreniz</label>
@@ -957,6 +1041,7 @@
     let currentYear = new Date().getFullYear();
     let currentMonth = new Date().getMonth();
     let editingId = null;
+    let isAdvanceOpen = false;
 
     // Ekran ve Auth elemanları
     const loadingScreen = document.getElementById("loadingScreen");
@@ -992,36 +1077,29 @@
     const profileConfirmPass = document.getElementById("profileConfirmPass");
     const savePasswordBtn = document.getElementById("savePasswordBtn");
 
-    function getStoredPassKey(uid) {
-      return `md_cached_p_${uid}`;
+    function getSavedPassKey(uid) {
+      return `md_saved_pwd_${uid}`;
     }
 
-    function saveCachedPass(uid, pass) {
-      if (!uid || !pass) return;
+    function saveLocalPassword(uid, pwd) {
       try {
-        const bytes = new TextEncoder().encode(pass);
-        const bin = Array.from(bytes, b => String.fromCharCode(b)).join("");
-        localStorage.setItem(getStoredPassKey(uid), btoa(bin));
+        if (uid && pwd) {
+          localStorage.setItem(getSavedPassKey(uid), pwd);
+        }
       } catch {}
     }
 
-    function loadCachedPass(uid) {
-      if (!uid) return "";
+    function getLocalPassword(uid) {
       try {
-        const raw = localStorage.getItem(getStoredPassKey(uid));
-        if (!raw) return "";
-        const bin = atob(raw);
-        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-        return new TextDecoder().decode(bytes);
+        return uid ? (localStorage.getItem(getSavedPassKey(uid)) || "") : "";
       } catch {
         return "";
       }
     }
 
-    function clearCachedPass(uid) {
-      if (!uid) return;
+    function clearLocalPassword(uid) {
       try {
-        localStorage.removeItem(getStoredPassKey(uid));
+        if (uid) localStorage.removeItem(getSavedPassKey(uid));
       } catch {}
     }
 
@@ -1063,6 +1141,41 @@
     const formTitle = document.getElementById("formTitle");
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    // İçeriden Para Aldım elemanları
+    const toggleAdvanceBtn = document.getElementById("toggleAdvanceBtn");
+    const advanceInputBox = document.getElementById("advanceInputBox");
+    const advanceAmountInput = document.getElementById("advanceAmount");
+    const advanceListEl = document.getElementById("advanceList");
+    const advanceTotalText = document.getElementById("advanceTotalText");
+
+    function setAdvanceBoxOpen(open) {
+      isAdvanceOpen = open;
+      advanceInputBox.style.display = open ? "block" : "none";
+      toggleAdvanceBtn.classList.toggle("active", open);
+      if (open) {
+        advanceAmountInput.focus();
+      } else {
+        advanceAmountInput.value = "";
+      }
+    }
+
+    toggleAdvanceBtn.addEventListener("click", () => {
+      setAdvanceBoxOpen(!isAdvanceOpen);
+    });
+
+    function getCurrentClockTime() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const min = String(now.getMinutes()).padStart(2, "0");
+      const sec = String(now.getSeconds()).padStart(2, "0");
+      return `${hh}:${min}:${sec}`;
+    }
+
+    function formatCurrencyTR(val) {
+      const num = Number(val) || 0;
+      return `${num.toLocaleString("tr-TR", { maximumFractionDigits: 2 })} TL`;
+    }
 
     function usernameToInternalEmail(rawName) {
       const normalized = rawName.trim().toLocaleLowerCase("tr-TR");
@@ -1118,10 +1231,10 @@
 
     function openProfileModal() {
       clearProfileMsg();
-      const savedPass = currentUser ? loadCachedPass(currentUser.uid) : "";
+      const savedPwd = currentUser ? getLocalPassword(currentUser.uid) : "";
       profileNewUsername.value = currentDisplayName;
-      profileUsernamePass.value = savedPass;
-      profileCurrentPass.value = savedPass;
+      profileUsernamePass.value = savedPwd;
+      profileCurrentPass.value = savedPwd;
       profileNewPass.value = "";
       profileConfirmPass.value = "";
       renderProfileUI();
@@ -1254,7 +1367,6 @@
       try {
         const credential = EmailAuthProvider.credential(currentUser.email, curPass);
         await reauthenticateWithCredential(currentUser, credential);
-        saveCachedPass(currentUser.uid, curPass);
 
         const newInternalEmail = usernameToInternalEmail(newName);
         if (newInternalEmail !== currentUser.email) {
@@ -1267,9 +1379,8 @@
           updatedAt: Date.now()
         }, { merge: true });
 
+        saveLocalPassword(currentUser.uid, curPass);
         currentDisplayName = newName;
-        profileUsernamePass.value = curPass;
-        profileCurrentPass.value = curPass;
         renderProfileUI();
         showProfileMsg("Kullanıcı adınız güncellendi. Bundan sonra yeni kullanıcı adınızla giriş yapabilirsiniz.", "success");
       } catch (err) {
@@ -1318,8 +1429,8 @@
         const credential = EmailAuthProvider.credential(currentUser.email, curPass);
         await reauthenticateWithCredential(currentUser, credential);
         await updatePassword(currentUser, newPass);
-        saveCachedPass(currentUser.uid, newPass);
 
+        saveLocalPassword(currentUser.uid, newPass);
         profileUsernamePass.value = newPass;
         profileCurrentPass.value = newPass;
         profileNewPass.value = "";
@@ -1424,7 +1535,7 @@
         if (authMode === "register") {
           pendingDisplayName = rawName;
           const cred = await createUserWithEmailAndPassword(auth, internalEmail, rawPass);
-          saveCachedPass(cred.user.uid, rawPass);
+          saveLocalPassword(cred.user.uid, rawPass);
           await updateProfile(cred.user, { displayName: rawName });
           currentDisplayName = rawName;
           renderProfileUI();
@@ -1435,7 +1546,7 @@
         } else {
           pendingDisplayName = rawName;
           const cred = await signInWithEmailAndPassword(auth, internalEmail, rawPass);
-          saveCachedPass(cred.user.uid, rawPass);
+          saveLocalPassword(cred.user.uid, rawPass);
         }
       } catch (err) {
         pendingDisplayName = "";
@@ -1458,9 +1569,7 @@
 
     logoutBtn.addEventListener("click", async () => {
       try {
-        if (currentUser) {
-          clearCachedPass(currentUser.uid);
-        }
+        const uidToClear = currentUser ? currentUser.uid : null;
         closeProfileModal();
         if (unsubscribeShifts) {
           unsubscribeShifts();
@@ -1470,6 +1579,7 @@
           unsubscribeProfile();
           unsubscribeProfile = null;
         }
+        clearLocalPassword(uidToClear);
         await signOut(auth);
       } catch {
         showAppError("Çıkış yapılırken bir hata oluştu.");
@@ -1611,6 +1721,26 @@
       dailyDurationText.textContent = formatHours(hrs);
     }
 
+    function startEditEntry(id) {
+      const target = entries.find(item => item.id === id);
+      if (!target) return;
+      editingId = id;
+      dateInput.value = target.date;
+      startSelect.value = target.start;
+      endSelect.value = target.end;
+      if (Number(target.advanceAmount) > 0) {
+        setAdvanceBoxOpen(true);
+        advanceAmountInput.value = target.advanceAmount;
+      } else {
+        setAdvanceBoxOpen(false);
+      }
+      formTitle.textContent = "Mesai Kaydını Düzenle";
+      saveBtn.textContent = "Güncelle";
+      cancelEditBtn.style.display = "inline-block";
+      updateDailyPreview();
+      shiftForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     function renderAll() {
       monthTitleEl.textContent = `${TR_MONTHS[currentMonth]} ${currentYear}`;
 
@@ -1649,24 +1779,56 @@
 
       if (monthEntries.length === 0) {
         entryListEl.innerHTML = `<div class="empty-state">${TR_MONTHS[currentMonth]} ${currentYear} için henüz mesai kaydı girilmemiş.</div>`;
-        return;
+      } else {
+        entryListEl.innerHTML = monthEntries
+          .map(item => {
+            const adv = Number(item.advanceAmount) || 0;
+            const advHtml = adv > 0 ? `<span class="entry-advance">${formatCurrencyTR(adv)}</span>` : "";
+            return `
+              <div class="entry-item">
+                <div class="entry-main">
+                  <span class="entry-date">${formatDateTR(item.date)}</span>
+                  <span class="entry-range">${item.start} – ${item.end}</span>
+                  <span class="entry-duration">${formatHours(item.hours)}</span>
+                  ${advHtml}
+                </div>
+                <div class="entry-actions">
+                  <button type="button" class="icon-btn" data-action="edit" data-id="${item.id}">Düzenle</button>
+                  <button type="button" class="icon-btn del" data-action="delete" data-id="${item.id}">Sil</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
       }
 
-      entryListEl.innerHTML = monthEntries
-        .map(item => `
-          <div class="entry-item">
-            <div class="entry-main">
-              <span class="entry-date">${formatDateTR(item.date)}</span>
-              <span class="entry-range">${item.start} – ${item.end}</span>
-              <span class="entry-duration">${formatHours(item.hours)}</span>
-            </div>
-            <div class="entry-actions">
-              <button type="button" class="icon-btn" data-action="edit" data-id="${item.id}">Düzenle</button>
-              <button type="button" class="icon-btn del" data-action="delete" data-id="${item.id}">Sil</button>
-            </div>
-          </div>
-        `)
-        .join("");
+      // İçeriden Alınan Para ve Borçlarım listesi (mesai kayıtlarıyla entegre)
+      const advanceEntries = monthEntries.filter(item => Number(item.advanceAmount) > 0);
+      const totalAdvance = advanceEntries.reduce((sum, item) => sum + Number(item.advanceAmount || 0), 0);
+      advanceTotalText.textContent = totalAdvance > 0 ? `Toplam: ${formatCurrencyTR(totalAdvance)}` : "0 TL";
+
+      if (advanceEntries.length === 0) {
+        advanceListEl.innerHTML = `<div class="empty-state">${TR_MONTHS[currentMonth]} ${currentYear} için içeriden alınan para veya borç kaydı bulunmuyor.</div>`;
+      } else {
+        advanceListEl.innerHTML = advanceEntries
+          .map(item => {
+            const timePart = item.advanceTime ? ` • ${item.advanceTime}` : "";
+            return `
+              <div class="entry-item">
+                <div class="entry-main">
+                  <span class="entry-date">${formatDateTR(item.date)}</span>
+                  ${timePart ? `<span class="advance-time">${item.advanceTime}</span>` : ""}
+                  <span class="advance-amount-val">${formatCurrencyTR(item.advanceAmount)}</span>
+                </div>
+                <div class="entry-actions">
+                  <button type="button" class="icon-btn" data-action="edit-advance" data-id="${item.id}">Düzenle</button>
+                  <button type="button" class="icon-btn del" data-action="delete-advance" data-id="${item.id}">Sil</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
     }
 
     entryListEl.addEventListener("click", async (e) => {
@@ -1677,17 +1839,7 @@
       const id = btn.dataset.id;
 
       if (action === "edit") {
-        const target = entries.find(item => item.id === id);
-        if (!target) return;
-        editingId = id;
-        dateInput.value = target.date;
-        startSelect.value = target.start;
-        endSelect.value = target.end;
-        formTitle.textContent = "Mesai Kaydını Düzenle";
-        saveBtn.textContent = "Güncelle";
-        cancelEditBtn.style.display = "inline-block";
-        updateDailyPreview();
-        shiftForm.scrollIntoView({ behavior: "smooth", block: "center" });
+        startEditEntry(id);
       } else if (action === "delete") {
         btn.disabled = true;
         try {
@@ -1702,6 +1854,32 @@
       }
     });
 
+    advanceListEl.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn || !currentUser) return;
+
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === "edit-advance") {
+        startEditEntry(id);
+      } else if (action === "delete-advance") {
+        btn.disabled = true;
+        try {
+          await updateDoc(doc(db, "users", currentUser.uid, "shifts", id), {
+            advanceAmount: 0,
+            advanceTime: ""
+          });
+          if (editingId === id) {
+            setAdvanceBoxOpen(false);
+          }
+        } catch {
+          btn.disabled = false;
+          showAppError("İçeriden alınan para kaydı silinirken bir hata oluştu.");
+        }
+      }
+    });
+
     function resetForm() {
       editingId = null;
       formTitle.textContent = "Günlük Mesai Ekle";
@@ -1709,6 +1887,7 @@
       cancelEditBtn.style.display = "none";
       startSelect.value = "10:30";
       endSelect.value = "18:30";
+      setAdvanceBoxOpen(false);
       updateDailyPreview();
     }
 
@@ -1722,17 +1901,31 @@
       if (!dateVal) return;
 
       const hoursVal = calcHours(startVal, endVal);
+      const rawAdvance = isAdvanceOpen ? parseFloat(advanceAmountInput.value) : 0;
+      const advanceVal = !isNaN(rawAdvance) && rawAdvance > 0 ? Math.round(rawAdvance * 100) / 100 : 0;
+
       clearAppError();
       saveBtn.disabled = true;
       saveBtn.textContent = editingId ? "Güncelleniyor..." : "Kaydediliyor...";
 
       try {
         if (editingId) {
+          const existing = entries.find(item => item.id === editingId);
+          let advTimeVal = "";
+          if (advanceVal > 0) {
+            if (existing && Number(existing.advanceAmount) === advanceVal && existing.advanceTime) {
+              advTimeVal = existing.advanceTime;
+            } else {
+              advTimeVal = getCurrentClockTime();
+            }
+          }
           await updateDoc(doc(db, "users", currentUser.uid, "shifts", editingId), {
             date: dateVal,
             start: startVal,
             end: endVal,
-            hours: hoursVal
+            hours: hoursVal,
+            advanceAmount: advanceVal,
+            advanceTime: advTimeVal
           });
         } else {
           await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
@@ -1740,6 +1933,8 @@
             start: startVal,
             end: endVal,
             hours: hoursVal,
+            advanceAmount: advanceVal,
+            advanceTime: advanceVal > 0 ? getCurrentClockTime() : "",
             createdAt: Date.now()
           });
         }

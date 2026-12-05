@@ -43,6 +43,99 @@
       color-scheme: dark;
     }
 
+    /* Yükleme Ekranı */
+    .loading-screen {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Giriş / Kayıt Ekranı */
+    .auth-wrapper {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .auth-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 7px;
+      padding: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .auth-error {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #fca5a5;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    /* Ana Uygulama */
     .container {
       max-width: 720px;
       margin: 0 auto;
@@ -51,6 +144,8 @@
     .header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
@@ -58,6 +153,34 @@
       font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-name {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .logout-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .logout-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
     }
 
     .card {
@@ -279,12 +402,17 @@
       padding: 10px 18px;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-primary:hover {
       background: var(--accent-hover);
       color: #ffffff;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -379,13 +507,61 @@
       font-size: 0.9rem;
       padding: 24px 12px;
     }
+
+    .app-error {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #fca5a5;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- Yükleniyor -->
+  <div class="loading-screen" id="loadingScreen">Yükleniyor...</div>
+
+  <!-- Giriş / Kayıt Ekranı -->
+  <div class="auth-wrapper" id="authWrapper" style="display: none;">
+    <div class="auth-card">
+      <div class="auth-title">Mesai Defteri</div>
+      <div class="auth-subtitle" id="authSubtitle">Kullanıcı adınız ve şifrenizle giriş yapın.</div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin">Giriş Yap</button>
+        <button type="button" class="auth-tab" id="tabRegister">Kayıt Ol</button>
+      </div>
+
+      <div class="auth-error" id="authError"></div>
+
+      <form class="auth-form" id="authForm">
+        <div class="field">
+          <label for="authUsername">Kullanıcı Adı</label>
+          <input type="text" id="authUsername" placeholder="Örn: admin" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="authPassword">Şifre</label>
+          <input type="password" id="authPassword" placeholder="Şifreniz" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn-primary auth-submit" id="authSubmitBtn">Giriş Yap</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ana Uygulama -->
+  <div class="container" id="appContainer" style="display: none;">
     <div class="header">
       <h1>Mesai Defteri</h1>
+      <div class="user-bar">
+        <span class="user-name" id="activeUserLabel"></span>
+        <button type="button" class="logout-btn" id="logoutBtn">Çıkış</button>
+      </div>
     </div>
+
+    <div class="app-error" id="appError"></div>
 
     <div class="card">
       <div class="month-bar">
@@ -454,21 +630,73 @@
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = "mesai_defteri_kayitlari_v1";
-    const TARGET_HOURS = 160;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    const firebaseConfig = {
+      apiKey: "AIzaSyCLW0gKGhcvsEZzM17YKFUuPXObq0PqTOM",
+      authDomain: "mesai-defteri-de759.firebaseapp.com",
+      projectId: "mesai-defteri-de759",
+      storageBucket: "mesai-defteri-de759.firebasestorage.app",
+      messagingSenderId: "101269484914",
+      appId: "1:101269484914:web:d7244cf5a43483fb86d9eb",
+      measurementId: "G-WDM4V5E6GM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const TARGET_HOURS = 160;
     const TR_MONTHS = [
       "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
       "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
     ];
 
-    const today = new Date();
-    let entries = loadEntries();
-    let currentYear = today.getFullYear();
-    let currentMonth = today.getMonth();
+    let authMode = "login"; // "login" | "register"
+    let currentUser = null;
+    let pendingDisplayName = "";
+    let entries = [];
+    let unsubscribeShifts = null;
+    let currentYear = new Date().getFullYear();
+    let currentMonth = new Date().getMonth();
     let editingId = null;
 
+    // Ekran ve Auth elemanları
+    const loadingScreen = document.getElementById("loadingScreen");
+    const authWrapper = document.getElementById("authWrapper");
+    const appContainer = document.getElementById("appContainer");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const authSubtitle = document.getElementById("authSubtitle");
+    const authError = document.getElementById("authError");
+    const authForm = document.getElementById("authForm");
+    const authUsername = document.getElementById("authUsername");
+    const authPassword = document.getElementById("authPassword");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const activeUserLabel = document.getElementById("activeUserLabel");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const appError = document.getElementById("appError");
+
+    // Uygulama elemanları
     const startSelect = document.getElementById("startTime");
     const endSelect = document.getElementById("endTime");
     const dateInput = document.getElementById("shiftDate");
@@ -486,10 +714,205 @@
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
 
+    function usernameToInternalEmail(rawName) {
+      const normalized = rawName.trim().toLocaleLowerCase("tr-TR");
+      if (/^[a-z0-9._-]+$/.test(normalized)) {
+        return `${normalized}@mesaidefteri.app`;
+      }
+      const bytes = new TextEncoder().encode(normalized);
+      const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+      return `u_${hex}@mesaidefteri.app`;
+    }
+
+    function getFallbackDisplayName(user) {
+      if (user.displayName) return user.displayName;
+      if (pendingDisplayName) return pendingDisplayName;
+      if (user.email) {
+        const localPart = user.email.split("@")[0];
+        if (!localPart.startsWith("u_")) return localPart;
+      }
+      return "Kullanıcı";
+    }
+
+    function showAuthError(msg) {
+      authError.textContent = msg;
+      authError.style.display = "block";
+    }
+
+    function clearAuthError() {
+      authError.textContent = "";
+      authError.style.display = "none";
+    }
+
+    function showAppError(msg) {
+      appError.textContent = msg;
+      appError.style.display = "block";
+    }
+
+    function clearAppError() {
+      appError.textContent = "";
+      appError.style.display = "none";
+    }
+
+    function mapFirebaseAuthError(code) {
+      switch (code) {
+        case "auth/email-already-in-use":
+          return "Bu kullanıcı adı zaten kayıtlı. Giriş Yap sekmesini kullanabilirsiniz.";
+        case "auth/invalid-credential":
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+          return "Kullanıcı adı veya şifre hatalı.";
+        case "auth/weak-password":
+          return "Şifre en az 6 karakter olmalıdır.";
+        case "auth/too-many-requests":
+          return "Çok fazla deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.";
+        case "auth/network-request-failed":
+          return "İnternet bağlantınızı kontrol edip tekrar deneyin.";
+        default:
+          return "İşlem sırasında bir hata oluştu. Lütfen tekrar deneyin.";
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      clearAuthError();
+      if (mode === "login") {
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        authSubtitle.textContent = "Kullanıcı adınız ve şifrenizle giriş yapın.";
+        authPassword.placeholder = "Şifreniz";
+        authPassword.autocomplete = "current-password";
+        authSubmitBtn.textContent = "Giriş Yap";
+      } else {
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        authSubtitle.textContent = "Kendinize kullanıcı adı ve en az 6 karakterli şifre belirleyin.";
+        authPassword.placeholder = "En az 6 karakterli şifre";
+        authPassword.autocomplete = "new-password";
+        authSubmitBtn.textContent = "Kayıt Ol";
+      }
+    }
+
+    tabLogin.addEventListener("click", () => setAuthMode("login"));
+    tabRegister.addEventListener("click", () => setAuthMode("register"));
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAuthError();
+
+      const rawName = authUsername.value.trim();
+      const rawPass = authPassword.value;
+
+      if (rawName.length < 2) {
+        showAuthError("Kullanıcı adı en az 2 karakter olmalıdır.");
+        return;
+      }
+
+      if (rawPass.length < 6) {
+        showAuthError("Şifre en az 6 karakter olmalıdır.");
+        return;
+      }
+
+      const internalEmail = usernameToInternalEmail(rawName);
+      authSubmitBtn.disabled = true;
+      authSubmitBtn.textContent = authMode === "register" ? "Kaydediliyor..." : "Giriş yapılıyor...";
+
+      try {
+        if (authMode === "register") {
+          pendingDisplayName = rawName;
+          const cred = await createUserWithEmailAndPassword(auth, internalEmail, rawPass);
+          await updateProfile(cred.user, { displayName: rawName });
+          activeUserLabel.textContent = rawName;
+          await setDoc(doc(db, "users", cred.user.uid), {
+            displayName: rawName,
+            createdAt: Date.now()
+          }, { merge: true });
+        } else {
+          pendingDisplayName = rawName;
+          await signInWithEmailAndPassword(auth, internalEmail, rawPass);
+        }
+      } catch (err) {
+        pendingDisplayName = "";
+        showAuthError(mapFirebaseAuthError(err.code));
+      } finally {
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.textContent = authMode === "register" ? "Kayıt Ol" : "Giriş Yap";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      try {
+        if (unsubscribeShifts) {
+          unsubscribeShifts();
+          unsubscribeShifts = null;
+        }
+        await signOut(auth);
+      } catch {
+        showAppError("Çıkış yapılırken bir hata oluştu.");
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      loadingScreen.style.display = "none";
+
+      if (unsubscribeShifts) {
+        unsubscribeShifts();
+        unsubscribeShifts = null;
+      }
+
+      if (!user) {
+        currentUser = null;
+        entries = [];
+        editingId = null;
+        pendingDisplayName = "";
+        authUsername.value = "";
+        authPassword.value = "";
+        setAuthMode("login");
+        appContainer.style.display = "none";
+        authWrapper.style.display = "flex";
+        return;
+      }
+
+      currentUser = user;
+      clearAppError();
+      activeUserLabel.textContent = getFallbackDisplayName(user);
+
+      const now = new Date();
+      currentYear = now.getFullYear();
+      currentMonth = now.getMonth();
+      dateInput.value = getLocalTodayISO();
+      resetForm();
+
+      authWrapper.style.display = "none";
+      appContainer.style.display = "block";
+      renderAll();
+
+      const shiftsRef = collection(db, "users", user.uid, "shifts");
+      unsubscribeShifts = onSnapshot(
+        shiftsRef,
+        (snapshot) => {
+          clearAppError();
+          entries = snapshot.docs.map((d) => ({
+            id: d.id,
+            ...d.data()
+          }));
+          renderAll();
+        },
+        (err) => {
+          if (err.code === "permission-denied") {
+            showAppError("Veritabanı erişim izni reddedildi. Firestore kurallarının yayınlandığından emin olun.");
+          } else {
+            showAppError("Veriler yüklenirken bir bağlantı hatası oluştu.");
+          }
+        }
+      );
+    });
+
     function getLocalTodayISO() {
-      const y = today.getFullYear();
-      const m = String(today.getMonth() + 1).padStart(2, "0");
-      const d = String(today.getDate()).padStart(2, "0");
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
     }
 
@@ -507,21 +930,6 @@
       endSelect.innerHTML = html;
       startSelect.value = "10:30";
       endSelect.value = "18:30";
-    }
-
-    function loadEntries() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveEntries() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
     }
 
     function timeToHalfHours(timeStr) {
@@ -604,36 +1012,46 @@
               <span class="entry-duration">${formatHours(item.hours)}</span>
             </div>
             <div class="entry-actions">
-              <button type="button" class="icon-btn" onclick="editEntry('${item.id}')">Düzenle</button>
-              <button type="button" class="icon-btn del" onclick="deleteEntry('${item.id}')">Sil</button>
+              <button type="button" class="icon-btn" data-action="edit" data-id="${item.id}">Düzenle</button>
+              <button type="button" class="icon-btn del" data-action="delete" data-id="${item.id}">Sil</button>
             </div>
           </div>
         `)
         .join("");
     }
 
-    window.editEntry = function(id) {
-      const target = entries.find(e => e.id === id);
-      if (!target) return;
-      editingId = id;
-      dateInput.value = target.date;
-      startSelect.value = target.start;
-      endSelect.value = target.end;
-      formTitle.textContent = "Mesai Kaydını Düzenle";
-      saveBtn.textContent = "Güncelle";
-      cancelEditBtn.style.display = "inline-block";
-      updateDailyPreview();
-      shiftForm.scrollIntoView({ behavior: "smooth", block: "center" });
-    };
+    entryListEl.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn || !currentUser) return;
 
-    window.deleteEntry = function(id) {
-      entries = entries.filter(e => e.id !== id);
-      saveEntries();
-      if (editingId === id) {
-        resetForm();
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === "edit") {
+        const target = entries.find(item => item.id === id);
+        if (!target) return;
+        editingId = id;
+        dateInput.value = target.date;
+        startSelect.value = target.start;
+        endSelect.value = target.end;
+        formTitle.textContent = "Mesai Kaydını Düzenle";
+        saveBtn.textContent = "Güncelle";
+        cancelEditBtn.style.display = "inline-block";
+        updateDailyPreview();
+        shiftForm.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (action === "delete") {
+        btn.disabled = true;
+        try {
+          await deleteDoc(doc(db, "users", currentUser.uid, "shifts", id));
+          if (editingId === id) {
+            resetForm();
+          }
+        } catch {
+          btn.disabled = false;
+          showAppError("Kayıt silinirken bir hata oluştu.");
+        }
       }
-      renderAll();
-    };
+    });
 
     function resetForm() {
       editingId = null;
@@ -645,39 +1063,50 @@
       updateDailyPreview();
     }
 
-    shiftForm.addEventListener("submit", (e) => {
+    shiftForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!currentUser) return;
+
       const dateVal = dateInput.value;
       const startVal = startSelect.value;
       const endVal = endSelect.value;
       if (!dateVal) return;
 
       const hoursVal = calcHours(startVal, endVal);
+      clearAppError();
+      saveBtn.disabled = true;
+      saveBtn.textContent = editingId ? "Güncelleniyor..." : "Kaydediliyor...";
 
-      if (editingId) {
-        entries = entries.map(item =>
-          item.id === editingId
-            ? { ...item, date: dateVal, start: startVal, end: endVal, hours: hoursVal }
-            : item
-        );
-      } else {
-        entries.push({
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          date: dateVal,
-          start: startVal,
-          end: endVal,
-          hours: hoursVal
-        });
+      try {
+        if (editingId) {
+          await updateDoc(doc(db, "users", currentUser.uid, "shifts", editingId), {
+            date: dateVal,
+            start: startVal,
+            end: endVal,
+            hours: hoursVal
+          });
+        } else {
+          await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
+            date: dateVal,
+            start: startVal,
+            end: endVal,
+            hours: hoursVal,
+            createdAt: Date.now()
+          });
+        }
+
+        const [yStr, mStr] = dateVal.split("-");
+        currentYear = Number(yStr);
+        currentMonth = Number(mStr) - 1;
+
+        resetForm();
+        renderAll();
+      } catch {
+        showAppError("Kayıt buluta gönderilemedi. Bağlantınızı veya Firestore kurallarını kontrol edin.");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = editingId ? "Güncelle" : "Kaydet";
       }
-
-      saveEntries();
-
-      const [yStr, mStr] = dateVal.split("-");
-      currentYear = Number(yStr);
-      currentMonth = Number(mStr) - 1;
-
-      resetForm();
-      renderAll();
     });
 
     cancelEditBtn.addEventListener("click", resetForm);
@@ -718,7 +1147,6 @@
     populateHalfHourOptions();
     dateInput.value = getLocalTodayISO();
     updateDailyPreview();
-    renderAll();
   </script>
 </body>
 </html>

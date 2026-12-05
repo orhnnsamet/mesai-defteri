@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mesai Defteri — Aylık Mesai Takibi</title>
+  <title>Mesai Defteri</title>
   <style>
     :root {
       --bg-main: #141416;
@@ -24,6 +24,7 @@
       --success: #22c55e;
       --success-bg: rgba(34, 197, 94, 0.14);
       --success-border: rgba(34, 197, 94, 0.35);
+      color-scheme: dark;
     }
 
     * {
@@ -56,16 +57,6 @@
       font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-    }
-
-    .status-pill {
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 500;
     }
 
     .card {
@@ -391,15 +382,16 @@
 </head>
 <body>
   <div class="container">
+    <!-- Üst Başlık -->
     <div class="header">
       <h1>Mesai Defteri</h1>
-      <span class="status-pill">Otomatik Kayıt</span>
     </div>
 
+    <!-- Aylık Dönem Seçici & Özet Kartı -->
     <div class="card">
       <div class="month-bar">
         <button type="button" class="nav-btn" id="prevMonthBtn" title="Önceki Ay">‹</button>
-        <div class="month-title" id="monthTitle">Aralık 2026</div>
+        <div class="month-title" id="monthTitle"></div>
         <button type="button" class="nav-btn" id="nextMonthBtn" title="Sonraki Ay">›</button>
       </div>
 
@@ -418,6 +410,7 @@
       </div>
     </div>
 
+    <!-- Günlük Mesai Ekleme / Düzenleme Kartı -->
     <div class="card">
       <div class="section-title" id="formTitle">Günlük Mesai Ekle</div>
 
@@ -454,6 +447,7 @@
       </form>
     </div>
 
+    <!-- Aylık Mesai Listesi (Üstteki Ay Seçici ile Tam Entegre) -->
     <div class="card">
       <div class="list-header">
         <div class="section-title" style="margin-bottom: 0;">Mesai Listesi</div>
@@ -472,9 +466,10 @@
       "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
     ];
 
+    const today = new Date();
     let entries = loadEntries();
-    let currentYear = 2026;
-    let currentMonth = 11; // Aralık (0-indexed)
+    let currentYear = today.getFullYear();
+    let currentMonth = today.getMonth();
     let editingId = null;
 
     const startSelect = document.getElementById("startTime");
@@ -494,6 +489,7 @@
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
 
+    // 30 dakikalık aralıklarla saat seçeneklerini doldur (00:00 - 23:30)
     function populateHalfHourOptions() {
       const options = [];
       for (let h = 0; h < 24; h++) {
@@ -509,6 +505,19 @@
       endSelect.value = "18:30";
     }
 
+    // Seçili aya göre tarih giriş kutusunu senkronize et
+    function syncDateInputToMonth() {
+      if (editingId) return;
+      const now = new Date();
+      const mm = String(currentMonth + 1).padStart(2, "0");
+      if (currentYear === now.getFullYear() && currentMonth === now.getMonth()) {
+        const dd = String(now.getDate()).padStart(2, "0");
+        dateInput.value = `${currentYear}-${mm}-${dd}`;
+      } else {
+        dateInput.value = `${currentYear}-${mm}-01`;
+      }
+    }
+
     function loadEntries() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -521,7 +530,11 @@
     }
 
     function saveEntries() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch (err) {
+        console.error("Kayıt hatası:", err);
+      }
     }
 
     function timeToHalfHours(timeStr) {
@@ -530,6 +543,7 @@
       return roundedHalfHours * 0.5;
     }
 
+    // Gece yarısını geçen vardiyalar dahil toplam saati hesapla
     function calcHours(startStr, endStr) {
       let startH = timeToHalfHours(startStr);
       let endH = timeToHalfHours(endStr);
@@ -554,12 +568,17 @@
       dailyDurationText.textContent = formatHours(hrs);
     }
 
+    // Seçili ayın 1'inden son gününe kadar olan kayıtları ve özeti güncelle
     function renderAll() {
       monthTitleEl.textContent = `${TR_MONTHS[currentMonth]} ${currentYear}`;
 
-      const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-`;
+      const mm = String(currentMonth + 1).padStart(2, "0");
+      const lastDay = String(new Date(currentYear, currentMonth + 1, 0).getDate()).padStart(2, "0");
+      const monthStart = `${currentYear}-${mm}-01`;
+      const monthEnd = `${currentYear}-${mm}-${lastDay}`;
+
       const monthEntries = entries
-        .filter(item => item.date && item.date.startsWith(prefix))
+        .filter(item => item.date && item.date >= monthStart && item.date <= monthEnd)
         .sort((a, b) => a.date.localeCompare(b.date));
 
       const totalHours = Math.round(
@@ -642,6 +661,7 @@
       cancelEditBtn.style.display = "none";
       startSelect.value = "10:30";
       endSelect.value = "18:30";
+      syncDateInputToMonth();
       updateDailyPreview();
     }
 
@@ -703,6 +723,7 @@
         currentMonth = 11;
         currentYear--;
       }
+      syncDateInputToMonth();
       renderAll();
     });
 
@@ -712,11 +733,12 @@
         currentMonth = 0;
         currentYear++;
       }
+      syncDateInputToMonth();
       renderAll();
     });
 
     populateHalfHourOptions();
-    dateInput.value = "2026-12-05";
+    syncDateInputToMonth();
     updateDailyPreview();
     renderAll();
   </script>

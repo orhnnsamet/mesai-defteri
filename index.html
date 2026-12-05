@@ -174,32 +174,216 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .user-bar {
-      display: flex;
+    /* Sağ Üst Profil Butonu */
+    .profile-trigger {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px 4px 4px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .profile-trigger:hover {
+      background: var(--bg-hover);
+      border-color: #454550;
+    }
+
+    .avatar-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-hover);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .user-name {
       font-size: 0.85rem;
-      color: var(--text-muted);
+      color: var(--text-main);
       font-weight: 500;
     }
 
-    .logout-btn {
+    /* Profil Penceresi (Modal) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: var(--bg-input);
       color: var(--text-muted);
       border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
-      padding: 6px 11px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .profile-msg {
+      display: none;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .profile-msg.error {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #fca5a5;
+    }
+
+    .profile-msg.success {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #86efac;
+    }
+
+    .profile-photo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-large {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .photo-actions-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .photo-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .profile-section {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-section-title {
       font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .btn-danger-full {
+      width: 100%;
+      background: var(--danger-bg);
+      color: #fca5a5;
+      border: 1px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .logout-btn:hover {
-      background: var(--bg-hover);
-      color: var(--text-main);
+    .btn-danger-full:hover {
+      background: rgba(239, 68, 68, 0.25);
+      color: #ffffff;
     }
 
     .card {
@@ -448,6 +632,11 @@
       background: var(--bg-hover);
     }
 
+    .btn-secondary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .list-header {
       display: flex;
       align-items: center;
@@ -577,10 +766,10 @@
         <h1>Mesai Defteri</h1>
         <span class="live-datetime" id="liveDateTime"></span>
       </div>
-      <div class="user-bar">
+      <button type="button" class="profile-trigger" id="profileTriggerBtn" title="Profil">
+        <span class="avatar-circle" id="headerAvatar"></span>
         <span class="user-name" id="activeUserLabel"></span>
-        <button type="button" class="logout-btn" id="logoutBtn">Çıkış</button>
-      </div>
+      </button>
     </div>
 
     <div class="app-error" id="appError"></div>
@@ -652,6 +841,66 @@
     </div>
   </div>
 
+  <!-- Profil Penceresi -->
+  <div class="modal-overlay" id="profileModalOverlay">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="modal-header">
+        <h2 id="profileModalTitle">Profil</h2>
+        <button type="button" class="modal-close" id="closeProfileBtn" title="Kapat">✕</button>
+      </div>
+
+      <div class="profile-msg" id="profileMsg"></div>
+
+      <!-- Profil Fotoğrafı -->
+      <div class="profile-photo-row">
+        <div class="avatar-large" id="modalAvatar"></div>
+        <div class="photo-actions">
+          <div class="photo-actions-btns">
+            <button type="button" class="btn-secondary" id="choosePhotoBtn">Fotoğraf Seç</button>
+            <button type="button" class="btn-secondary" id="removePhotoBtn" style="display: none;">Kaldır</button>
+          </div>
+          <span class="photo-hint">Profil fotoğrafınız tüm cihazlarınızda görünür.</span>
+          <input type="file" id="photoFileInput" accept="image/*" style="display: none;" />
+        </div>
+      </div>
+
+      <!-- Kullanıcı Adı Değiştir -->
+      <div class="profile-section">
+        <div class="profile-section-title">Kullanıcı Adı Değiştir</div>
+        <div class="field">
+          <label for="profileNewUsername">Yeni Kullanıcı Adı</label>
+          <input type="text" id="profileNewUsername" name="md_new_user" placeholder="Yeni kullanıcı adınız" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
+        </div>
+        <div class="field">
+          <label for="profileUsernamePass">Mevcut Şifreniz</label>
+          <input type="text" id="profileUsernamePass" name="md_user_pass" class="masked-input" placeholder="Onay için mevcut şifreniz" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
+        </div>
+        <button type="button" class="btn-primary" id="saveUsernameBtn">Kullanıcı Adını Güncelle</button>
+      </div>
+
+      <!-- Şifre Değiştir -->
+      <div class="profile-section">
+        <div class="profile-section-title">Şifre Değiştir</div>
+        <div class="field">
+          <label for="profileCurrentPass">Mevcut Şifre</label>
+          <input type="text" id="profileCurrentPass" name="md_cur_pass" class="masked-input" placeholder="Mevcut şifreniz" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
+        </div>
+        <div class="field">
+          <label for="profileNewPass">Yeni Şifre</label>
+          <input type="text" id="profileNewPass" name="md_new_pass" class="masked-input" placeholder="En az 6 karakter" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
+        </div>
+        <div class="field">
+          <label for="profileConfirmPass">Yeni Şifre (Tekrar)</label>
+          <input type="text" id="profileConfirmPass" name="md_cfm_pass" class="masked-input" placeholder="Yeni şifrenizi tekrar girin" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
+        </div>
+        <button type="button" class="btn-primary" id="savePasswordBtn">Şifreyi Güncelle</button>
+      </div>
+
+      <!-- Oturumdan Çıkış Yap -->
+      <button type="button" class="btn-danger-full" id="logoutBtn">Oturumdan Çıkış Yap</button>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -660,7 +909,11 @@
       signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged,
-      updateProfile
+      updateProfile,
+      EmailAuthProvider,
+      reauthenticateWithCredential,
+      updatePassword,
+      updateEmail
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getFirestore,
@@ -696,8 +949,11 @@
     let authMode = "login"; // "login" | "register"
     let currentUser = null;
     let pendingDisplayName = "";
+    let currentDisplayName = "";
+    let currentPhotoUrl = "";
     let entries = [];
     let unsubscribeShifts = null;
+    let unsubscribeProfile = null;
     let currentYear = new Date().getFullYear();
     let currentMonth = new Date().getMonth();
     let editingId = null;
@@ -714,9 +970,27 @@
     const authPassword = document.getElementById("authPassword");
     const authSubmitBtn = document.getElementById("authSubmitBtn");
     const activeUserLabel = document.getElementById("activeUserLabel");
+    const headerAvatar = document.getElementById("headerAvatar");
+    const profileTriggerBtn = document.getElementById("profileTriggerBtn");
     const logoutBtn = document.getElementById("logoutBtn");
     const appError = document.getElementById("appError");
     const liveDateTimeEl = document.getElementById("liveDateTime");
+
+    // Profil modal elemanları
+    const profileModalOverlay = document.getElementById("profileModalOverlay");
+    const closeProfileBtn = document.getElementById("closeProfileBtn");
+    const profileMsg = document.getElementById("profileMsg");
+    const modalAvatar = document.getElementById("modalAvatar");
+    const choosePhotoBtn = document.getElementById("choosePhotoBtn");
+    const removePhotoBtn = document.getElementById("removePhotoBtn");
+    const photoFileInput = document.getElementById("photoFileInput");
+    const profileNewUsername = document.getElementById("profileNewUsername");
+    const profileUsernamePass = document.getElementById("profileUsernamePass");
+    const saveUsernameBtn = document.getElementById("saveUsernameBtn");
+    const profileCurrentPass = document.getElementById("profileCurrentPass");
+    const profileNewPass = document.getElementById("profileNewPass");
+    const profileConfirmPass = document.getElementById("profileConfirmPass");
+    const savePasswordBtn = document.getElementById("savePasswordBtn");
 
     function updateLiveDateTime() {
       const now = new Date();
@@ -734,7 +1008,9 @@
 
     // Firefox gibi -webkit-text-security desteklemeyen tarayıcılarda şifre gizleme
     if (!CSS.supports("-webkit-text-security", "disc")) {
-      authPassword.type = "password";
+      document.querySelectorAll(".masked-input").forEach((el) => {
+        el.type = "password";
+      });
     }
 
     // Uygulama elemanları
@@ -774,6 +1050,256 @@
       }
       return "Kullanıcı";
     }
+
+    function renderProfileUI() {
+      const displayName = currentDisplayName || "Kullanıcı";
+      const initial = displayName.trim().charAt(0).toLocaleUpperCase("tr-TR") || "K";
+      activeUserLabel.textContent = displayName;
+
+      const renderAvatar = (container) => {
+        container.innerHTML = "";
+        if (currentPhotoUrl) {
+          const img = document.createElement("img");
+          img.src = currentPhotoUrl;
+          img.alt = displayName;
+          container.appendChild(img);
+        } else {
+          container.textContent = initial;
+        }
+      };
+
+      renderAvatar(headerAvatar);
+      renderAvatar(modalAvatar);
+      removePhotoBtn.style.display = currentPhotoUrl ? "inline-block" : "none";
+    }
+
+    function showProfileMsg(msg, type) {
+      profileMsg.textContent = msg;
+      profileMsg.className = `profile-msg ${type}`;
+    }
+
+    function clearProfileMsg() {
+      profileMsg.textContent = "";
+      profileMsg.className = "profile-msg";
+    }
+
+    function openProfileModal() {
+      clearProfileMsg();
+      profileNewUsername.value = currentDisplayName;
+      profileUsernamePass.value = "";
+      profileCurrentPass.value = "";
+      profileNewPass.value = "";
+      profileConfirmPass.value = "";
+      renderProfileUI();
+      profileModalOverlay.classList.add("open");
+    }
+
+    function closeProfileModal() {
+      profileModalOverlay.classList.remove("open");
+      clearProfileMsg();
+    }
+
+    profileTriggerBtn.addEventListener("click", openProfileModal);
+    closeProfileBtn.addEventListener("click", closeProfileModal);
+    profileModalOverlay.addEventListener("click", (e) => {
+      if (e.target === profileModalOverlay) {
+        closeProfileModal();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && profileModalOverlay.classList.contains("open")) {
+        closeProfileModal();
+      }
+    });
+
+    function compressAvatarImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("read-failed"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("img-failed"));
+          img.onload = () => {
+            const size = 200;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) / 2;
+            const sy = (img.height - side) / 2;
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    choosePhotoBtn.addEventListener("click", () => {
+      photoFileInput.click();
+    });
+
+    photoFileInput.addEventListener("change", async () => {
+      const file = photoFileInput.files && photoFileInput.files[0];
+      photoFileInput.value = "";
+      if (!file || !currentUser) return;
+
+      if (!file.type.startsWith("image/")) {
+        showProfileMsg("Lütfen geçerli bir resim dosyası seçin.", "error");
+        return;
+      }
+
+      clearProfileMsg();
+      choosePhotoBtn.disabled = true;
+      choosePhotoBtn.textContent = "Yükleniyor...";
+
+      try {
+        const dataUrl = await compressAvatarImage(file);
+        await setDoc(doc(db, "users", currentUser.uid, "profile", "info"), {
+          photoDataUrl: dataUrl,
+          displayName: currentDisplayName,
+          updatedAt: Date.now()
+        }, { merge: true });
+        currentPhotoUrl = dataUrl;
+        renderProfileUI();
+        showProfileMsg("Profil fotoğrafınız güncellendi.", "success");
+      } catch {
+        showProfileMsg("Fotoğraf kaydedilirken bir hata oluştu.", "error");
+      } finally {
+        choosePhotoBtn.disabled = false;
+        choosePhotoBtn.textContent = "Fotoğraf Seç";
+      }
+    });
+
+    removePhotoBtn.addEventListener("click", async () => {
+      if (!currentUser) return;
+      clearProfileMsg();
+      removePhotoBtn.disabled = true;
+      try {
+        await setDoc(doc(db, "users", currentUser.uid, "profile", "info"), {
+          photoDataUrl: "",
+          updatedAt: Date.now()
+        }, { merge: true });
+        currentPhotoUrl = "";
+        renderProfileUI();
+        showProfileMsg("Profil fotoğrafınız kaldırıldı.", "success");
+      } catch {
+        showProfileMsg("Fotoğraf kaldırılırken bir hata oluştu.", "error");
+      } finally {
+        removePhotoBtn.disabled = false;
+      }
+    });
+
+    saveUsernameBtn.addEventListener("click", async () => {
+      if (!currentUser || saveUsernameBtn.disabled) return;
+      clearProfileMsg();
+
+      const newName = profileNewUsername.value.trim();
+      const curPass = profileUsernamePass.value;
+
+      if (newName.length < 2) {
+        showProfileMsg("Kullanıcı adı en az 2 karakter olmalıdır.", "error");
+        return;
+      }
+
+      if (newName === currentDisplayName) {
+        showProfileMsg("Yeni kullanıcı adı mevcut kullanıcı adınızla aynı.", "error");
+        return;
+      }
+
+      if (!curPass) {
+        showProfileMsg("Değişikliği onaylamak için mevcut şifrenizi girin.", "error");
+        return;
+      }
+
+      saveUsernameBtn.disabled = true;
+      saveUsernameBtn.textContent = "Güncelleniyor...";
+
+      try {
+        const credential = EmailAuthProvider.credential(currentUser.email, curPass);
+        await reauthenticateWithCredential(currentUser, credential);
+
+        const newInternalEmail = usernameToInternalEmail(newName);
+        if (newInternalEmail !== currentUser.email) {
+          await updateEmail(currentUser, newInternalEmail);
+        }
+
+        await updateProfile(currentUser, { displayName: newName });
+        await setDoc(doc(db, "users", currentUser.uid, "profile", "info"), {
+          displayName: newName,
+          updatedAt: Date.now()
+        }, { merge: true });
+
+        currentDisplayName = newName;
+        profileUsernamePass.value = "";
+        renderProfileUI();
+        showProfileMsg("Kullanıcı adınız güncellendi. Bundan sonra yeni kullanıcı adınızla giriş yapabilirsiniz.", "success");
+      } catch (err) {
+        if (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {
+          showProfileMsg("Mevcut şifreniz hatalı.", "error");
+        } else if (err.code === "auth/email-already-in-use") {
+          showProfileMsg("Bu kullanıcı adı zaten başka bir hesapta kullanılıyor.", "error");
+        } else if (err.code === "auth/operation-not-allowed") {
+          showProfileMsg("Kullanıcı adı değişikliği için Firebase Authentication > Settings > User actions bölümünden 'Email enumeration protection' ayarını kapatın.", "error");
+        } else {
+          showProfileMsg("Kullanıcı adı güncellenirken bir hata oluştu.", "error");
+        }
+      } finally {
+        saveUsernameBtn.disabled = false;
+        saveUsernameBtn.textContent = "Kullanıcı Adını Güncelle";
+      }
+    });
+
+    savePasswordBtn.addEventListener("click", async () => {
+      if (!currentUser || savePasswordBtn.disabled) return;
+      clearProfileMsg();
+
+      const curPass = profileCurrentPass.value;
+      const newPass = profileNewPass.value;
+      const cfmPass = profileConfirmPass.value;
+
+      if (!curPass) {
+        showProfileMsg("Mevcut şifrenizi girin.", "error");
+        return;
+      }
+
+      if (newPass.length < 6) {
+        showProfileMsg("Yeni şifre en az 6 karakter olmalıdır.", "error");
+        return;
+      }
+
+      if (newPass !== cfmPass) {
+        showProfileMsg("Yeni şifreler birbiriyle uyuşmuyor.", "error");
+        return;
+      }
+
+      savePasswordBtn.disabled = true;
+      savePasswordBtn.textContent = "Güncelleniyor...";
+
+      try {
+        const credential = EmailAuthProvider.credential(currentUser.email, curPass);
+        await reauthenticateWithCredential(currentUser, credential);
+        await updatePassword(currentUser, newPass);
+
+        profileCurrentPass.value = "";
+        profileNewPass.value = "";
+        profileConfirmPass.value = "";
+        showProfileMsg("Şifreniz başarıyla değiştirildi.", "success");
+      } catch (err) {
+        if (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {
+          showProfileMsg("Mevcut şifreniz hatalı.", "error");
+        } else if (err.code === "auth/weak-password") {
+          showProfileMsg("Yeni şifre en az 6 karakter olmalıdır.", "error");
+        } else {
+          showProfileMsg("Şifre değiştirilirken bir hata oluştu.", "error");
+        }
+      } finally {
+        savePasswordBtn.disabled = false;
+        savePasswordBtn.textContent = "Şifreyi Güncelle";
+      }
+    });
 
     function showAuthError(msg) {
       authError.textContent = msg;
@@ -861,8 +1387,9 @@
           pendingDisplayName = rawName;
           const cred = await createUserWithEmailAndPassword(auth, internalEmail, rawPass);
           await updateProfile(cred.user, { displayName: rawName });
-          activeUserLabel.textContent = rawName;
-          await setDoc(doc(db, "users", cred.user.uid), {
+          currentDisplayName = rawName;
+          renderProfileUI();
+          await setDoc(doc(db, "users", cred.user.uid, "profile", "info"), {
             displayName: rawName,
             createdAt: Date.now()
           }, { merge: true });
@@ -891,9 +1418,14 @@
 
     logoutBtn.addEventListener("click", async () => {
       try {
+        closeProfileModal();
         if (unsubscribeShifts) {
           unsubscribeShifts();
           unsubscribeShifts = null;
+        }
+        if (unsubscribeProfile) {
+          unsubscribeProfile();
+          unsubscribeProfile = null;
         }
         await signOut(auth);
       } catch {
@@ -908,14 +1440,21 @@
         unsubscribeShifts();
         unsubscribeShifts = null;
       }
+      if (unsubscribeProfile) {
+        unsubscribeProfile();
+        unsubscribeProfile = null;
+      }
 
       if (!user) {
         currentUser = null;
+        currentDisplayName = "";
+        currentPhotoUrl = "";
         entries = [];
         editingId = null;
         pendingDisplayName = "";
         authUsername.value = "";
         authPassword.value = "";
+        closeProfileModal();
         setAuthMode("login");
         appContainer.style.display = "none";
         authWrapper.style.display = "flex";
@@ -924,7 +1463,9 @@
 
       currentUser = user;
       clearAppError();
-      activeUserLabel.textContent = getFallbackDisplayName(user);
+      currentDisplayName = getFallbackDisplayName(user);
+      currentPhotoUrl = "";
+      renderProfileUI();
 
       const now = new Date();
       currentYear = now.getFullYear();
@@ -935,6 +1476,22 @@
       authWrapper.style.display = "none";
       appContainer.style.display = "block";
       renderAll();
+
+      const profileRef = doc(db, "users", user.uid, "profile", "info");
+      unsubscribeProfile = onSnapshot(
+        profileRef,
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.displayName) {
+              currentDisplayName = data.displayName;
+            }
+            currentPhotoUrl = data.photoDataUrl || "";
+            renderProfileUI();
+          }
+        },
+        () => {}
+      );
 
       const shiftsRef = collection(db, "users", user.uid, "shifts");
       unsubscribeShifts = onSnapshot(

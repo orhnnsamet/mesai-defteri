@@ -149,14 +149,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 18px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .header h1 {
       font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+    }
+
+    .live-datetime {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
     }
 
     .user-bar {
@@ -558,7 +573,10 @@
   <!-- Ana Uygulama -->
   <div class="container" id="appContainer" style="display: none;">
     <div class="header">
-      <h1>Mesai Defteri</h1>
+      <div class="header-left">
+        <h1>Mesai Defteri</h1>
+        <span class="live-datetime" id="liveDateTime"></span>
+      </div>
       <div class="user-bar">
         <span class="user-name" id="activeUserLabel"></span>
         <button type="button" class="logout-btn" id="logoutBtn">Çıkış</button>
@@ -698,6 +716,21 @@
     const activeUserLabel = document.getElementById("activeUserLabel");
     const logoutBtn = document.getElementById("logoutBtn");
     const appError = document.getElementById("appError");
+    const liveDateTimeEl = document.getElementById("liveDateTime");
+
+    function updateLiveDateTime() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const min = String(now.getMinutes()).padStart(2, "0");
+      const sec = String(now.getSeconds()).padStart(2, "0");
+      liveDateTimeEl.textContent = `${dd}.${mm}.${yyyy} • ${hh}:${min}:${sec}`;
+    }
+
+    updateLiveDateTime();
+    setInterval(updateLiveDateTime, 1000);
 
     // Firefox gibi -webkit-text-security desteklemeyen tarayıcılarda şifre gizleme
     if (!CSS.supports("-webkit-text-security", "disc")) {

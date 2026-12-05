@@ -130,6 +130,10 @@
       gap: 12px;
     }
 
+    .masked-input {
+      -webkit-text-security: disc;
+    }
+
     .auth-submit {
       width: 100%;
       margin-top: 4px;
@@ -537,17 +541,17 @@
 
       <div class="auth-error" id="authError"></div>
 
-      <form class="auth-form" id="authForm">
+      <div class="auth-form" id="authForm">
         <div class="field">
           <label for="authUsername">Kullanıcı Adı</label>
-          <input type="text" id="authUsername" placeholder="Örn: admin" autocomplete="username" required />
+          <input type="text" id="authUsername" name="md_user_field" placeholder="Örn: admin" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
         </div>
         <div class="field">
           <label for="authPassword">Şifre</label>
-          <input type="password" id="authPassword" placeholder="Şifreniz" autocomplete="current-password" required />
+          <input type="text" id="authPassword" name="md_code_field" class="masked-input" placeholder="Şifreniz" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
         </div>
-        <button type="submit" class="btn-primary auth-submit" id="authSubmitBtn">Giriş Yap</button>
-      </form>
+        <button type="button" class="btn-primary auth-submit" id="authSubmitBtn">Giriş Yap</button>
+      </div>
     </div>
   </div>
 
@@ -688,13 +692,17 @@
     const tabRegister = document.getElementById("tabRegister");
     const authSubtitle = document.getElementById("authSubtitle");
     const authError = document.getElementById("authError");
-    const authForm = document.getElementById("authForm");
     const authUsername = document.getElementById("authUsername");
     const authPassword = document.getElementById("authPassword");
     const authSubmitBtn = document.getElementById("authSubmitBtn");
     const activeUserLabel = document.getElementById("activeUserLabel");
     const logoutBtn = document.getElementById("logoutBtn");
     const appError = document.getElementById("appError");
+
+    // Firefox gibi -webkit-text-security desteklemeyen tarayıcılarda şifre gizleme
+    if (!CSS.supports("-webkit-text-security", "disc")) {
+      authPassword.type = "password";
+    }
 
     // Uygulama elemanları
     const startSelect = document.getElementById("startTime");
@@ -781,14 +789,12 @@
         tabRegister.classList.remove("active");
         authSubtitle.textContent = "Kullanıcı adınız ve şifrenizle giriş yapın.";
         authPassword.placeholder = "Şifreniz";
-        authPassword.autocomplete = "current-password";
         authSubmitBtn.textContent = "Giriş Yap";
       } else {
         tabRegister.classList.add("active");
         tabLogin.classList.remove("active");
         authSubtitle.textContent = "Kendinize kullanıcı adı ve en az 6 karakterli şifre belirleyin.";
         authPassword.placeholder = "En az 6 karakterli şifre";
-        authPassword.autocomplete = "new-password";
         authSubmitBtn.textContent = "Kayıt Ol";
       }
     }
@@ -796,8 +802,8 @@
     tabLogin.addEventListener("click", () => setAuthMode("login"));
     tabRegister.addEventListener("click", () => setAuthMode("register"));
 
-    authForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    async function handleAuthSubmit() {
+      if (authSubmitBtn.disabled) return;
       clearAuthError();
 
       const rawName = authUsername.value.trim();
@@ -838,6 +844,16 @@
         authSubmitBtn.disabled = false;
         authSubmitBtn.textContent = authMode === "register" ? "Kayıt Ol" : "Giriş Yap";
       }
+    }
+
+    authSubmitBtn.addEventListener("click", handleAuthSubmit);
+    [authUsername, authPassword].forEach((el) => {
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleAuthSubmit();
+        }
+      });
     });
 
     logoutBtn.addEventListener("click", async () => {

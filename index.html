@@ -26,7 +26,6 @@
       --success: #22c55e;
       --success-bg: rgba(34, 197, 94, 0.14);
       --success-border: rgba(34, 197, 94, 0.35);
-      --advance-orange: #fb923c;
     }
 
     * {
@@ -223,11 +222,11 @@
       font-weight: 500;
     }
 
-    /* Profil Penceresi (Modal) */
+    /* Modal Genel Stilleri */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -387,6 +386,7 @@
       color: #ffffff;
     }
 
+    /* Kartlar */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -575,24 +575,6 @@
       border-color: var(--accent);
     }
 
-    /* İçeriden Para Aldım Alanı */
-    .advance-input-box {
-      background: var(--bg-input);
-      border: 1px solid rgba(251, 146, 60, 0.35);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .advance-input-box label {
-      color: var(--advance-orange);
-      font-weight: 600;
-    }
-
-    .advance-input-box input:focus {
-      border-color: var(--advance-orange);
-    }
-
     .form-footer {
       display: flex;
       align-items: center;
@@ -616,10 +598,11 @@
       gap: 8px;
     }
 
+    /* İçeriden Para Aldım Butonu */
     .btn-advance {
       background: var(--bg-input);
-      color: var(--advance-orange);
-      border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.5);
       border-radius: 10px;
       padding: 10px 14px;
       font-size: 0.88rem;
@@ -629,13 +612,35 @@
     }
 
     .btn-advance:hover {
-      background: rgba(251, 146, 60, 0.12);
+      background: rgba(245, 158, 11, 0.14);
     }
 
-    .btn-advance.active {
-      background: rgba(251, 146, 60, 0.18);
-      border-color: var(--advance-orange);
-      color: #fdba74;
+    .btn-advance.has-pending {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--warning);
+      color: #fcd34d;
+    }
+
+    .btn-amber-primary {
+      background: var(--warning);
+      color: #1c1102;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-amber-primary:hover {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-amber-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -677,6 +682,19 @@
     .btn-secondary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
     }
 
     .list-header {
@@ -730,14 +748,14 @@
     .entry-advance {
       font-weight: 700;
       font-size: 0.9rem;
-      color: var(--advance-orange);
+      color: var(--warning);
       margin-left: 10px;
     }
 
     .advance-total-text {
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--advance-orange);
+      color: var(--warning);
     }
 
     .advance-time {
@@ -749,7 +767,7 @@
     .advance-amount-val {
       font-weight: 700;
       font-size: 0.92rem;
-      color: var(--advance-orange);
+      color: var(--warning);
     }
 
     .entry-actions {
@@ -842,6 +860,7 @@
 
     <div class="app-error" id="appError"></div>
 
+    <!-- Aylık Özet Kartı -->
     <div class="card">
       <div class="month-bar">
         <button type="button" class="nav-btn" id="prevMonthBtn" title="Önceki Ay">‹</button>
@@ -864,6 +883,7 @@
       </div>
     </div>
 
+    <!-- Günlük Mesai Ekleme Kartı -->
     <div class="card">
       <div class="section-title" id="formTitle">Günlük Mesai Ekle</div>
 
@@ -888,26 +908,20 @@
           </div>
         </div>
 
-        <div class="advance-input-box" id="advanceInputBox" style="display: none;">
-          <div class="field">
-            <label for="advanceAmount">İçeriden Alınan Tutar (TL)</label>
-            <input type="number" id="advanceAmount" min="0" step="any" placeholder="Örn: 5000" />
-          </div>
-        </div>
-
         <div class="form-footer">
           <div class="daily-preview">
             Günlük Süre: <strong id="dailyDurationText">8 saat</strong>
           </div>
           <div class="btn-group">
             <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;">İptal</button>
-            <button type="button" class="btn-advance" id="toggleAdvanceBtn">İçeriden Para Aldım</button>
+            <button type="button" class="btn-advance" id="openAdvanceModalBtn">İçeriden Para Aldım</button>
             <button type="submit" class="btn-primary" id="saveBtn">Kaydet</button>
           </div>
         </div>
       </form>
     </div>
 
+    <!-- Mesai Listesi Kartı -->
     <div class="card">
       <div class="list-header">
         <div class="section-title" style="margin-bottom: 0;">Mesai Listesi</div>
@@ -916,12 +930,48 @@
       <div class="entry-list" id="entryList"></div>
     </div>
 
+    <!-- İçeriden Alınan Para ve Borçlarım Kartı -->
     <div class="card">
       <div class="list-header">
         <div class="section-title" style="margin-bottom: 0;">İçeriden Alınan Para ve Borçlarım</div>
-        <span class="advance-total-text" id="advanceTotalText">0 TL</span>
+        <span class="advance-total-text" id="advanceTotalText">Toplam: 0 TL</span>
       </div>
       <div class="entry-list" id="advanceList"></div>
+    </div>
+  </div>
+
+  <!-- İçeriden Para Aldım Modalı -->
+  <div class="modal-overlay" id="advanceModalOverlay">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="advanceModalTitle">
+      <div class="modal-header">
+        <h2 id="advanceModalTitle">İçeriden Para Aldım</h2>
+        <button type="button" class="modal-close" id="closeAdvanceModalBtn" title="Kapat">✕</button>
+      </div>
+
+      <div class="profile-msg" id="advanceModalMsg"></div>
+
+      <div class="modal-form">
+        <div class="field">
+          <label for="advanceModalDate">Tarih</label>
+          <input type="date" id="advanceModalDate" required />
+        </div>
+        <div class="field">
+          <label for="advanceModalAmount">Alınan Tutar (TL)</label>
+          <input type="number" id="advanceModalAmount" min="1" step="any" placeholder="Örn: 1250" />
+        </div>
+
+        <!-- Yeni Ekleme Butonları -->
+        <div class="modal-actions-stack" id="advanceAddActions">
+          <button type="button" class="btn-amber-primary" id="saveAdvanceOnlyBtn">Sadece Para Kaydet (Mesai Yok)</button>
+          <button type="button" class="btn-primary" id="attachAdvanceToShiftBtn">Mesai ile Birlikte Ekle</button>
+          <button type="button" class="btn-secondary" id="clearPendingAdvanceBtn" style="display: none;">Kaldır</button>
+        </div>
+
+        <!-- Mevcut Kaydı Düzenleme Butonu -->
+        <div class="modal-actions-stack" id="advanceEditActions" style="display: none;">
+          <button type="button" class="btn-amber-primary" id="updateAdvanceBtn">Güncelle</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -966,7 +1016,7 @@
       <div class="profile-section">
         <div class="profile-section-title">Şifre Değiştir</div>
         <div class="field">
-          <label for="profileCurrentPass">Mevcut Şifre</label>
+          <label for="profileCurrentPass">Mevcut Şifreniz</label>
           <input type="text" id="profileCurrentPass" name="md_cur_pass" class="masked-input" placeholder="Mevcut şifreniz" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
         </div>
         <div class="field">
@@ -1010,6 +1060,7 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    // Sabit Firebase yapılandırması
     const firebaseConfig = {
       apiKey: "AIzaSyCLW0gKGhcvsEZzM17YKFUuPXObq0PqTOM",
       authDomain: "mesai-defteri-de759.firebaseapp.com",
@@ -1041,7 +1092,11 @@
     let currentYear = new Date().getFullYear();
     let currentMonth = new Date().getMonth();
     let editingId = null;
-    let isAdvanceOpen = false;
+
+    // Mesai formuna iliştirilmiş bekleyen avans ({ amount, time } veya null)
+    let pendingAdvance = null;
+    // Alt listeden düzenlenen avans kaydının ID'si (veya null)
+    let editingAdvanceId = null;
 
     // Ekran ve Auth elemanları
     const loadingScreen = document.getElementById("loadingScreen");
@@ -1077,8 +1132,258 @@
     const profileConfirmPass = document.getElementById("profileConfirmPass");
     const savePasswordBtn = document.getElementById("savePasswordBtn");
 
+    // Uygulama elemanları
+    const startSelect = document.getElementById("startTime");
+    const endSelect = document.getElementById("endTime");
+    const dateInput = document.getElementById("shiftDate");
+    const shiftForm = document.getElementById("shiftForm");
+    const entryListEl = document.getElementById("entryList");
+    const entryCountText = document.getElementById("entryCountText");
+    const dailyDurationText = document.getElementById("dailyDurationText");
+    const monthTitleEl = document.getElementById("monthTitle");
+    const summaryBox = document.getElementById("summaryBox");
+    const totalHoursText = document.getElementById("totalHoursText");
+    const progressFill = document.getElementById("progressFill");
+    const summarySub = document.getElementById("summarySub");
+    const congratsMsg = document.getElementById("congratsMsg");
+    const formTitle = document.getElementById("formTitle");
+    const saveBtn = document.getElementById("saveBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    // İçeriden Para Aldım modal ve liste elemanları
+    const openAdvanceModalBtn = document.getElementById("openAdvanceModalBtn");
+    const advanceModalOverlay = document.getElementById("advanceModalOverlay");
+    const advanceModalTitle = document.getElementById("advanceModalTitle");
+    const closeAdvanceModalBtn = document.getElementById("closeAdvanceModalBtn");
+    const advanceModalMsg = document.getElementById("advanceModalMsg");
+    const advanceModalDate = document.getElementById("advanceModalDate");
+    const advanceModalAmount = document.getElementById("advanceModalAmount");
+    const advanceAddActions = document.getElementById("advanceAddActions");
+    const advanceEditActions = document.getElementById("advanceEditActions");
+    const saveAdvanceOnlyBtn = document.getElementById("saveAdvanceOnlyBtn");
+    const attachAdvanceToShiftBtn = document.getElementById("attachAdvanceToShiftBtn");
+    const clearPendingAdvanceBtn = document.getElementById("clearPendingAdvanceBtn");
+    const updateAdvanceBtn = document.getElementById("updateAdvanceBtn");
+    const advanceListEl = document.getElementById("advanceList");
+    const advanceTotalText = document.getElementById("advanceTotalText");
+
+    // Geriye dönük uyumlu avans yardımcıları
+    function getAdvanceAmount(item) {
+      return Number(item.advanceAmount || item.advance || 0);
+    }
+
+    function getAdvanceTime(item) {
+      return item.advanceTime || item.time || "";
+    }
+
+    function formatTL(val) {
+      const num = Number(val) || 0;
+      return new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 }).format(num) + " TL";
+    }
+
+    function getCurrentClockTime() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const min = String(now.getMinutes()).padStart(2, "0");
+      const sec = String(now.getSeconds()).padStart(2, "0");
+      return `${hh}:${min}:${sec}`;
+    }
+
+    function updateAdvanceButtonLabel() {
+      if (pendingAdvance && pendingAdvance.amount > 0) {
+        openAdvanceModalBtn.textContent = `İçeriden: ${formatTL(pendingAdvance.amount)}`;
+        openAdvanceModalBtn.classList.add("has-pending");
+      } else {
+        openAdvanceModalBtn.textContent = "İçeriden Para Aldım";
+        openAdvanceModalBtn.classList.remove("has-pending");
+      }
+    }
+
+    function showAdvanceModalError(msg) {
+      advanceModalMsg.textContent = msg;
+      advanceModalMsg.className = "profile-msg error";
+    }
+
+    function clearAdvanceModalMsg() {
+      advanceModalMsg.textContent = "";
+      advanceModalMsg.className = "profile-msg";
+    }
+
+    function openAdvanceModalForNew() {
+      editingAdvanceId = null;
+      clearAdvanceModalMsg();
+      advanceModalTitle.textContent = "İçeriden Para Aldım";
+      advanceModalDate.value = dateInput.value || getLocalTodayISO();
+      advanceModalDate.disabled = false;
+      advanceModalAmount.value = pendingAdvance && pendingAdvance.amount > 0 ? pendingAdvance.amount : "";
+      advanceAddActions.style.display = "flex";
+      advanceEditActions.style.display = "none";
+      clearPendingAdvanceBtn.style.display = pendingAdvance && pendingAdvance.amount > 0 ? "block" : "none";
+      advanceModalOverlay.classList.add("open");
+      setTimeout(() => advanceModalAmount.focus(), 50);
+    }
+
+    function openAdvanceModalForEdit(id) {
+      const target = entries.find(item => item.id === id);
+      if (!target) return;
+      editingAdvanceId = id;
+      clearAdvanceModalMsg();
+      advanceModalTitle.textContent = "İçeriden Alınan Parayı Düzenle";
+      advanceModalDate.value = target.date || getLocalTodayISO();
+      // Eğer kaydın mesaisi varsa tarihi mesai kaydına bağlıdır; sadece para kaydıysa tarih değiştirilebilir
+      advanceModalDate.disabled = target.hasShift !== false;
+      advanceModalAmount.value = getAdvanceAmount(target) || "";
+      advanceAddActions.style.display = "none";
+      advanceEditActions.style.display = "flex";
+      advanceModalOverlay.classList.add("open");
+      setTimeout(() => advanceModalAmount.focus(), 50);
+    }
+
+    function closeAdvanceModal() {
+      advanceModalOverlay.classList.remove("open");
+      clearAdvanceModalMsg();
+      editingAdvanceId = null;
+    }
+
+    openAdvanceModalBtn.addEventListener("click", openAdvanceModalForNew);
+    closeAdvanceModalBtn.addEventListener("click", closeAdvanceModal);
+    advanceModalOverlay.addEventListener("click", (e) => {
+      if (e.target === advanceModalOverlay) {
+        closeAdvanceModal();
+      }
+    });
+
+    // Sadece Para Kaydet (Mesai Yok)
+    saveAdvanceOnlyBtn.addEventListener("click", async () => {
+      if (!currentUser || saveAdvanceOnlyBtn.disabled) return;
+      clearAdvanceModalMsg();
+
+      const modalDate = advanceModalDate.value;
+      const rawAmount = parseFloat(advanceModalAmount.value);
+
+      if (!modalDate) {
+        showAdvanceModalError("Lütfen geçerli bir tarih seçin.");
+        return;
+      }
+
+      if (isNaN(rawAmount) || rawAmount <= 0) {
+        showAdvanceModalError("Lütfen geçerli bir tutar girin.");
+        return;
+      }
+
+      const amount = Math.round(rawAmount * 100) / 100;
+      saveAdvanceOnlyBtn.disabled = true;
+      saveAdvanceOnlyBtn.textContent = "Kaydediliyor...";
+
+      try {
+        await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
+          hasShift: false,
+          date: modalDate,
+          start: "",
+          end: "",
+          hours: 0,
+          advanceAmount: amount,
+          advanceTime: getCurrentClockTime(),
+          createdAt: Date.now()
+        });
+
+        const [yStr, mStr] = modalDate.split("-");
+        currentYear = Number(yStr);
+        currentMonth = Number(mStr) - 1;
+
+        pendingAdvance = null;
+        updateAdvanceButtonLabel();
+        closeAdvanceModal();
+        renderAll();
+      } catch {
+        showAdvanceModalError("Kayıt buluta gönderilemedi. Bağlantınızı kontrol edin.");
+      } finally {
+        saveAdvanceOnlyBtn.disabled = false;
+        saveAdvanceOnlyBtn.textContent = "Sadece Para Kaydet (Mesai Yok)";
+      }
+    });
+
+    // Mesai ile Birlikte Ekle
+    attachAdvanceToShiftBtn.addEventListener("click", () => {
+      clearAdvanceModalMsg();
+      const modalDate = advanceModalDate.value;
+      const rawAmount = parseFloat(advanceModalAmount.value);
+
+      if (!modalDate) {
+        showAdvanceModalError("Lütfen geçerli bir tarih seçin.");
+        return;
+      }
+
+      if (isNaN(rawAmount) || rawAmount <= 0) {
+        showAdvanceModalError("Lütfen geçerli bir tutar girin.");
+        return;
+      }
+
+      const amount = Math.round(rawAmount * 100) / 100;
+      dateInput.value = modalDate;
+      pendingAdvance = {
+        amount: amount,
+        time: getCurrentClockTime()
+      };
+      updateAdvanceButtonLabel();
+      closeAdvanceModal();
+    });
+
+    // Bekleyen avansı formdan kaldır
+    clearPendingAdvanceBtn.addEventListener("click", () => {
+      pendingAdvance = null;
+      updateAdvanceButtonLabel();
+      closeAdvanceModal();
+    });
+
+    // Mevcut avansı güncelle
+    updateAdvanceBtn.addEventListener("click", async () => {
+      if (!currentUser || !editingAdvanceId || updateAdvanceBtn.disabled) return;
+      clearAdvanceModalMsg();
+
+      const target = entries.find(item => item.id === editingAdvanceId);
+      if (!target) {
+        closeAdvanceModal();
+        return;
+      }
+
+      const modalDate = advanceModalDate.value;
+      const rawAmount = parseFloat(advanceModalAmount.value);
+
+      if (target.hasShift === false && !modalDate) {
+        showAdvanceModalError("Lütfen geçerli bir tarih seçin.");
+        return;
+      }
+
+      if (isNaN(rawAmount) || rawAmount <= 0) {
+        showAdvanceModalError("Lütfen geçerli bir tutar girin.");
+        return;
+      }
+
+      const amount = Math.round(rawAmount * 100) / 100;
+      updateAdvanceBtn.disabled = true;
+      updateAdvanceBtn.textContent = "Güncelleniyor...";
+
+      try {
+        const updatePayload = {
+          advanceAmount: amount
+        };
+        if (target.hasShift === false) {
+          updatePayload.date = modalDate;
+        }
+        await updateDoc(doc(db, "users", currentUser.uid, "shifts", editingAdvanceId), updatePayload);
+        closeAdvanceModal();
+      } catch {
+        showAdvanceModalError("Güncelleme sırasında bir hata oluştu.");
+      } finally {
+        updateAdvanceBtn.disabled = false;
+        updateAdvanceBtn.textContent = "Güncelle";
+      }
+    });
+
+    // Yerel şifre saklama (Profil modalında otomatik doldurma için)
     function getSavedPassKey(uid) {
-      return `md_saved_pwd_${uid}`;
+      return `mesai_defteri_saved_pass_${uid}`;
     }
 
     function saveLocalPassword(uid, pwd) {
@@ -1103,6 +1408,7 @@
       } catch {}
     }
 
+    // Canlı tarih ve saat
     function updateLiveDateTime() {
       const now = new Date();
       const dd = String(now.getDate()).padStart(2, "0");
@@ -1122,59 +1428,6 @@
       document.querySelectorAll(".masked-input").forEach((el) => {
         el.type = "password";
       });
-    }
-
-    // Uygulama elemanları
-    const startSelect = document.getElementById("startTime");
-    const endSelect = document.getElementById("endTime");
-    const dateInput = document.getElementById("shiftDate");
-    const shiftForm = document.getElementById("shiftForm");
-    const entryListEl = document.getElementById("entryList");
-    const entryCountText = document.getElementById("entryCountText");
-    const dailyDurationText = document.getElementById("dailyDurationText");
-    const monthTitleEl = document.getElementById("monthTitle");
-    const summaryBox = document.getElementById("summaryBox");
-    const totalHoursText = document.getElementById("totalHoursText");
-    const progressFill = document.getElementById("progressFill");
-    const summarySub = document.getElementById("summarySub");
-    const congratsMsg = document.getElementById("congratsMsg");
-    const formTitle = document.getElementById("formTitle");
-    const saveBtn = document.getElementById("saveBtn");
-    const cancelEditBtn = document.getElementById("cancelEditBtn");
-
-    // İçeriden Para Aldım elemanları
-    const toggleAdvanceBtn = document.getElementById("toggleAdvanceBtn");
-    const advanceInputBox = document.getElementById("advanceInputBox");
-    const advanceAmountInput = document.getElementById("advanceAmount");
-    const advanceListEl = document.getElementById("advanceList");
-    const advanceTotalText = document.getElementById("advanceTotalText");
-
-    function setAdvanceBoxOpen(open) {
-      isAdvanceOpen = open;
-      advanceInputBox.style.display = open ? "block" : "none";
-      toggleAdvanceBtn.classList.toggle("active", open);
-      if (open) {
-        advanceAmountInput.focus();
-      } else {
-        advanceAmountInput.value = "";
-      }
-    }
-
-    toggleAdvanceBtn.addEventListener("click", () => {
-      setAdvanceBoxOpen(!isAdvanceOpen);
-    });
-
-    function getCurrentClockTime() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const min = String(now.getMinutes()).padStart(2, "0");
-      const sec = String(now.getSeconds()).padStart(2, "0");
-      return `${hh}:${min}:${sec}`;
-    }
-
-    function formatCurrencyTR(val) {
-      const num = Number(val) || 0;
-      return `${num.toLocaleString("tr-TR", { maximumFractionDigits: 2 })} TL`;
     }
 
     function usernameToInternalEmail(rawName) {
@@ -1254,8 +1507,13 @@
       }
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && profileModalOverlay.classList.contains("open")) {
-        closeProfileModal();
+      if (e.key === "Escape") {
+        if (profileModalOverlay.classList.contains("open")) {
+          closeProfileModal();
+        }
+        if (advanceModalOverlay.classList.contains("open")) {
+          closeAdvanceModal();
+        }
       }
     });
 
@@ -1571,6 +1829,7 @@
       try {
         const uidToClear = currentUser ? currentUser.uid : null;
         closeProfileModal();
+        closeAdvanceModal();
         if (unsubscribeShifts) {
           unsubscribeShifts();
           unsubscribeShifts = null;
@@ -1604,10 +1863,12 @@
         currentPhotoUrl = "";
         entries = [];
         editingId = null;
+        pendingAdvance = null;
         pendingDisplayName = "";
         authUsername.value = "";
         authPassword.value = "";
         closeProfileModal();
+        closeAdvanceModal();
         setAuthMode("login");
         appContainer.style.display = "none";
         authWrapper.style.display = "flex";
@@ -1721,19 +1982,23 @@
       dailyDurationText.textContent = formatHours(hrs);
     }
 
-    function startEditEntry(id) {
+    function startEditShift(id) {
       const target = entries.find(item => item.id === id);
       if (!target) return;
       editingId = id;
       dateInput.value = target.date;
-      startSelect.value = target.start;
-      endSelect.value = target.end;
-      if (Number(target.advanceAmount) > 0) {
-        setAdvanceBoxOpen(true);
-        advanceAmountInput.value = target.advanceAmount;
+      startSelect.value = target.start || "10:30";
+      endSelect.value = target.end || "18:30";
+      const adv = getAdvanceAmount(target);
+      if (adv > 0) {
+        pendingAdvance = {
+          amount: adv,
+          time: getAdvanceTime(target) || getCurrentClockTime()
+        };
       } else {
-        setAdvanceBoxOpen(false);
+        pendingAdvance = null;
       }
+      updateAdvanceButtonLabel();
       formTitle.textContent = "Mesai Kaydını Düzenle";
       saveBtn.textContent = "Güncelle";
       cancelEditBtn.style.display = "inline-block";
@@ -1745,12 +2010,15 @@
       monthTitleEl.textContent = `${TR_MONTHS[currentMonth]} ${currentYear}`;
 
       const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-`;
-      const monthEntries = entries
-        .filter(item => item.date && item.date.startsWith(prefix))
+      const monthAllEntries = entries.filter(item => item.date && item.date.startsWith(prefix));
+
+      // Sadece gerçek mesai kayıtları (hasShift !== false ve hours > 0)
+      const shiftEntries = monthAllEntries
+        .filter(item => item.hasShift !== false && Number(item.hours || 0) > 0)
         .sort((a, b) => a.date.localeCompare(b.date));
 
       const totalHours = Math.round(
-        monthEntries.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
+        shiftEntries.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
       ) / 10;
 
       totalHoursText.textContent = formatHours(totalHours);
@@ -1775,15 +2043,15 @@
         congratsMsg.style.display = "none";
       }
 
-      entryCountText.textContent = `${monthEntries.length} kayıt`;
+      entryCountText.textContent = `${shiftEntries.length} kayıt`;
 
-      if (monthEntries.length === 0) {
+      if (shiftEntries.length === 0) {
         entryListEl.innerHTML = `<div class="empty-state">${TR_MONTHS[currentMonth]} ${currentYear} için henüz mesai kaydı girilmemiş.</div>`;
       } else {
-        entryListEl.innerHTML = monthEntries
+        entryListEl.innerHTML = shiftEntries
           .map(item => {
-            const adv = Number(item.advanceAmount) || 0;
-            const advHtml = adv > 0 ? `<span class="entry-advance">${formatCurrencyTR(adv)}</span>` : "";
+            const adv = getAdvanceAmount(item);
+            const advHtml = adv > 0 ? `<span class="entry-advance">${formatTL(adv)}</span>` : "";
             return `
               <div class="entry-item">
                 <div class="entry-main">
@@ -1802,23 +2070,34 @@
           .join("");
       }
 
-      // İçeriden Alınan Para ve Borçlarım listesi (mesai kayıtlarıyla entegre)
-      const advanceEntries = monthEntries.filter(item => Number(item.advanceAmount) > 0);
-      const totalAdvance = advanceEntries.reduce((sum, item) => sum + Number(item.advanceAmount || 0), 0);
-      advanceTotalText.textContent = totalAdvance > 0 ? `Toplam: ${formatCurrencyTR(totalAdvance)}` : "0 TL";
+      // İçeriden Alınan Para ve Borçlarım listesi (hem mesaili hem mesaisiz tüm avanslar)
+      const advanceEntries = monthAllEntries
+        .filter(item => getAdvanceAmount(item) > 0)
+        .sort((a, b) => {
+          const dateCmp = a.date.localeCompare(b.date);
+          if (dateCmp !== 0) return dateCmp;
+          const timeA = getAdvanceTime(a);
+          const timeB = getAdvanceTime(b);
+          if (timeA && timeB) return timeA.localeCompare(timeB);
+          return Number(a.createdAt || 0) - Number(b.createdAt || 0);
+        });
+
+      const totalAdvances = advanceEntries.reduce((sum, item) => sum + getAdvanceAmount(item), 0);
+      advanceTotalText.textContent = `Toplam: ${formatTL(totalAdvances)}`;
 
       if (advanceEntries.length === 0) {
-        advanceListEl.innerHTML = `<div class="empty-state">${TR_MONTHS[currentMonth]} ${currentYear} için içeriden alınan para veya borç kaydı bulunmuyor.</div>`;
+        advanceListEl.innerHTML = `<div class="empty-state">${TR_MONTHS[currentMonth]} ${currentYear} için içeriden alınan para kaydı bulunmuyor.</div>`;
       } else {
         advanceListEl.innerHTML = advanceEntries
           .map(item => {
-            const timePart = item.advanceTime ? ` • ${item.advanceTime}` : "";
+            const advAmt = getAdvanceAmount(item);
+            const advTime = getAdvanceTime(item);
             return `
               <div class="entry-item">
                 <div class="entry-main">
                   <span class="entry-date">${formatDateTR(item.date)}</span>
-                  ${timePart ? `<span class="advance-time">${item.advanceTime}</span>` : ""}
-                  <span class="advance-amount-val">${formatCurrencyTR(item.advanceAmount)}</span>
+                  ${advTime ? `<span class="advance-time">${advTime}</span>` : ""}
+                  <span class="advance-amount-val">${formatTL(advAmt)}</span>
                 </div>
                 <div class="entry-actions">
                   <button type="button" class="icon-btn" data-action="edit-advance" data-id="${item.id}">Düzenle</button>
@@ -1831,6 +2110,7 @@
       }
     }
 
+    // Mesai Listesi buton aksiyonları
     entryListEl.addEventListener("click", async (e) => {
       const btn = e.target.closest("button[data-action]");
       if (!btn || !currentUser) return;
@@ -1839,11 +2119,23 @@
       const id = btn.dataset.id;
 
       if (action === "edit") {
-        startEditEntry(id);
+        startEditShift(id);
       } else if (action === "delete") {
+        const target = entries.find(item => item.id === id);
+        if (!target) return;
         btn.disabled = true;
         try {
-          await deleteDoc(doc(db, "users", currentUser.uid, "shifts", id));
+          if (getAdvanceAmount(target) > 0) {
+            // Avans varsa mesaiyi kaldırıp sadece avansı koru
+            await updateDoc(doc(db, "users", currentUser.uid, "shifts", id), {
+              hasShift: false,
+              start: "",
+              end: "",
+              hours: 0
+            });
+          } else {
+            await deleteDoc(doc(db, "users", currentUser.uid, "shifts", id));
+          }
           if (editingId === id) {
             resetForm();
           }
@@ -1854,6 +2146,7 @@
       }
     });
 
+    // İçeriden Alınan Para listesi buton aksiyonları
     advanceListEl.addEventListener("click", async (e) => {
       const btn = e.target.closest("button[data-action]");
       if (!btn || !currentUser) return;
@@ -1862,16 +2155,25 @@
       const id = btn.dataset.id;
 
       if (action === "edit-advance") {
-        startEditEntry(id);
+        openAdvanceModalForEdit(id);
       } else if (action === "delete-advance") {
+        const target = entries.find(item => item.id === id);
+        if (!target) return;
         btn.disabled = true;
         try {
-          await updateDoc(doc(db, "users", currentUser.uid, "shifts", id), {
-            advanceAmount: 0,
-            advanceTime: ""
-          });
+          if (target.hasShift === false) {
+            // Sadece para kaydıysa dokümanı tamamen sil
+            await deleteDoc(doc(db, "users", currentUser.uid, "shifts", id));
+          } else {
+            // Mesai kaydı da varsa sadece para bilgisini sıfırla
+            await updateDoc(doc(db, "users", currentUser.uid, "shifts", id), {
+              advanceAmount: 0,
+              advanceTime: ""
+            });
+          }
           if (editingId === id) {
-            setAdvanceBoxOpen(false);
+            pendingAdvance = null;
+            updateAdvanceButtonLabel();
           }
         } catch {
           btn.disabled = false;
@@ -1882,12 +2184,13 @@
 
     function resetForm() {
       editingId = null;
+      pendingAdvance = null;
+      updateAdvanceButtonLabel();
       formTitle.textContent = "Günlük Mesai Ekle";
       saveBtn.textContent = "Kaydet";
       cancelEditBtn.style.display = "none";
       startSelect.value = "10:30";
       endSelect.value = "18:30";
-      setAdvanceBoxOpen(false);
       updateDailyPreview();
     }
 
@@ -1901,8 +2204,8 @@
       if (!dateVal) return;
 
       const hoursVal = calcHours(startVal, endVal);
-      const rawAdvance = isAdvanceOpen ? parseFloat(advanceAmountInput.value) : 0;
-      const advanceVal = !isNaN(rawAdvance) && rawAdvance > 0 ? Math.round(rawAdvance * 100) / 100 : 0;
+      const advAmt = pendingAdvance && pendingAdvance.amount > 0 ? pendingAdvance.amount : 0;
+      const advTime = advAmt > 0 ? (pendingAdvance.time || getCurrentClockTime()) : "";
 
       clearAppError();
       saveBtn.disabled = true;
@@ -1910,31 +2213,24 @@
 
       try {
         if (editingId) {
-          const existing = entries.find(item => item.id === editingId);
-          let advTimeVal = "";
-          if (advanceVal > 0) {
-            if (existing && Number(existing.advanceAmount) === advanceVal && existing.advanceTime) {
-              advTimeVal = existing.advanceTime;
-            } else {
-              advTimeVal = getCurrentClockTime();
-            }
-          }
           await updateDoc(doc(db, "users", currentUser.uid, "shifts", editingId), {
+            hasShift: true,
             date: dateVal,
             start: startVal,
             end: endVal,
             hours: hoursVal,
-            advanceAmount: advanceVal,
-            advanceTime: advTimeVal
+            advanceAmount: advAmt,
+            advanceTime: advTime
           });
         } else {
           await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
+            hasShift: true,
             date: dateVal,
             start: startVal,
             end: endVal,
             hours: hoursVal,
-            advanceAmount: advanceVal,
-            advanceTime: advanceVal > 0 ? getCurrentClockTime() : "",
+            advanceAmount: advAmt,
+            advanceTime: advTime,
             createdAt: Date.now()
           });
         }

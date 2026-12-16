@@ -6,7 +6,6 @@
   <title>Mesai Defteri</title>
   <link rel="icon" type="image/png" href="favicon.png.png?v=2" />
   <link rel="apple-touch-icon" href="favicon.png.png?v=2" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
       --bg-main: #141416;
@@ -539,124 +538,287 @@
       background: var(--bg-hover);
     }
 
-    /* Sabahçı & Akşamcı Özel Renkleri */
-    .quick-btn.morning {
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      color: #fcd34d;
-      font-weight: 600;
-    }
-
-    .quick-btn.morning:hover {
-      background: rgba(245, 158, 11, 0.3);
-      border-color: #fbbf24;
-      color: #fef08a;
-    }
-
-    .quick-btn.evening {
-      background: #0b0c12;
-      border: 1px solid #3b3d54;
-      color: #c7d2fe;
-      font-weight: 600;
-    }
-
-    .quick-btn.evening:hover {
-      background: #141624;
-      border-color: #6366f1;
-      color: #e0e7ff;
-    }
-
-    /* Mesai Çarpanı Seçici */
-    .multiplier-wrap {
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .multiplier-label {
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
       display: block;
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
 
-    .multiplier-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+    .field input,
+    .field select {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .daily-preview {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .daily-preview strong {
+      color: var(--text-main);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* İçeriden Para Aldım Butonu */
+    .btn-advance {
+      background: var(--bg-input);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-advance:hover {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: #f59e0b;
+    }
+
+    .btn-advance:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entry-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 4px;
+      padding: 11px 14px;
     }
 
-    @media (max-width: 520px) {
-      .multiplier-group {
-        grid-template-columns: 1fr;
-      }
+    .entry-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
-    .mult-btn {
+    .entry-date {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .entry-range {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .entry-duration {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #60a5fa;
+    }
+
+    .entry-advance {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fb923c;
+      margin-left: 6px;
+    }
+
+    .advance-total-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fb923c;
+    }
+
+    .advance-time {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .advance-amount-val {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fb923c;
+    }
+
+    .entry-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
       background: transparent;
       color: var(--text-muted);
-      border: 1px solid transparent;
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-size: 0.83rem;
-      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .mult-btn:hover {
+    .icon-btn:hover {
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .mult-btn.active-normal {
       background: var(--bg-hover);
-      color: var(--text-main);
-      border-color: #454550;
     }
 
-    .mult-btn.active-overtime {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border-color: rgba(251, 191, 36, 0.5);
+    .icon-btn.del:hover {
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
-    .mult-btn.active-holiday {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.55);
-    }
-
-    /* Çarpan Rozetleri */
-    .mult-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      vertical-align: middle;
-    }
-
-    .mult-badge-overtime {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-
-    .mult-badge-holiday {
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .mult-raw {
-      font-size: 0.76rem;
+    .empty-state {
+      text-align: center;
       color: var(--text-muted);
-      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 24px 12px;
+    }
+
+    .app-error {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #fca5a5;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Avans Modalı Yardımcı Stiller */
+    .advance-modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .advance-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .advance-modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .advance-modal-actions button {
+      width: 100%;
+    }
+
+    /* Tüm Aylar Toplamı & Tarih Aralığı Hesapla */
+    .alltime-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alltime-label {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      font-weight: 600;
     }
 
     .alltime-meta {
@@ -718,87 +880,6 @@
       font-size: 0.84rem;
       padding: 10px 12px;
       border-radius: 10px;
-    }
-
-    /* Rapor ve Dışa Aktar Bölümü */
-    .export-section {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .scope-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .scope-pill {
-      background: var(--bg-input);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .scope-pill:hover {
-      background: var(--bg-hover);
-      color: var(--text-main);
-    }
-
-    .scope-pill.active {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.5);
-    }
-
-    .export-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 600px) {
-      .export-actions {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .export-btn {
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-    }
-
-    .export-btn:hover {
-      background: var(--bg-hover);
-      border-color: #454550;
-    }
-
-    .export-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .export-btn.copied {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: #86efac;
     }
   </style>
 </head>
@@ -873,11 +954,11 @@
 
     <!-- Günlük Mesai Ekle Kartı -->
     <div class="card">
-      <div class="section-title" id="formTitle">Günlük Mesai Ekle</div>
+      <div class="section-title" id="formTitle">GÜNLÜK MESAİ EKLE</div>
 
       <div class="quick-row">
-        <button type="button" class="quick-btn morning" id="presetMorning">Sabahçı (10:30 - 18:30) ☀️</button>
-        <button type="button" class="quick-btn evening" id="presetEvening">Akşamcı (18:30 - 02:30) 🌙</button>
+        <button type="button" class="quick-btn" id="presetMorning">Sabahçı (10:30 - 18:30)</button>
+        <button type="button" class="quick-btn" id="presetEvening">Akşamcı (18:30 - 02:30)</button>
       </div>
 
       <form id="shiftForm">
@@ -893,15 +974,6 @@
           <div class="field">
             <label for="endTime">Bitiş Saati</label>
             <select id="endTime" required></select>
-          </div>
-        </div>
-
-        <div class="multiplier-wrap">
-          <span class="multiplier-label">Mesai Çarpanı</span>
-          <div class="multiplier-group" id="multiplierGroup">
-            <button type="button" class="mult-btn active-normal" data-mult="1">Normal (1x)</button>
-            <button type="button" class="mult-btn" data-mult="1.5">Fazla Mesai (1.5x)</button>
-            <button type="button" class="mult-btn" data-mult="2">Resmi Tatil (2x)</button>
           </div>
         </div>
 
@@ -949,7 +1021,7 @@
       </div>
 
       <div class="range-section">
-        <div class="section-title">BELİRLİ TARİH ARALIĞI HESAPLA</div>
+        <div class="section-title">Belirli Tarih Aralığı Hesapla</div>
 
         <div class="range-grid">
           <div class="field">
@@ -972,20 +1044,38 @@
           <div class="range-result-hours" id="rangeResultHours">0 saat</div>
         </div>
       </div>
+    </div>
+  </div>
 
-      <div class="export-section">
-        <div class="section-title">RAPOR VE DIŞA AKTAR</div>
+  <!-- İçeriden Para Aldım Modalı -->
+  <div class="modal-overlay" id="advanceModalOverlay">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="advanceModalTitle">
+      <div class="modal-header">
+        <h2 id="advanceModalTitle">İçeriden Para Aldım</h2>
+        <button type="button" class="modal-close" id="closeAdvanceModalBtn" title="Kapat">✕</button>
+      </div>
 
-        <div class="scope-pills" id="exportScopePills">
-          <button type="button" class="scope-pill active" data-scope="month" id="scopeMonthPill">Seçili Ay</button>
-          <button type="button" class="scope-pill" data-scope="range">Tarih Aralığı</button>
-          <button type="button" class="scope-pill" data-scope="all">Tüm Kayıtlar</button>
+      <div class="profile-msg" id="advanceModalMsg"></div>
+
+      <div class="advance-modal-body">
+        <div class="field">
+          <label for="advanceModalDate">Tarih</label>
+          <input type="date" id="advanceModalDate" required />
+        </div>
+        <div class="field">
+          <label for="advanceModalAmount">Alınan Tutar (TL)</label>
+          <input type="number" id="advanceModalAmount" min="1" step="any" placeholder="Örn: 5000" />
+        </div>
+        <div class="advance-note" id="advanceTimeNote">Kayıt saati o anki saat olarak otomatik eklenecektir.</div>
+
+        <div class="advance-modal-actions" id="advanceAddActions">
+          <button type="button" class="btn-advance" id="saveAdvanceOnlyBtn">Sadece Para Kaydet (Mesai Yok)</button>
+          <button type="button" class="btn-primary" id="saveAdvanceWithShiftBtn">Mesai ile Birlikte Ekle</button>
         </div>
 
-        <div class="export-actions">
-          <button type="button" class="export-btn" id="copySummaryBtn">📋 Özeti Kopyala</button>
-          <button type="button" class="export-btn" id="downloadPdfBtn">📄 PDF İndir</button>
-          <button type="button" class="export-btn" id="downloadCsvBtn">📊 Excel (CSV) İndir</button>
+        <div class="advance-modal-actions" id="advanceEditActions" style="display: none;">
+          <button type="button" class="btn-primary" id="updateAdvanceBtn">Güncelle</button>
+          <button type="button" class="btn-secondary" id="cancelAdvanceEditBtn">İptal</button>
         </div>
       </div>
     </div>
@@ -1101,7 +1191,7 @@
     let pendingDisplayName = "";
     let currentDisplayName = "";
     let currentPhotoUrl = "";
-    let shifts = [];
+    let entries = [];
     let advances = [];
     let unsubscribeShifts = null;
     let unsubscribeAdvances = null;
@@ -1110,8 +1200,8 @@
     let currentMonth = new Date().getMonth();
     let editingShiftId = null;
     let editingAdvanceId = null;
-    let selectedMultiplier = 1;
-    let exportScope = "month";
+
+    // Ekran ve Auth elemanları
     const loadingScreen = document.getElementById("loadingScreen");
     const authWrapper = document.getElementById("authWrapper");
     const appContainer = document.getElementById("appContainer");
@@ -1162,20 +1252,21 @@
     const formTitle = document.getElementById("formTitle");
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
-    const multiplierGroup = document.getElementById("multiplierGroup");
 
-    // Rapor ve Dışa Aktar elemanları
-    const exportScopePills = document.getElementById("exportScopePills");
-    const scopeMonthPill = document.getElementById("scopeMonthPill");
-    const copySummaryBtn = document.getElementById("copySummaryBtn");
-    const downloadPdfBtn = document.getElementById("downloadPdfBtn");
-    const downloadCsvBtn = document.getElementById("downloadCsvBtn");
+    // İçeriden Para Aldım elemanları
+    const openAdvanceModalBtn = document.getElementById("openAdvanceModalBtn");
+    const advanceModalOverlay = document.getElementById("advanceModalOverlay");
+    const closeAdvanceModalBtn = document.getElementById("closeAdvanceModalBtn");
+    const advanceModalTitle = document.getElementById("advanceModalTitle");
+    const advanceModalMsg = document.getElementById("advanceModalMsg");
+    const advanceModalDate = document.getElementById("advanceModalDate");
     const advanceModalAmount = document.getElementById("advanceModalAmount");
     const advanceAddActions = document.getElementById("advanceAddActions");
     const advanceEditActions = document.getElementById("advanceEditActions");
     const saveAdvanceOnlyBtn = document.getElementById("saveAdvanceOnlyBtn");
     const saveAdvanceWithShiftBtn = document.getElementById("saveAdvanceWithShiftBtn");
     const updateAdvanceBtn = document.getElementById("updateAdvanceBtn");
+    const cancelAdvanceEditBtn = document.getElementById("cancelAdvanceEditBtn");
     const advanceListEl = document.getElementById("advanceList");
     const advanceTotalText = document.getElementById("advanceTotalText");
 
@@ -1342,6 +1433,7 @@
 
     openAdvanceModalBtn.addEventListener("click", openAdvanceModalForNew);
     closeAdvanceModalBtn.addEventListener("click", closeAdvanceModal);
+    cancelAdvanceEditBtn.addEventListener("click", closeAdvanceModal);
     advanceModalOverlay.addEventListener("click", (e) => {
       if (e.target === advanceModalOverlay) {
         closeAdvanceModal();
@@ -1376,8 +1468,7 @@
           date: modalDate,
           time: getCurrentClockTime(),
           amount: amount,
-          createdAt: Date.now(),
-          shiftId: null
+          createdAt: Date.now()
         });
 
         const [yStr, mStr] = modalDate.split("-");
@@ -1416,22 +1507,17 @@
       const amount = Math.round(rawAmount * 100) / 100;
       const startVal = startSelect.value;
       const endVal = endSelect.value;
-      const rawHoursVal = calcHours(startVal, endVal);
-      const multVal = selectedMultiplier;
-      const hoursVal = Math.round(rawHoursVal * multVal * 10) / 10;
+      const hoursVal = calcHours(startVal, endVal);
 
       saveAdvanceOnlyBtn.disabled = true;
       saveAdvanceWithShiftBtn.disabled = true;
       saveAdvanceWithShiftBtn.textContent = "Kaydediliyor...";
 
       try {
-        const shiftDocRef = await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
+        await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
           date: modalDate,
           start: startVal,
           end: endVal,
-          rawHours: rawHoursVal,
-          multiplier: multVal,
-          multiplierLabel: getMultiplierLabel(multVal),
           hours: hoursVal,
           createdAt: Date.now()
         });
@@ -1440,8 +1526,7 @@
           date: modalDate,
           time: getCurrentClockTime(),
           amount: amount,
-          createdAt: Date.now(),
-          shiftId: shiftDocRef.id
+          createdAt: Date.now()
         });
 
         const [yStr, mStr] = modalDate.split("-");
@@ -1492,7 +1577,7 @@
         showAdvanceModalError("Güncelleme sırasında bir hata oluştu.");
       } finally {
         updateAdvanceBtn.disabled = false;
-        updateAdvanceBtn.textContent = "Tutarı Güncelle";
+        updateAdvanceBtn.textContent = "Güncelle";
       }
     });
 
@@ -1914,7 +1999,7 @@
         currentUser = null;
         currentDisplayName = "";
         currentPhotoUrl = "";
-        shifts = [];
+        entries = [];
         advances = [];
         editingShiftId = null;
         editingAdvanceId = null;
@@ -1966,7 +2051,7 @@
         shiftsRef,
         (snapshot) => {
           clearAppError();
-          shifts = snapshot.docs.map((d) => ({
+          entries = snapshot.docs.map((d) => ({
             id: d.id,
             ...d.data()
           }));
@@ -2027,62 +2112,25 @@
       return Math.round((endH - startH) * 10) / 10;
     }
 
-    function getMultiplierLabel(mult) {
-      if (mult === 2) return "Resmi Tatil";
-      if (mult === 1.5) return "Fazla Mesai";
-      return "Normal";
-    }
-
-    function setMultiplierUI(mult) {
-      selectedMultiplier = Number(mult) || 1;
-      multiplierGroup.querySelectorAll(".mult-btn").forEach((btn) => {
-        const val = Number(btn.dataset.mult);
-        btn.classList.remove("active-normal", "active-overtime", "active-holiday");
-        if (val === selectedMultiplier) {
-          if (val === 2) btn.classList.add("active-holiday");
-          else if (val === 1.5) btn.classList.add("active-overtime");
-          else btn.classList.add("active-normal");
-        }
-      });
-      updateDailyPreview();
-    }
-
-    multiplierGroup.addEventListener("click", (e) => {
-      const btn = e.target.closest(".mult-btn");
-      if (!btn) return;
-      setMultiplierUI(Number(btn.dataset.mult));
-    });
-
     function updateDailyPreview() {
-      const rawHrs = calcHours(startSelect.value, endSelect.value);
-      const effHrs = Math.round(rawHrs * selectedMultiplier * 10) / 10;
-      if (selectedMultiplier === 1) {
-        dailyDurationText.innerHTML = formatHours(effHrs);
-      } else {
-        const badgeClass = selectedMultiplier === 2 ? "mult-badge-holiday" : "mult-badge-overtime";
-        const label = getMultiplierLabel(selectedMultiplier);
-        dailyDurationText.innerHTML = `${formatHours(rawHrs)} × ${selectedMultiplier} = ${formatHours(effHrs)} <span class="mult-badge ${badgeClass}">${label}</span>`;
-      }
+      const hrs = calcHours(startSelect.value, endSelect.value);
+      dailyDurationText.textContent = formatHours(hrs);
     }
 
     // Tüm Aylar Toplamı & Tarih Aralığı Hesaplaması
     function renderAllTimeAndRange() {
-      const validShifts = shifts.filter(
-        item => item.date && item.hasShift !== false && Number(item.hours || 0) > 0
+      const validShifts = entries.filter(
+        item => item.date && Number(item.hours || 0) > 0
       );
 
       const grandTotalHours = Math.round(
         validShifts.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
       ) / 10;
 
-      const grandTotalAdvances = Math.round(
-        advances.reduce((sum, item) => sum + Number(item.amount || 0), 0) * 100
-      ) / 100;
-
       const distinctMonths = new Set(validShifts.map(item => item.date.slice(0, 7)));
 
       allTimeTotalHoursEl.textContent = formatHours(grandTotalHours);
-      allTimeMetaEl.textContent = `Toplam ${validShifts.length} kayıt • ${distinctMonths.size} farklı ay • Toplam Avans: ${formatTL(grandTotalAdvances)}`;
+      allTimeMetaEl.textContent = `Toplam ${validShifts.length} kayıt • ${distinctMonths.size} farklı ay`;
 
       const startVal = rangeStartDateInput.value;
       const endVal = rangeEndDateInput.value;
@@ -2113,28 +2161,18 @@
         rangeShifts.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
       ) / 10;
 
-      const rangeAdvances = advances.filter(
-        item => item.date && item.date >= startVal && item.date <= endVal && Number(item.amount || 0) > 0
-      );
-
-      const rangeTotalAdvances = Math.round(
-        rangeAdvances.reduce((sum, item) => sum + Number(item.amount || 0), 0) * 100
-      ) / 100;
-
-      rangeResultMetaEl.textContent = `${rangeShifts.length} kayıt • Avans: ${formatTL(rangeTotalAdvances)}`;
+      rangeResultMetaEl.textContent = `${rangeShifts.length} kayıt`;
       rangeResultHoursEl.textContent = formatHours(rangeTotalHours);
     }
 
     // Ana Render Fonksiyonu
     function renderAll() {
-      const monthLabel = `${TR_MONTHS[currentMonth]} ${currentYear}`;
-      monthTitleEl.textContent = monthLabel;
-      scopeMonthPill.textContent = `Seçili Ay (${monthLabel})`;
+      monthTitleEl.textContent = `${TR_MONTHS[currentMonth]} ${currentYear}`;
       const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-`;
 
       // Seçili ayın geçerli mesai kayıtları
-      const monthShifts = shifts
-        .filter(item => item.date && item.date.startsWith(prefix) && item.hasShift !== false && Number(item.hours || 0) > 0)
+      const monthShifts = entries
+        .filter(item => item.date && item.date.startsWith(prefix) && Number(item.hours || 0) > 0)
         .sort((a, b) => a.date.localeCompare(b.date));
 
       const totalHours = Math.round(
@@ -2171,26 +2209,16 @@
       } else {
         entryListEl.innerHTML = monthShifts
           .map(item => {
-            // Aynı tarihte veya bu mesaiye bağlı alınan toplam avans
-            const matchedAdvances = advances.filter(
-              adv => adv.shiftId === item.id || adv.date === item.date
-            );
+            // Aynı tarihte alınan toplam avans tutarı
             const dateAdvanceTotal = Math.round(
-              matchedAdvances.reduce((sum, adv) => sum + Number(adv.amount || 0), 0) * 100
+              advances
+                .filter(adv => adv.date === item.date)
+                .reduce((sum, adv) => sum + Number(adv.amount || 0), 0) * 100
             ) / 100;
+
             const advHtml = dateAdvanceTotal > 0
               ? `<span class="entry-advance">${formatTL(dateAdvanceTotal)}</span>`
               : "";
-
-            const mult = Number(item.multiplier) || 1;
-            const rawH = Number(item.rawHours || item.hours || 0);
-            const rawClean = Number.isInteger(rawH) ? rawH : rawH.toFixed(1);
-            let multHtml = "";
-            if (mult > 1) {
-              const badgeClass = mult === 2 ? "mult-badge-holiday" : "mult-badge-overtime";
-              const label = item.multiplierLabel || getMultiplierLabel(mult);
-              multHtml = `<span class="mult-badge ${badgeClass}">${mult}x ${label}</span><span class="mult-raw">(${rawClean}s×${mult})</span>`;
-            }
 
             return `
               <div class="entry-item">
@@ -2198,7 +2226,6 @@
                   <span class="entry-date">${formatDateTR(item.date)}</span>
                   <span class="entry-range">${item.start} – ${item.end}</span>
                   <span class="entry-duration">${formatHours(item.hours)}</span>
-                  ${multHtml}
                   ${advHtml}
                 </div>
                 <div class="entry-actions">
@@ -2259,16 +2286,16 @@
       const id = btn.dataset.id;
 
       if (action === "edit") {
-        const target = shifts.find(item => item.id === id);
+        const target = entries.find(item => item.id === id);
         if (!target) return;
         editingShiftId = id;
         dateInput.value = target.date;
         startSelect.value = target.start || "10:30";
         endSelect.value = target.end || "18:30";
-        setMultiplierUI(Number(target.multiplier) || 1);
-        formTitle.textContent = "Mesai Kaydını Düzenle";
+        formTitle.textContent = "MESAİ KAYDINI DÜZENLE";
         saveBtn.textContent = "Güncelle";
         cancelEditBtn.style.display = "inline-block";
+        updateDailyPreview();
         shiftForm.scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (action === "delete") {
         btn.disabled = true;
@@ -2307,12 +2334,12 @@
 
     function resetForm() {
       editingShiftId = null;
-      formTitle.textContent = "Günlük Mesai Ekle";
+      formTitle.textContent = "GÜNLÜK MESAİ EKLE";
       saveBtn.textContent = "Kaydet";
       cancelEditBtn.style.display = "none";
       startSelect.value = "10:30";
       endSelect.value = "18:30";
-      setMultiplierUI(1);
+      updateDailyPreview();
     }
 
     shiftForm.addEventListener("submit", async (e) => {
@@ -2324,10 +2351,7 @@
       const endVal = endSelect.value;
       if (!dateVal) return;
 
-      const rawHoursVal = calcHours(startVal, endVal);
-      const multVal = selectedMultiplier;
-      const hoursVal = Math.round(rawHoursVal * multVal * 10) / 10;
-      const multLabel = getMultiplierLabel(multVal);
+      const hoursVal = calcHours(startVal, endVal);
 
       clearAppError();
       saveBtn.disabled = true;
@@ -2339,9 +2363,6 @@
             date: dateVal,
             start: startVal,
             end: endVal,
-            rawHours: rawHoursVal,
-            multiplier: multVal,
-            multiplierLabel: multLabel,
             hours: hoursVal
           });
         } else {
@@ -2349,9 +2370,6 @@
             date: dateVal,
             start: startVal,
             end: endVal,
-            rawHours: rawHoursVal,
-            multiplier: multVal,
-            multiplierLabel: multLabel,
             hours: hoursVal,
             createdAt: Date.now()
           });
@@ -2408,326 +2426,6 @@
 
     rangeStartDateInput.addEventListener("change", renderAllTimeAndRange);
     rangeEndDateInput.addEventListener("change", renderAllTimeAndRange);
-
-    // Rapor Kapsam Seçimi ve Dışa Aktarım Fonksiyonları
-    exportScopePills.addEventListener("click", (e) => {
-      const pill = e.target.closest(".scope-pill");
-      if (!pill) return;
-      exportScope = pill.dataset.scope;
-      exportScopePills.querySelectorAll(".scope-pill").forEach((p) => {
-        p.classList.toggle("active", p === pill);
-      });
-    });
-
-    function getExportData() {
-      const validShifts = shifts.filter(
-        item => item.date && item.hasShift !== false && Number(item.hours || 0) > 0
-      );
-      const validAdvances = advances.filter(
-        item => item.date && Number(item.amount || 0) > 0
-      );
-
-      let title = "";
-      let filenameSlug = "";
-      let filteredShifts = [];
-      let filteredAdvances = [];
-
-      if (exportScope === "month") {
-        const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-`;
-        title = `${TR_MONTHS[currentMonth]} ${currentYear}`;
-        filenameSlug = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}`;
-        filteredShifts = validShifts.filter(item => item.date.startsWith(prefix));
-        filteredAdvances = validAdvances.filter(item => item.date.startsWith(prefix));
-      } else if (exportScope === "range") {
-        const s = rangeStartDateInput.value;
-        const e = rangeEndDateInput.value;
-        if (!s || !e || s > e) {
-          showAppError("Rapor almak için geçerli bir başlangıç ve bitiş tarihi seçin.");
-          return null;
-        }
-        title = `${formatDateTR(s)} – ${formatDateTR(e)}`;
-        filenameSlug = `${s}_${e}`;
-        filteredShifts = validShifts.filter(item => item.date >= s && item.date <= e);
-        filteredAdvances = validAdvances.filter(item => item.date >= s && item.date <= e);
-      } else {
-        title = "Tüm Kayıtlar";
-        filenameSlug = "tum-kayitlar";
-        filteredShifts = [...validShifts];
-        filteredAdvances = [...validAdvances];
-      }
-
-      filteredShifts.sort((a, b) => a.date.localeCompare(b.date));
-      filteredAdvances.sort((a, b) => {
-        const dCmp = a.date.localeCompare(b.date);
-        return dCmp !== 0 ? dCmp : (a.time || "").localeCompare(b.time || "");
-      });
-
-      const totalHours = Math.round(
-        filteredShifts.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
-      ) / 10;
-
-      const totalAdvances = Math.round(
-        filteredAdvances.reduce((sum, item) => sum + Number(item.amount || 0), 0) * 100
-      ) / 100;
-
-      clearAppError();
-      return {
-        userName: currentDisplayName || "Kullanıcı",
-        title,
-        filenameSlug,
-        shiftsList: filteredShifts,
-        advancesList: filteredAdvances,
-        totalHours,
-        totalAdvances
-      };
-    }
-
-    function copyTextFallback(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand("copy");
-      } finally {
-        document.body.removeChild(ta);
-      }
-    }
-
-    copySummaryBtn.addEventListener("click", async () => {
-      const data = getExportData();
-      if (!data) return;
-
-      const lines = [];
-      lines.push(`MESAİ DEFTERİ ÖZETİ — ${data.userName}`);
-      lines.push(`Dönem: ${data.title}`);
-      lines.push("----------------------------------------");
-
-      if (data.shiftsList.length === 0) {
-        lines.push("Mesai Kaydı: Bulunmuyor");
-      } else {
-        lines.push("MESAİ KAYITLARI:");
-        data.shiftsList.forEach((s) => {
-          const mult = Number(s.multiplier) || 1;
-          const multNote = mult > 1 ? ` [${mult}x ${s.multiplierLabel || getMultiplierLabel(mult)}]` : "";
-          const sameDayAdv = data.advancesList
-            .filter(a => a.shiftId === s.id || a.date === s.date)
-            .reduce((sum, a) => sum + Number(a.amount || 0), 0);
-          const advNote = sameDayAdv > 0 ? ` | Avans: ${formatTL(sameDayAdv)}` : "";
-          lines.push(`• ${formatDateTR(s.date)} | ${s.start} – ${s.end} | ${formatHours(s.hours)}${multNote}${advNote}`);
-        });
-      }
-
-      lines.push("");
-      if (data.advancesList.length === 0) {
-        lines.push("İçeriden Alınan Para / Avans: Bulunmuyor");
-      } else {
-        lines.push("İÇERİDEN ALINAN PARA VE BORÇLAR:");
-        data.advancesList.forEach((a) => {
-          const timeStr = a.time ? ` (${a.time})` : "";
-          lines.push(`• ${formatDateTR(a.date)}${timeStr} | ${formatTL(a.amount)}`);
-        });
-      }
-
-      lines.push("----------------------------------------");
-      lines.push(`Toplam Mesai Saati: ${formatHours(data.totalHours)} (${data.shiftsList.length} kayıt)`);
-      lines.push(`Toplam Alınan Avans: ${formatTL(data.totalAdvances)}`);
-
-      const summaryText = lines.join("\n");
-
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(summaryText);
-        } else {
-          copyTextFallback(summaryText);
-        }
-      } catch {
-        copyTextFallback(summaryText);
-      }
-
-      copySummaryBtn.classList.add("copied");
-      copySummaryBtn.textContent = "Kopyalandı ✓";
-      setTimeout(() => {
-        copySummaryBtn.classList.remove("copied");
-        copySummaryBtn.textContent = "📋 Özeti Kopyala";
-      }, 2200);
-    });
-
-    downloadPdfBtn.addEventListener("click", async () => {
-      const data = getExportData();
-      if (!data) return;
-
-      const reportDate = `${formatDateTR(getLocalTodayISO())} ${getCurrentClockTime().slice(0, 5)}`;
-
-      const shiftRowsHtml = data.shiftsList.length === 0
-        ? `<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:12px;">Bu dönem için mesai kaydı bulunmuyor.</td></tr>`
-        : data.shiftsList.map((s) => {
-            const mult = Number(s.multiplier) || 1;
-            const rawH = Number(s.rawHours || s.hours || 0);
-            const multText = mult > 1 ? `${mult}x (${s.multiplierLabel || getMultiplierLabel(mult)})` : "1x (Normal)";
-            return `
-              <tr>
-                <td style="padding:7px 8px;border-bottom:1px solid #e5e7eb;">${formatDateTR(s.date)}</td>
-                <td style="padding:7px 8px;border-bottom:1px solid #e5e7eb;">${s.start} – ${s.end}</td>
-                <td style="padding:7px 8px;border-bottom:1px solid #e5e7eb;">${formatHours(rawH)}</td>
-                <td style="padding:7px 8px;border-bottom:1px solid #e5e7eb;">${multText}</td>
-                <td style="padding:7px 8px;border-bottom:1px solid #e5e7eb;font-weight:700;color:#1d4ed8;">${formatHours(s.hours)}</td>
-              </tr>
-            `;
-          }).join("");
-
-      const advRowsHtml = data.advancesList.length === 0
-        ? `<tr><td colspan="3" style="text-align:center;color:#6b7280;padding:12px;">Bu dönem için avans kaydı bulunmuyor.</td></tr>`
-        : data.advancesList.map((a) => `
-            <tr>
-              <td style="padding:7px 8px;border-bottom:1px solid #e5e7eb;">${formatDateTR(a.date)}</td>
-              <td style="padding:7px 8px;border-bottom:1px solid #e5e7eb;">${a.time || "-"}</td>
-              <td style="padding:7px 8px;border-bottom:1px solid #e5e7eb;font-weight:700;color:#b45309;">${formatTL(a.amount)}</td>
-            </tr>
-          `).join("");
-
-      const wrapper = document.createElement("div");
-      wrapper.style.fontFamily = "Arial, Helvetica, sans-serif";
-      wrapper.style.color = "#111827";
-      wrapper.style.background = "#ffffff";
-      wrapper.style.padding = "16px";
-      wrapper.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #10b981;padding-bottom:10px;margin-bottom:16px;">
-          <div>
-            <div style="font-size:20px;font-weight:800;color:#111827;">Mesai Defteri — Döküm Raporu</div>
-            <div style="font-size:13px;color:#4b5563;margin-top:3px;">Kullanıcı: <strong>${data.userName}</strong> &nbsp;|&nbsp; Dönem: <strong>${data.title}</strong></div>
-          </div>
-          <div style="font-size:11px;color:#6b7280;">Oluşturulma: ${reportDate}</div>
-        </div>
-
-        <div style="display:flex;gap:12px;margin-bottom:18px;">
-          <div style="flex:1;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;">
-            <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Toplam Mesai Saati</div>
-            <div style="font-size:18px;font-weight:800;color:#059669;margin-top:4px;">${formatHours(data.totalHours)}</div>
-          </div>
-          <div style="flex:1;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;">
-            <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Mesai Kayıt Sayısı</div>
-            <div style="font-size:18px;font-weight:800;color:#1f2937;margin-top:4px;">${data.shiftsList.length} gün</div>
-          </div>
-          <div style="flex:1;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;">
-            <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Toplam Alınan Avans</div>
-            <div style="font-size:18px;font-weight:800;color:#b45309;margin-top:4px;">${formatTL(data.totalAdvances)}</div>
-          </div>
-        </div>
-
-        <div style="font-size:13px;font-weight:700;color:#111827;margin-bottom:6px;text-transform:uppercase;">Mesai Kayıtları</div>
-        <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:18px;">
-          <thead>
-            <tr style="background:#f9fafb;border-bottom:2px solid #d1d5db;text-align:left;">
-              <th style="padding:7px 8px;">Tarih</th>
-              <th style="padding:7px 8px;">Saat Aralığı</th>
-              <th style="padding:7px 8px;">Normal Süre</th>
-              <th style="padding:7px 8px;">Çarpan</th>
-              <th style="padding:7px 8px;">Hesaplanan Saat</th>
-            </tr>
-          </thead>
-          <tbody>${shiftRowsHtml}</tbody>
-        </table>
-
-        <div style="font-size:13px;font-weight:700;color:#111827;margin-bottom:6px;text-transform:uppercase;">İçeriden Alınan Para ve Borçlar</div>
-        <table style="width:100%;border-collapse:collapse;font-size:12px;">
-          <thead>
-            <tr style="background:#f9fafb;border-bottom:2px solid #d1d5db;text-align:left;">
-              <th style="padding:7px 8px;">Tarih</th>
-              <th style="padding:7px 8px;">Kayıt Saati</th>
-              <th style="padding:7px 8px;">Tutar</th>
-            </tr>
-          </thead>
-          <tbody>${advRowsHtml}</tbody>
-        </table>
-      `;
-
-      if (typeof window.html2pdf === "function") {
-        downloadPdfBtn.disabled = true;
-        downloadPdfBtn.textContent = "Hazırlanıyor...";
-        try {
-          await window.html2pdf()
-            .set({
-              margin: 10,
-              filename: `mesai-defteri-${data.filenameSlug}.pdf`,
-              image: { type: "jpeg", quality: 0.98 },
-              html2canvas: { scale: 2, useCORS: true },
-              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-            })
-            .from(wrapper)
-            .save();
-        } catch {
-          showAppError("PDF oluşturulurken bir hata oluştu.");
-        } finally {
-          downloadPdfBtn.disabled = false;
-          downloadPdfBtn.textContent = "📄 PDF İndir";
-        }
-      } else {
-        const printWin = window.open("", "_blank");
-        if (printWin) {
-          printWin.document.write(`<html><head><title>Mesai Defteri Raporu</title></head><body>${wrapper.outerHTML}</body></html>`);
-          printWin.document.close();
-          printWin.focus();
-          printWin.print();
-        }
-      }
-    });
-
-    downloadCsvBtn.addEventListener("click", () => {
-      const data = getExportData();
-      if (!data) return;
-
-      const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-      const rows = [];
-
-      rows.push(["MESAİ DEFTERİ RAPORU", data.userName, data.title].map(escapeCsv).join(";"));
-      rows.push("");
-      rows.push(["Tarih", "Başlangıç", "Bitiş", "Normal Süre (Saat)", "Çarpan", "Tür", "Toplam Saat"].map(escapeCsv).join(";"));
-
-      data.shiftsList.forEach((s) => {
-        const mult = Number(s.multiplier) || 1;
-        const rawH = Number(s.rawHours || s.hours || 0);
-        const typeLabel = s.multiplierLabel || getMultiplierLabel(mult);
-        rows.push([
-          formatDateTR(s.date),
-          s.start || "",
-          s.end || "",
-          String(rawH).replace(".", ","),
-          `${mult}x`,
-          typeLabel,
-          String(Number(s.hours || 0)).replace(".", ",")
-        ].map(escapeCsv).join(";"));
-      });
-
-      rows.push(["TOPLAM MESAİ", "", "", "", "", `${data.shiftsList.length} kayıt`, String(data.totalHours).replace(".", ",")].map(escapeCsv).join(";"));
-      rows.push("");
-      rows.push(["İÇERİDEN ALINAN PARA VE BORÇLAR"].map(escapeCsv).join(";"));
-      rows.push(["Tarih", "Kayıt Saati", "Alınan Tutar (TL)"].map(escapeCsv).join(";"));
-
-      data.advancesList.forEach((a) => {
-        rows.push([
-          formatDateTR(a.date),
-          a.time || "",
-          String(Number(a.amount || 0)).replace(".", ",")
-        ].map(escapeCsv).join(";"));
-      });
-
-      rows.push(["TOPLAM AVANS", "", String(data.totalAdvances).replace(".", ",")].map(escapeCsv).join(";"));
-
-      const csvContent = "\uFEFF" + rows.join("\r\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `mesai-defteri-${data.filenameSlug}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    });
 
     populateHalfHourOptions();
     dateInput.value = getLocalTodayISO();

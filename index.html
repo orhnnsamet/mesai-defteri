@@ -710,6 +710,57 @@
       color: #60a5fa;
     }
 
+    .badge-2x {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 6px;
+      padding: 1px 6px;
+      line-height: 1.3;
+    }
+
+    /* Koşullu 2x Resmi Tatil Kutusu */
+    .holiday-box {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .holiday-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fbbf24;
+    }
+
+    .holiday-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .holiday-toggle input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+
     .entry-advance {
       font-weight: 700;
       font-size: 0.9rem;
@@ -975,6 +1026,14 @@
             <label for="endTime">Bitiş Saati</label>
             <select id="endTime" required></select>
           </div>
+        </div>
+
+        <div class="holiday-box" id="holidayMultiplierBox">
+          <span class="holiday-name" id="holidayLabel"></span>
+          <label class="holiday-toggle" for="doubleShiftCheck">
+            <input type="checkbox" id="doubleShiftCheck" />
+            2x Mesai Uygula
+          </label>
         </div>
 
         <div class="form-footer">
@@ -1252,6 +1311,9 @@
     const formTitle = document.getElementById("formTitle");
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const holidayMultiplierBox = document.getElementById("holidayMultiplierBox");
+    const holidayLabel = document.getElementById("holidayLabel");
+    const doubleShiftCheck = document.getElementById("doubleShiftCheck");
 
     // İçeriden Para Aldım elemanları
     const openAdvanceModalBtn = document.getElementById("openAdvanceModalBtn");
@@ -1366,6 +1428,132 @@
     function formatHours(val) {
       const clean = Math.round(val * 10) / 10;
       return `${Number.isInteger(clean) ? clean : clean.toFixed(1)} saat`;
+    }
+
+    // Sabit Resmi Tatiller (Sadece hafta içi: Pzt-Cum)
+    const FIXED_HOLIDAYS = {
+      "01-01": "Yılbaşı",
+      "04-23": "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı",
+      "05-01": "1 Mayıs Emek ve Dayanışma Günü",
+      "05-19": "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı",
+      "07-15": "15 Temmuz Demokrasi ve Millî Birlik Günü",
+      "08-30": "30 Ağustos Zafer Bayramı",
+      "10-29": "29 Ekim Cumhuriyet Bayramı"
+    };
+
+    // Ramazan ve Kurban Bayramı İlk 4 Gün (2025-2030, hafta içi/sonu fark etmeksizin)
+    const RELIGIOUS_HOLIDAYS = {
+      // 2025
+      "2025-03-30": "Ramazan Bayramı (1. Gün)",
+      "2025-03-31": "Ramazan Bayramı (2. Gün)",
+      "2025-04-01": "Ramazan Bayramı (3. Gün)",
+      "2025-04-02": "Ramazan Bayramı (4. Gün)",
+      "2025-06-06": "Kurban Bayramı (1. Gün)",
+      "2025-06-07": "Kurban Bayramı (2. Gün)",
+      "2025-06-08": "Kurban Bayramı (3. Gün)",
+      "2025-06-09": "Kurban Bayramı (4. Gün)",
+      // 2026
+      "2026-03-20": "Ramazan Bayramı (1. Gün)",
+      "2026-03-21": "Ramazan Bayramı (2. Gün)",
+      "2026-03-22": "Ramazan Bayramı (3. Gün)",
+      "2026-03-23": "Ramazan Bayramı (4. Gün)",
+      "2026-05-27": "Kurban Bayramı (1. Gün)",
+      "2026-05-28": "Kurban Bayramı (2. Gün)",
+      "2026-05-29": "Kurban Bayramı (3. Gün)",
+      "2026-05-30": "Kurban Bayramı (4. Gün)",
+      // 2027
+      "2027-03-09": "Ramazan Bayramı (1. Gün)",
+      "2027-03-10": "Ramazan Bayramı (2. Gün)",
+      "2027-03-11": "Ramazan Bayramı (3. Gün)",
+      "2027-03-12": "Ramazan Bayramı (4. Gün)",
+      "2027-05-16": "Kurban Bayramı (1. Gün)",
+      "2027-05-17": "Kurban Bayramı (2. Gün)",
+      "2027-05-18": "Kurban Bayramı (3. Gün)",
+      "2027-05-19": "Kurban Bayramı (4. Gün)",
+      // 2028
+      "2028-02-26": "Ramazan Bayramı (1. Gün)",
+      "2028-02-27": "Ramazan Bayramı (2. Gün)",
+      "2028-02-28": "Ramazan Bayramı (3. Gün)",
+      "2028-02-29": "Ramazan Bayramı (4. Gün)",
+      "2028-05-05": "Kurban Bayramı (1. Gün)",
+      "2028-05-06": "Kurban Bayramı (2. Gün)",
+      "2028-05-07": "Kurban Bayramı (3. Gün)",
+      "2028-05-08": "Kurban Bayramı (4. Gün)",
+      // 2029
+      "2029-02-14": "Ramazan Bayramı (1. Gün)",
+      "2029-02-15": "Ramazan Bayramı (2. Gün)",
+      "2029-02-16": "Ramazan Bayramı (3. Gün)",
+      "2029-02-17": "Ramazan Bayramı (4. Gün)",
+      "2029-04-24": "Kurban Bayramı (1. Gün)",
+      "2029-04-25": "Kurban Bayramı (2. Gün)",
+      "2029-04-26": "Kurban Bayramı (3. Gün)",
+      "2029-04-27": "Kurban Bayramı (4. Gün)",
+      // 2030
+      "2030-02-04": "Ramazan Bayramı (1. Gün)",
+      "2030-02-05": "Ramazan Bayramı (2. Gün)",
+      "2030-02-06": "Ramazan Bayramı (3. Gün)",
+      "2030-02-07": "Ramazan Bayramı (4. Gün)",
+      "2030-04-13": "Kurban Bayramı (1. Gün)",
+      "2030-04-14": "Kurban Bayramı (2. Gün)",
+      "2030-04-15": "Kurban Bayramı (3. Gün)",
+      "2030-04-16": "Kurban Bayramı (4. Gün)"
+    };
+
+    function getEligibleHoliday(isoDate) {
+      if (!isoDate || isoDate.length < 10) return null;
+
+      // 1) Dini bayramlar (2025-2030 tablosu - hafta içi/sonu fark etmeksizin)
+      if (RELIGIOUS_HOLIDAYS[isoDate]) {
+        return { name: RELIGIOUS_HOLIDAYS[isoDate] };
+      }
+
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const localDate = new Date(y, m - 1, d);
+
+      // 2) Diğer yıllar için Hicri takvim yedeği (Şevval 1-4 ve Zilhicce 10-13)
+      if (y < 2025 || y > 2030) {
+        try {
+          const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+            month: "numeric",
+            day: "numeric"
+          }).formatToParts(localDate);
+          const hMonth = Number(parts.find(p => p.type === "month")?.value);
+          const hDay = Number(parts.find(p => p.type === "day")?.value);
+          if (hMonth === 10 && hDay >= 1 && hDay <= 4) {
+            return { name: `Ramazan Bayramı (${hDay}. Gün)` };
+          }
+          if (hMonth === 12 && hDay >= 10 && hDay <= 13) {
+            return { name: `Kurban Bayramı (${hDay - 9}. Gün)` };
+          }
+        } catch {}
+      }
+
+      // 3) Sabit resmi tatiller (Sadece Pazartesi=1 .. Cuma=5)
+      const dayOfWeek = localDate.getDay();
+      if (dayOfWeek >= 1 && dayOfWeek <= 5) {
+        const mmdd = isoDate.slice(5, 10);
+        if (FIXED_HOLIDAYS[mmdd]) {
+          return { name: FIXED_HOLIDAYS[mmdd] };
+        }
+      }
+
+      return null;
+    }
+
+    function updateHolidayBox(preserveChecked = false) {
+      const info = getEligibleHoliday(dateInput.value);
+      if (info) {
+        holidayLabel.textContent = info.name;
+        holidayMultiplierBox.style.display = "flex";
+        if (!preserveChecked) {
+          doubleShiftCheck.checked = false;
+        }
+      } else {
+        holidayLabel.textContent = "";
+        holidayMultiplierBox.style.display = "none";
+        doubleShiftCheck.checked = false;
+      }
+      updateDailyPreview();
     }
 
     function usernameToInternalEmail(rawName) {
@@ -1507,18 +1695,26 @@
       const amount = Math.round(rawAmount * 100) / 100;
       const startVal = startSelect.value;
       const endVal = endSelect.value;
-      const hoursVal = calcHours(startVal, endVal);
+      const baseHours = calcHours(startVal, endVal);
+      const holidayInfo = getEligibleHoliday(modalDate);
+      const isDouble = Boolean(holidayInfo && modalDate === dateInput.value && doubleShiftCheck.checked);
+      const multiplier = isDouble ? 2 : 1;
+      const hoursVal = Math.round(baseHours * multiplier * 10) / 10;
+      const holidayName = isDouble ? holidayInfo.name : "";
 
       saveAdvanceOnlyBtn.disabled = true;
       saveAdvanceWithShiftBtn.disabled = true;
       saveAdvanceWithShiftBtn.textContent = "Kaydediliyor...";
 
       try {
-        await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
+        const shiftDocRef = await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
           date: modalDate,
           start: startVal,
           end: endVal,
           hours: hoursVal,
+          baseHours: baseHours,
+          multiplier: multiplier,
+          holidayName: holidayName,
           createdAt: Date.now()
         });
 
@@ -1526,6 +1722,7 @@
           date: modalDate,
           time: getCurrentClockTime(),
           amount: amount,
+          shiftId: shiftDocRef.id,
           createdAt: Date.now()
         });
 
@@ -2113,8 +2310,15 @@
     }
 
     function updateDailyPreview() {
-      const hrs = calcHours(startSelect.value, endSelect.value);
-      dailyDurationText.textContent = formatHours(hrs);
+      const baseHrs = calcHours(startSelect.value, endSelect.value);
+      const isDouble = holidayMultiplierBox.style.display !== "none" && doubleShiftCheck.checked;
+      if (isDouble) {
+        const totalHrs = Math.round(baseHrs * 2 * 10) / 10;
+        const baseText = Number.isInteger(baseHrs) ? baseHrs : baseHrs.toFixed(1);
+        dailyDurationText.textContent = `${formatHours(totalHrs)} (${baseText} × 2x)`;
+      } else {
+        dailyDurationText.textContent = formatHours(baseHrs);
+      }
     }
 
     // Tüm Aylar Toplamı & Tarih Aralığı Hesaplaması
@@ -2220,12 +2424,17 @@
               ? `<span class="entry-advance">${formatTL(dateAdvanceTotal)}</span>`
               : "";
 
+            const badge2xHtml = item.multiplier === 2
+              ? `<span class="badge-2x" title="${item.holidayName || "2x Resmi Tatil Mesaisi"}">2x</span>`
+              : "";
+
             return `
               <div class="entry-item">
                 <div class="entry-main">
                   <span class="entry-date">${formatDateTR(item.date)}</span>
                   <span class="entry-range">${item.start} – ${item.end}</span>
                   <span class="entry-duration">${formatHours(item.hours)}</span>
+                  ${badge2xHtml}
                   ${advHtml}
                 </div>
                 <div class="entry-actions">
@@ -2295,6 +2504,10 @@
         formTitle.textContent = "MESAİ KAYDINI DÜZENLE";
         saveBtn.textContent = "Güncelle";
         cancelEditBtn.style.display = "inline-block";
+        updateHolidayBox(false);
+        if (target.multiplier === 2 && holidayMultiplierBox.style.display !== "none") {
+          doubleShiftCheck.checked = true;
+        }
         updateDailyPreview();
         shiftForm.scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (action === "delete") {
@@ -2339,7 +2552,8 @@
       cancelEditBtn.style.display = "none";
       startSelect.value = "10:30";
       endSelect.value = "18:30";
-      updateDailyPreview();
+      doubleShiftCheck.checked = false;
+      updateHolidayBox(false);
     }
 
     shiftForm.addEventListener("submit", async (e) => {
@@ -2351,7 +2565,12 @@
       const endVal = endSelect.value;
       if (!dateVal) return;
 
-      const hoursVal = calcHours(startVal, endVal);
+      const baseHours = calcHours(startVal, endVal);
+      const holidayInfo = getEligibleHoliday(dateVal);
+      const isDouble = Boolean(holidayInfo && doubleShiftCheck.checked);
+      const multiplier = isDouble ? 2 : 1;
+      const hoursVal = Math.round(baseHours * multiplier * 10) / 10;
+      const holidayName = isDouble ? holidayInfo.name : "";
 
       clearAppError();
       saveBtn.disabled = true;
@@ -2363,7 +2582,10 @@
             date: dateVal,
             start: startVal,
             end: endVal,
-            hours: hoursVal
+            hours: hoursVal,
+            baseHours: baseHours,
+            multiplier: multiplier,
+            holidayName: holidayName
           });
         } else {
           await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
@@ -2371,6 +2593,9 @@
             start: startVal,
             end: endVal,
             hours: hoursVal,
+            baseHours: baseHours,
+            multiplier: multiplier,
+            holidayName: holidayName,
             createdAt: Date.now()
           });
         }
@@ -2405,6 +2630,8 @@
 
     startSelect.addEventListener("change", updateDailyPreview);
     endSelect.addEventListener("change", updateDailyPreview);
+    dateInput.addEventListener("change", () => updateHolidayBox(false));
+    doubleShiftCheck.addEventListener("change", updateDailyPreview);
 
     document.getElementById("prevMonthBtn").addEventListener("click", () => {
       currentMonth--;
@@ -2431,7 +2658,7 @@
     dateInput.value = getLocalTodayISO();
     rangeStartDateInput.value = getLocalMonthStartISO();
     rangeEndDateInput.value = getLocalTodayISO();
-    updateDailyPreview();
+    updateHolidayBox(false);
   </script>
 </body>
 </html>

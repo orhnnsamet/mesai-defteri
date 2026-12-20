@@ -174,6 +174,40 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Sessiz Bildirim Zil Butonu */
+    .notif-trigger {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .notif-trigger:hover {
+      background: var(--bg-hover);
+      border-color: #454550;
+      color: var(--text-main);
+    }
+
+    .notif-trigger.active {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.12);
+      color: #4ade80;
+    }
+
     /* Sağ Üst Profil Butonu */
     .profile-trigger {
       display: inline-flex;
@@ -222,7 +256,59 @@
       font-weight: 500;
     }
 
-    /* Modal Genel Stilleri */
+    /* Unutulan Gün Uyarısı Şeridi */
+    .missed-day-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: #fde68a;
+    }
+
+    .missed-day-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .missed-day-btn {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .missed-day-btn:hover {
+      background: rgba(245, 158, 11, 0.35);
+    }
+
+    .missed-day-close {
+      background: transparent;
+      color: #fde68a;
+      border: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      opacity: 0.75;
+    }
+
+    .missed-day-close:hover {
+      opacity: 1;
+    }
+
+    /* Modallar */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -386,7 +472,6 @@
       color: #ffffff;
     }
 
-    /* Kartlar */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -540,12 +625,12 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: minmax(210px, 1.3fr) 1fr 1fr;
       gap: 12px;
       margin-bottom: 14px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -573,6 +658,125 @@
     .field input:focus,
     .field select:focus {
       border-color: var(--accent);
+    }
+
+    /* Tarih İleri / Geri Stepper */
+    .date-stepper {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .date-stepper:focus-within {
+      border-color: var(--accent);
+    }
+
+    .date-step-btn {
+      background: transparent;
+      color: var(--text-main);
+      border: none;
+      width: 40px;
+      min-width: 40px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .date-step-btn:first-child {
+      border-right: 1px solid var(--border);
+    }
+
+    .date-step-btn:last-child {
+      border-left: 1px solid var(--border);
+    }
+
+    .date-step-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .date-step-btn:active {
+      background: #32323a;
+    }
+
+    .date-stepper input[type="date"] {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .date-stepper input[type="date"]:focus {
+      border-color: transparent;
+    }
+
+    @media (max-width: 640px) {
+      .date-step-btn {
+        width: 46px;
+        min-width: 46px;
+        font-size: 1.35rem;
+      }
+
+      .date-stepper input[type="date"] {
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Koşullu 2x Resmi Tatil / Bayram Kutusu */
+    .holiday-box {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .holiday-box.visible {
+      display: flex;
+    }
+
+    .holiday-info {
+      font-size: 0.84rem;
+      color: #a7f3d0;
+      font-weight: 500;
+    }
+
+    .holiday-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .holiday-toggle input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
     .form-footer {
@@ -628,6 +832,7 @@
       padding: 10px 14px;
       font-size: 0.88rem;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
 
     .btn-secondary:hover {
@@ -639,7 +844,6 @@
       cursor: not-allowed;
     }
 
-    /* İçeriden Para Aldım Butonu */
     .btn-advance {
       background: var(--bg-input);
       color: #fbbf24;
@@ -654,12 +858,7 @@
 
     .btn-advance:hover {
       background: rgba(245, 158, 11, 0.14);
-      border-color: #f59e0b;
-    }
-
-    .btn-advance:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+      border-color: rgba(245, 158, 11, 0.7);
     }
 
     .list-header {
@@ -667,6 +866,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
     }
 
@@ -711,79 +911,28 @@
     }
 
     .badge-2x {
-      display: inline-flex;
-      align-items: center;
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #4ade80;
       font-size: 0.72rem;
       font-weight: 700;
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 6px;
       padding: 1px 6px;
-      line-height: 1.3;
-    }
-
-    /* Koşullu 2x Resmi Tatil Kutusu */
-    .holiday-box {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-    }
-
-    .holiday-name {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #fbbf24;
-    }
-
-    .holiday-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .holiday-toggle input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: #f59e0b;
-      cursor: pointer;
+      border-radius: 6px;
+      line-height: 1.4;
     }
 
     .entry-advance {
       font-weight: 700;
-      font-size: 0.9rem;
-      color: #fb923c;
-      margin-left: 6px;
+      font-size: 0.88rem;
+      color: #f59e0b;
+      margin-left: 4px;
     }
 
-    .advance-total-text {
+    .advance-total-label {
       font-size: 0.88rem;
       font-weight: 700;
-      color: #fb923c;
-    }
-
-    .advance-time {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .advance-amount-val {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: #fb923c;
+      color: #f59e0b;
     }
 
     .entry-actions {
@@ -830,46 +979,24 @@
       margin-bottom: 14px;
     }
 
-    /* Avans Modalı Yardımcı Stiller */
-    .advance-modal-body {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .advance-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .advance-modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .advance-modal-actions button {
-      width: 100%;
-    }
-
-    /* Tüm Aylar Toplamı & Tarih Aralığı Hesapla */
+    /* Tüm Aylar Toplam & Tarih Aralığı */
     .alltime-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .alltime-label {
       font-size: 0.9rem;
-      color: var(--text-main);
       font-weight: 600;
+      color: var(--text-main);
     }
 
     .alltime-meta {
@@ -879,48 +1006,27 @@
     }
 
     .alltime-hours {
-      font-size: 1.55rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      color: var(--accent);
-      letter-spacing: -0.02em;
+      color: #4ade80;
     }
 
     .range-section {
-      margin-top: 16px;
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     .range-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-bottom: 12px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 520px) {
       .range-grid {
         grid-template-columns: 1fr;
       }
-    }
-
-    .range-result-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .range-result-hours {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #60a5fa;
-      letter-spacing: -0.02em;
     }
 
     .range-warning {
@@ -928,114 +1034,136 @@
       background: var(--danger-bg);
       border: 1px solid var(--danger-border);
       color: #fca5a5;
-      font-size: 0.84rem;
-      padding: 10px 12px;
+      font-size: 0.82rem;
+      padding: 9px 12px;
       border-radius: 10px;
+      margin-bottom: 10px;
     }
 
-    /* Döküm ve Çıktı (PDF / Kopyala) */
+    .range-result-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+
+    .range-result-hours {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+
+    /* Döküm ve Çıktı (PDF) Kartı */
+    .export-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .export-scope-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: inline-flex;
       gap: 6px;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 4px;
-      margin-bottom: 12px;
     }
 
-    .export-scope-tab {
+    .export-scope-btn {
       background: transparent;
       color: var(--text-muted);
       border: none;
       border-radius: 7px;
-      padding: 8px 10px;
+      padding: 7px 12px;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .export-scope-tab.active {
+    .export-scope-btn.active {
       background: var(--bg-hover);
       color: var(--text-main);
     }
 
-    .export-scope-info {
-      font-size: 0.82rem;
+    .export-hint {
+      font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-top: 10px;
     }
 
-    .export-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    /* Bildirim Modalı İçeriği */
+    .notif-option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    @media (max-width: 520px) {
-      .export-actions {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .btn-export-copy {
+    .notif-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       background: var(--bg-input);
-      color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.88rem;
+      padding: 12px 14px;
+    }
+
+    .notif-switch-row label {
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-export-copy:hover {
-      background: var(--bg-hover);
-      border-color: #454550;
-    }
-
-    .btn-export-pdf {
-      background: var(--accent);
-      color: #052e16;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
+    .notif-switch-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .btn-export-pdf:hover {
-      background: var(--accent-hover);
-      color: #ffffff;
+    .notif-shift-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
-    .export-feedback {
-      display: none;
-      font-size: 0.84rem;
-      padding: 9px 12px;
+    .notif-shift-btn {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .notif-shift-btn.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #4ade80;
+    }
+
+    .notif-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .modal-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       margin-top: 12px;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .export-feedback.success {
-      display: block;
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: #86efac;
-    }
-
-    .export-feedback.error {
-      display: block;
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      color: #fca5a5;
     }
   </style>
 </head>
@@ -1077,10 +1205,22 @@
         <h1>Mesai Defteri</h1>
         <span class="live-datetime" id="liveDateTime"></span>
       </div>
-      <button type="button" class="profile-trigger" id="profileTriggerBtn" title="Profil">
-        <span class="avatar-circle" id="headerAvatar"></span>
-        <span class="user-name" id="activeUserLabel"></span>
-      </button>
+      <div class="header-right">
+        <button type="button" class="notif-trigger" id="notifTriggerBtn" title="Sessiz Vardiya Bildirimi">🔕</button>
+        <button type="button" class="profile-trigger" id="profileTriggerBtn" title="Profil">
+          <span class="avatar-circle" id="headerAvatar"></span>
+          <span class="user-name" id="activeUserLabel"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Unutulan Gün Uyarısı (Sadece Hafta İçi) -->
+    <div class="missed-day-banner" id="missedDayBanner">
+      <span>Dünkü mesaini eklemeyi unutmuş olabilirsin.</span>
+      <div class="missed-day-actions">
+        <button type="button" class="missed-day-btn" id="addYesterdayBtn">Dünü Ekle</button>
+        <button type="button" class="missed-day-close" id="dismissMissedDayBtn" title="Kapat">✕</button>
+      </div>
     </div>
 
     <div class="app-error" id="appError"></div>
@@ -1110,7 +1250,7 @@
 
     <!-- Günlük Mesai Ekle Kartı -->
     <div class="card">
-      <div class="section-title" id="formTitle">GÜNLÜK MESAİ EKLE</div>
+      <div class="section-title" id="formTitle">Günlük Mesai Ekle</div>
 
       <div class="quick-row">
         <button type="button" class="quick-btn" id="presetMorning">Sabahçı (10:30 - 18:30) ☀️</button>
@@ -1121,7 +1261,11 @@
         <div class="form-grid">
           <div class="field">
             <label for="shiftDate">Tarih</label>
-            <input type="date" id="shiftDate" required />
+            <div class="date-stepper">
+              <button type="button" class="date-step-btn" id="prevDateBtn" title="Önceki Gün" aria-label="Önceki Gün">‹</button>
+              <input type="date" id="shiftDate" required />
+              <button type="button" class="date-step-btn" id="nextDateBtn" title="Sonraki Gün" aria-label="Sonraki Gün">›</button>
+            </div>
           </div>
           <div class="field">
             <label for="startTime">Başlangıç Saati</label>
@@ -1133,11 +1277,12 @@
           </div>
         </div>
 
-        <div class="holiday-box" id="holidayMultiplierBox">
-          <span class="holiday-name" id="holidayLabel"></span>
-          <label class="holiday-toggle" for="doubleShiftCheck">
-            <input type="checkbox" id="doubleShiftCheck" />
-            2x Mesai Uygula
+        <!-- Koşullu 2x Resmi Tatil / Bayram Kutusu -->
+        <div class="holiday-box" id="holidayBox">
+          <span class="holiday-info" id="holidayInfoText"></span>
+          <label class="holiday-toggle">
+            <input type="checkbox" id="holiday2xCheck" />
+            <span>2x Mesai Uygula</span>
           </label>
         </div>
 
@@ -1146,8 +1291,8 @@
             Günlük Süre: <strong id="dailyDurationText">8 saat</strong>
           </div>
           <div class="btn-group">
+            <button type="button" class="btn-advance" id="openAdvanceBtn">İçeriden Para Aldım</button>
             <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;">İptal</button>
-            <button type="button" class="btn-advance" id="openAdvanceModalBtn">İçeriden Para Aldım</button>
             <button type="submit" class="btn-primary" id="saveBtn">Kaydet</button>
           </div>
         </div>
@@ -1157,7 +1302,7 @@
     <!-- Mesai Listesi Kartı -->
     <div class="card">
       <div class="list-header">
-        <div class="section-title" style="margin-bottom: 0;">MESAİ LİSTESİ</div>
+        <div class="section-title" style="margin-bottom: 0;">Mesai Listesi</div>
         <span style="font-size: 0.82rem; color: var(--text-muted);" id="entryCountText">0 kayıt</span>
       </div>
       <div class="entry-list" id="entryList"></div>
@@ -1166,27 +1311,26 @@
     <!-- İçeriden Alınan Para ve Borçlarım Kartı -->
     <div class="card">
       <div class="list-header">
-        <div class="section-title" style="margin-bottom: 0;">İÇERİDEN ALINAN PARA VE BORÇLARIM</div>
-        <span class="advance-total-text" id="advanceTotalText">Toplam: 0 TL</span>
+        <div class="section-title" style="margin-bottom: 0;">İçeriden Alınan Para ve Borçlarım</div>
+        <span class="advance-total-label" id="advanceMonthTotalText">Toplam: 0 TL</span>
       </div>
       <div class="entry-list" id="advanceList"></div>
     </div>
 
-    <!-- En Alt Kısım: Tüm Aylar Toplam Mesai & Belirli Tarih Aralığı Hesapla -->
+    <!-- Tüm Aylar Toplam Mesai & Belirli Tarih Aralığı Hesapla Kartı -->
     <div class="card">
       <div class="section-title">TÜM AYLAR TOPLAM MESAİ</div>
 
       <div class="alltime-box">
         <div>
-          <div class="alltime-label">Tüm aylardaki toplam mesai saatiniz</div>
+          <div class="alltime-label">Tüm Aylar Toplam Mesai Saati</div>
           <div class="alltime-meta" id="allTimeMeta">Toplam 0 kayıt • 0 farklı ay</div>
         </div>
         <div class="alltime-hours" id="allTimeTotalHours">0 saat</div>
       </div>
 
       <div class="range-section">
-        <div class="section-title">Belirli Tarih Aralığı Hesapla</div>
-
+        <div class="section-title">BELİRLİ TARİH ARALIĞI HESAPLA</div>
         <div class="range-grid">
           <div class="field">
             <label for="rangeStartDate">Başlangıç Tarihi</label>
@@ -1202,7 +1346,7 @@
 
         <div class="range-result-box" id="rangeResultBox">
           <div>
-            <div class="alltime-label">Seçilen Aralık Toplamı</div>
+            <div class="alltime-label">Seçili Tarih Aralığı Toplamı</div>
             <div class="alltime-meta" id="rangeResultMeta">0 kayıt</div>
           </div>
           <div class="range-result-hours" id="rangeResultHours">0 saat</div>
@@ -1210,55 +1354,82 @@
       </div>
     </div>
 
-    <!-- Döküm ve Çıktı (PDF / Kopyala) Kartı -->
+    <!-- Döküm ve Çıktı (PDF) Kartı -->
     <div class="card">
-      <div class="section-title">DÖKÜM VE ÇIKTI (PDF / KOPYALA)</div>
-
-      <div class="export-scope-tabs">
-        <button type="button" class="export-scope-tab active" id="scopeMonthBtn">Seçili Ay</button>
-        <button type="button" class="export-scope-tab" id="scopeRangeBtn">Tarih Aralığı</button>
+      <div class="section-title">DÖKÜM VE ÇIKTI (PDF)</div>
+      <div class="export-row">
+        <div class="export-scope-tabs">
+          <button type="button" class="export-scope-btn active" id="exportScopeMonthBtn">Seçili Ay</button>
+          <button type="button" class="export-scope-btn" id="exportScopeRangeBtn">Tarih Aralığı</button>
+        </div>
+        <button type="button" class="btn-primary" id="exportPdfBtn">PDF İndir / Yazdır</button>
       </div>
-
-      <div class="export-scope-info" id="exportScopeInfo"></div>
-
-      <div class="export-actions">
-        <button type="button" class="btn-export-copy" id="copySummaryBtn">Özeti Kopyala</button>
-        <button type="button" class="btn-export-pdf" id="printPdfBtn">PDF İndir / Yazdır</button>
-      </div>
-
-      <div class="export-feedback" id="exportFeedback"></div>
+      <div class="export-hint" id="exportScopeHint"></div>
     </div>
   </div>
 
-  <!-- İçeriden Para Aldım Modalı -->
+  <!-- İçeriden Para Aldım Penceresi -->
   <div class="modal-overlay" id="advanceModalOverlay">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="advanceModalTitle">
       <div class="modal-header">
         <h2 id="advanceModalTitle">İçeriden Para Aldım</h2>
-        <button type="button" class="modal-close" id="closeAdvanceModalBtn" title="Kapat">✕</button>
+        <button type="button" class="modal-close" id="closeAdvanceBtn" title="Kapat">✕</button>
       </div>
 
-      <div class="profile-msg" id="advanceModalMsg"></div>
+      <div class="profile-msg" id="advanceMsg"></div>
 
-      <div class="advance-modal-body">
+      <div class="field" style="margin-bottom: 12px;">
+        <label for="advanceDateInput">Tarih</label>
+        <input type="date" id="advanceDateInput" />
+      </div>
+
+      <div class="field" style="margin-bottom: 12px;">
+        <label for="advanceAmountInput">Alınan Tutar (TL)</label>
+        <input type="number" id="advanceAmountInput" min="1" step="1" placeholder="Örn: 5000" />
+      </div>
+
+      <div class="modal-btn-stack" id="advanceCreateBtns">
+        <button type="button" class="btn-advance" id="saveAdvanceOnlyBtn">Sadece Para Kaydet (Mesai Yok)</button>
+        <button type="button" class="btn-primary" id="saveAdvanceWithShiftBtn">Mesai ile Birlikte Ekle</button>
+      </div>
+
+      <div class="modal-btn-stack" id="advanceEditBtns" style="display: none;">
+        <button type="button" class="btn-primary" id="updateAdvanceBtn">Tutarı Güncelle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sessiz Vardiya Bildirimi Penceresi -->
+  <div class="modal-overlay" id="notifModalOverlay">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+      <div class="modal-header">
+        <h2 id="notifModalTitle">Sessiz Vardiya Bildirimi</h2>
+        <button type="button" class="modal-close" id="closeNotifBtn" title="Kapat">✕</button>
+      </div>
+
+      <div class="profile-msg" id="notifMsg"></div>
+
+      <div class="notif-option-group">
+        <div class="notif-switch-row">
+          <label for="notifEnabledCheck">Sessiz Hatırlatıcıyı Aç</label>
+          <input type="checkbox" id="notifEnabledCheck" />
+        </div>
+
         <div class="field">
-          <label for="advanceModalDate">Tarih</label>
-          <input type="date" id="advanceModalDate" required />
-        </div>
-        <div class="field">
-          <label for="advanceModalAmount">Alınan Tutar (TL)</label>
-          <input type="number" id="advanceModalAmount" min="1" step="any" placeholder="Örn: 5000" />
-        </div>
-        <div class="advance-note" id="advanceTimeNote">Kayıt saati o anki saat olarak otomatik eklenecektir.</div>
-
-        <div class="advance-modal-actions" id="advanceAddActions">
-          <button type="button" class="btn-advance" id="saveAdvanceOnlyBtn">Sadece Para Kaydet (Mesai Yok)</button>
-          <button type="button" class="btn-primary" id="saveAdvanceWithShiftBtn">Mesai ile Birlikte Ekle</button>
+          <label>Haftalık Vardiya Seçimi (Sadece Hafta İçi)</label>
+          <div class="notif-shift-tabs">
+            <button type="button" class="notif-shift-btn active" id="notifMorningBtn">Sabahçı (18:30) ☀️</button>
+            <button type="button" class="notif-shift-btn" id="notifEveningBtn">Akşamcı (02:30) 🌙</button>
+          </div>
         </div>
 
-        <div class="advance-modal-actions" id="advanceEditActions" style="display: none;">
-          <button type="button" class="btn-primary" id="updateAdvanceBtn">Güncelle</button>
-          <button type="button" class="btn-secondary" id="cancelAdvanceEditBtn">İptal</button>
+        <p class="notif-note">
+          Bildirimler yalnızca hafta içi (Pazartesi–Cuma) gönderilir; Cumartesi ve Pazar günleri bildirim gelmez. Tarayıcı destekliyorsa tamamen sessiz (<code>silent: true</code>) olarak iletilir.
+        </p>
+
+        <div class="modal-btn-stack">
+          <button type="button" class="btn-primary" id="saveNotifBtn">Ayarları Kaydet</button>
+          <button type="button" class="btn-secondary" id="testNotifBtn">Sessiz Test Bildirimi Gönder</button>
         </div>
       </div>
     </div>
@@ -1289,10 +1460,10 @@
 
       <!-- Kullanıcı Adı Değiştir -->
       <div class="profile-section">
-        <div class="profile-section-title">KULLANICI ADI DEĞİŞTİR</div>
+        <div class="profile-section-title">Kullanıcı Adı Değiştir</div>
         <div class="field">
           <label for="profileNewUsername">Mevcut Kullanıcı Adınız</label>
-          <input type="text" id="profileNewUsername" name="md_new_user" placeholder="Yeni kullanıcı adınız" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
+          <input type="text" id="profileNewUsername" name="md_new_user" placeholder="Kullanıcı adınız" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
         </div>
         <div class="field">
           <label for="profileUsernamePass">Mevcut Şifreniz</label>
@@ -1303,7 +1474,7 @@
 
       <!-- Şifre Değiştir -->
       <div class="profile-section">
-        <div class="profile-section-title">ŞİFRE DEĞİŞTİR</div>
+        <div class="profile-section-title">Şifre Değiştir</div>
         <div class="field">
           <label for="profileCurrentPass">Mevcut Şifre</label>
           <input type="text" id="profileCurrentPass" name="md_cur_pass" class="masked-input" placeholder="Mevcut şifreniz" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
@@ -1364,12 +1535,35 @@
     const db = getFirestore(app);
 
     const TARGET_HOURS = 160;
+    const SAVED_PASS_KEY = "md_saved_pass_v1";
+    const LAST_NOTIF_KEY = "md_last_notif_date_v1";
     const TR_MONTHS = [
       "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
       "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
     ];
 
-    let authMode = "login"; // "login" | "register"
+    // Türkiye Sabit Resmi Tatilleri (Yalnızca hafta içine denk gelince 2x aktif olur)
+    const FIXED_NATIONAL_HOLIDAYS = {
+      "01-01": "Yılbaşı",
+      "04-23": "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı",
+      "05-01": "1 Mayıs Emek ve Dayanışma Günü",
+      "05-19": "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı",
+      "07-15": "15 Temmuz Demokrasi ve Millî Birlik Günü",
+      "08-30": "30 Ağustos Zafer Bayramı",
+      "10-29": "29 Ekim Cumhuriyet Bayramı"
+    };
+
+    // Ramazan ve Kurban Bayramı 1. Günleri (2025-2030) — İlk 4 gün hafta içi/sonu fark etmeksizin 2x aktif
+    const EID_START_DATES = {
+      2025: { ramazan: "2025-03-30", kurban: "2025-06-06" },
+      2026: { ramazan: "2026-03-20", kurban: "2026-05-27" },
+      2027: { ramazan: "2027-03-09", kurban: "2027-05-16" },
+      2028: { ramazan: "2028-02-26", kurban: "2028-05-05" },
+      2029: { ramazan: "2029-02-14", kurban: "2029-04-24" },
+      2030: { ramazan: "2030-02-04", kurban: "2030-04-13" }
+    };
+
+    let authMode = "login";
     let currentUser = null;
     let pendingDisplayName = "";
     let currentDisplayName = "";
@@ -1381,8 +1575,11 @@
     let unsubscribeProfile = null;
     let currentYear = new Date().getFullYear();
     let currentMonth = new Date().getMonth();
-    let editingShiftId = null;
+    let editingId = null;
     let editingAdvanceId = null;
+    let exportScope = "month"; // "month" | "range"
+    let missedDayDismissed = false;
+    let notifSettings = { enabled: false, shift: "morning" }; // "morning" (18:30) | "evening" (02:30)
 
     // Ekran ve Auth elemanları
     const loadingScreen = document.getElementById("loadingScreen");
@@ -1398,9 +1595,15 @@
     const activeUserLabel = document.getElementById("activeUserLabel");
     const headerAvatar = document.getElementById("headerAvatar");
     const profileTriggerBtn = document.getElementById("profileTriggerBtn");
+    const notifTriggerBtn = document.getElementById("notifTriggerBtn");
     const logoutBtn = document.getElementById("logoutBtn");
     const appError = document.getElementById("appError");
     const liveDateTimeEl = document.getElementById("liveDateTime");
+
+    // Unutulan gün banner elemanları
+    const missedDayBanner = document.getElementById("missedDayBanner");
+    const addYesterdayBtn = document.getElementById("addYesterdayBtn");
+    const dismissMissedDayBtn = document.getElementById("dismissMissedDayBtn");
 
     // Profil modal elemanları
     const profileModalOverlay = document.getElementById("profileModalOverlay");
@@ -1418,13 +1621,44 @@
     const profileConfirmPass = document.getElementById("profileConfirmPass");
     const savePasswordBtn = document.getElementById("savePasswordBtn");
 
-    // Mesai elemanları
+    // Avans modal elemanları
+    const advanceModalOverlay = document.getElementById("advanceModalOverlay");
+    const advanceModalTitle = document.getElementById("advanceModalTitle");
+    const closeAdvanceBtn = document.getElementById("closeAdvanceBtn");
+    const advanceMsg = document.getElementById("advanceMsg");
+    const advanceDateInput = document.getElementById("advanceDateInput");
+    const advanceAmountInput = document.getElementById("advanceAmountInput");
+    const advanceCreateBtns = document.getElementById("advanceCreateBtns");
+    const advanceEditBtns = document.getElementById("advanceEditBtns");
+    const openAdvanceBtn = document.getElementById("openAdvanceBtn");
+    const saveAdvanceOnlyBtn = document.getElementById("saveAdvanceOnlyBtn");
+    const saveAdvanceWithShiftBtn = document.getElementById("saveAdvanceWithShiftBtn");
+    const updateAdvanceBtn = document.getElementById("updateAdvanceBtn");
+
+    // Bildirim modal elemanları
+    const notifModalOverlay = document.getElementById("notifModalOverlay");
+    const closeNotifBtn = document.getElementById("closeNotifBtn");
+    const notifMsg = document.getElementById("notifMsg");
+    const notifEnabledCheck = document.getElementById("notifEnabledCheck");
+    const notifMorningBtn = document.getElementById("notifMorningBtn");
+    const notifEveningBtn = document.getElementById("notifEveningBtn");
+    const saveNotifBtn = document.getElementById("saveNotifBtn");
+    const testNotifBtn = document.getElementById("testNotifBtn");
+
+    // Uygulama elemanları
     const startSelect = document.getElementById("startTime");
     const endSelect = document.getElementById("endTime");
     const dateInput = document.getElementById("shiftDate");
+    const prevDateBtn = document.getElementById("prevDateBtn");
+    const nextDateBtn = document.getElementById("nextDateBtn");
+    const holidayBox = document.getElementById("holidayBox");
+    const holidayInfoText = document.getElementById("holidayInfoText");
+    const holiday2xCheck = document.getElementById("holiday2xCheck");
     const shiftForm = document.getElementById("shiftForm");
     const entryListEl = document.getElementById("entryList");
     const entryCountText = document.getElementById("entryCountText");
+    const advanceListEl = document.getElementById("advanceList");
+    const advanceMonthTotalText = document.getElementById("advanceMonthTotalText");
     const dailyDurationText = document.getElementById("dailyDurationText");
     const monthTitleEl = document.getElementById("monthTitle");
     const summaryBox = document.getElementById("summaryBox");
@@ -1435,28 +1669,8 @@
     const formTitle = document.getElementById("formTitle");
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
-    const holidayMultiplierBox = document.getElementById("holidayMultiplierBox");
-    const holidayLabel = document.getElementById("holidayLabel");
-    const doubleShiftCheck = document.getElementById("doubleShiftCheck");
 
-    // İçeriden Para Aldım elemanları
-    const openAdvanceModalBtn = document.getElementById("openAdvanceModalBtn");
-    const advanceModalOverlay = document.getElementById("advanceModalOverlay");
-    const closeAdvanceModalBtn = document.getElementById("closeAdvanceModalBtn");
-    const advanceModalTitle = document.getElementById("advanceModalTitle");
-    const advanceModalMsg = document.getElementById("advanceModalMsg");
-    const advanceModalDate = document.getElementById("advanceModalDate");
-    const advanceModalAmount = document.getElementById("advanceModalAmount");
-    const advanceAddActions = document.getElementById("advanceAddActions");
-    const advanceEditActions = document.getElementById("advanceEditActions");
-    const saveAdvanceOnlyBtn = document.getElementById("saveAdvanceOnlyBtn");
-    const saveAdvanceWithShiftBtn = document.getElementById("saveAdvanceWithShiftBtn");
-    const updateAdvanceBtn = document.getElementById("updateAdvanceBtn");
-    const cancelAdvanceEditBtn = document.getElementById("cancelAdvanceEditBtn");
-    const advanceListEl = document.getElementById("advanceList");
-    const advanceTotalText = document.getElementById("advanceTotalText");
-
-    // Tüm Aylar Toplam Mesai ve Tarih Aralığı elemanları
+    // Tüm Aylar & Tarih Aralığı & PDF elemanları
     const allTimeTotalHoursEl = document.getElementById("allTimeTotalHours");
     const allTimeMetaEl = document.getElementById("allTimeMeta");
     const rangeStartDateInput = document.getElementById("rangeStartDate");
@@ -1465,58 +1679,10 @@
     const rangeResultBoxEl = document.getElementById("rangeResultBox");
     const rangeResultMetaEl = document.getElementById("rangeResultMeta");
     const rangeResultHoursEl = document.getElementById("rangeResultHours");
-
-    // Döküm ve Çıktı (PDF / Kopyala) elemanları
-    let exportScope = "month"; // "month" | "range"
-    let exportFeedbackTimer = null;
-    const scopeMonthBtn = document.getElementById("scopeMonthBtn");
-    const scopeRangeBtn = document.getElementById("scopeRangeBtn");
-    const exportScopeInfo = document.getElementById("exportScopeInfo");
-    const copySummaryBtn = document.getElementById("copySummaryBtn");
-    const printPdfBtn = document.getElementById("printPdfBtn");
-    const exportFeedback = document.getElementById("exportFeedback");
-
-    // Yerel şifre saklama (Profil modalında otomatik doldurma için)
-    function getSavedPassKey(uid) {
-      return `md_saved_pass_${uid}`;
-    }
-
-    function saveLocalPassword(uid, pwd) {
-      try {
-        if (uid && pwd) {
-          localStorage.setItem(getSavedPassKey(uid), pwd);
-        }
-      } catch {}
-    }
-
-    function getLocalPassword(uid) {
-      try {
-        return uid ? (localStorage.getItem(getSavedPassKey(uid)) || "") : "";
-      } catch {
-        return "";
-      }
-    }
-
-    function clearLocalPassword(uid) {
-      try {
-        if (uid) localStorage.removeItem(getSavedPassKey(uid));
-      } catch {}
-    }
-
-    // Canlı tarih ve saat
-    function updateLiveDateTime() {
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, "0");
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const yyyy = now.getFullYear();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const min = String(now.getMinutes()).padStart(2, "0");
-      const sec = String(now.getSeconds()).padStart(2, "0");
-      liveDateTimeEl.textContent = `${dd}.${mm}.${yyyy} • ${hh}:${min}:${sec}`;
-    }
-
-    updateLiveDateTime();
-    setInterval(updateLiveDateTime, 1000);
+    const exportScopeMonthBtn = document.getElementById("exportScopeMonthBtn");
+    const exportScopeRangeBtn = document.getElementById("exportScopeRangeBtn");
+    const exportPdfBtn = document.getElementById("exportPdfBtn");
+    const exportScopeHint = document.getElementById("exportScopeHint");
 
     // Firefox gibi -webkit-text-security desteklemeyen tarayıcılarda şifre gizleme
     if (!CSS.supports("-webkit-text-security", "disc")) {
@@ -1525,18 +1691,24 @@
       });
     }
 
-    // Yardımcı format fonksiyonları
-    function formatTL(val) {
-      const num = Number(val) || 0;
-      return num.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " TL";
+    function saveLocalPass(pass) {
+      try {
+        localStorage.setItem(SAVED_PASS_KEY, pass || "");
+      } catch {}
     }
 
-    function getCurrentClockTime() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const min = String(now.getMinutes()).padStart(2, "0");
-      const sec = String(now.getSeconds()).padStart(2, "0");
-      return `${hh}:${min}:${sec}`;
+    function getLocalPass() {
+      try {
+        return localStorage.getItem(SAVED_PASS_KEY) || "";
+      } catch {
+        return "";
+      }
+    }
+
+    function clearLocalPass() {
+      try {
+        localStorage.removeItem(SAVED_PASS_KEY);
+      } catch {}
     }
 
     function getLocalTodayISO() {
@@ -1554,141 +1726,125 @@
       return `${y}-${m}-01`;
     }
 
-    function formatDateTR(isoDate) {
-      const [y, m, d] = isoDate.split("-");
-      return `${d}.${m}.${y}`;
+    function getLocalTimeNowStr() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const min = String(now.getMinutes()).padStart(2, "0");
+      const sec = String(now.getSeconds()).padStart(2, "0");
+      return `${hh}:${min}:${sec}`;
     }
 
-    function formatHours(val) {
-      const clean = Math.round(val * 10) / 10;
-      return `${Number.isInteger(clean) ? clean : clean.toFixed(1)} saat`;
+    // Saat dilimi kayması olmadan YYYY-MM-DD tarihine gün ekle / çıkar
+    function shiftISODate(isoStr, deltaDays) {
+      const base = isoStr && /^\d{4}-\d{2}-\d{2}$/.test(isoStr) ? isoStr : getLocalTodayISO();
+      const [y, m, d] = base.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      const ny = dt.getFullYear();
+      const nm = String(dt.getMonth() + 1).padStart(2, "0");
+      const nd = String(dt.getDate()).padStart(2, "0");
+      return `${ny}-${nm}-${nd}`;
     }
 
-    // Sabit Resmi Tatiller (Sadece hafta içi: Pzt-Cum)
-    const FIXED_HOLIDAYS = {
-      "01-01": "Yılbaşı",
-      "04-23": "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı",
-      "05-01": "1 Mayıs Emek ve Dayanışma Günü",
-      "05-19": "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı",
-      "07-15": "15 Temmuz Demokrasi ve Millî Birlik Günü",
-      "08-30": "30 Ağustos Zafer Bayramı",
-      "10-29": "29 Ekim Cumhuriyet Bayramı"
-    };
+    function getDayOfWeekFromISO(isoStr) {
+      const [y, m, d] = isoStr.split("-").map(Number);
+      return new Date(y, m - 1, d).getDay(); // 0: Pazar, 6: Cumartesi
+    }
 
-    // Ramazan ve Kurban Bayramı İlk 4 Gün (2025-2030, hafta içi/sonu fark etmeksizin)
-    const RELIGIOUS_HOLIDAYS = {
-      // 2025
-      "2025-03-30": "Ramazan Bayramı (1. Gün)",
-      "2025-03-31": "Ramazan Bayramı (2. Gün)",
-      "2025-04-01": "Ramazan Bayramı (3. Gün)",
-      "2025-04-02": "Ramazan Bayramı (4. Gün)",
-      "2025-06-06": "Kurban Bayramı (1. Gün)",
-      "2025-06-07": "Kurban Bayramı (2. Gün)",
-      "2025-06-08": "Kurban Bayramı (3. Gün)",
-      "2025-06-09": "Kurban Bayramı (4. Gün)",
-      // 2026
-      "2026-03-20": "Ramazan Bayramı (1. Gün)",
-      "2026-03-21": "Ramazan Bayramı (2. Gün)",
-      "2026-03-22": "Ramazan Bayramı (3. Gün)",
-      "2026-03-23": "Ramazan Bayramı (4. Gün)",
-      "2026-05-27": "Kurban Bayramı (1. Gün)",
-      "2026-05-28": "Kurban Bayramı (2. Gün)",
-      "2026-05-29": "Kurban Bayramı (3. Gün)",
-      "2026-05-30": "Kurban Bayramı (4. Gün)",
-      // 2027
-      "2027-03-09": "Ramazan Bayramı (1. Gün)",
-      "2027-03-10": "Ramazan Bayramı (2. Gün)",
-      "2027-03-11": "Ramazan Bayramı (3. Gün)",
-      "2027-03-12": "Ramazan Bayramı (4. Gün)",
-      "2027-05-16": "Kurban Bayramı (1. Gün)",
-      "2027-05-17": "Kurban Bayramı (2. Gün)",
-      "2027-05-18": "Kurban Bayramı (3. Gün)",
-      "2027-05-19": "Kurban Bayramı (4. Gün)",
-      // 2028
-      "2028-02-26": "Ramazan Bayramı (1. Gün)",
-      "2028-02-27": "Ramazan Bayramı (2. Gün)",
-      "2028-02-28": "Ramazan Bayramı (3. Gün)",
-      "2028-02-29": "Ramazan Bayramı (4. Gün)",
-      "2028-05-05": "Kurban Bayramı (1. Gün)",
-      "2028-05-06": "Kurban Bayramı (2. Gün)",
-      "2028-05-07": "Kurban Bayramı (3. Gün)",
-      "2028-05-08": "Kurban Bayramı (4. Gün)",
-      // 2029
-      "2029-02-14": "Ramazan Bayramı (1. Gün)",
-      "2029-02-15": "Ramazan Bayramı (2. Gün)",
-      "2029-02-16": "Ramazan Bayramı (3. Gün)",
-      "2029-02-17": "Ramazan Bayramı (4. Gün)",
-      "2029-04-24": "Kurban Bayramı (1. Gün)",
-      "2029-04-25": "Kurban Bayramı (2. Gün)",
-      "2029-04-26": "Kurban Bayramı (3. Gün)",
-      "2029-04-27": "Kurban Bayramı (4. Gün)",
-      // 2030
-      "2030-02-04": "Ramazan Bayramı (1. Gün)",
-      "2030-02-05": "Ramazan Bayramı (2. Gün)",
-      "2030-02-06": "Ramazan Bayramı (3. Gün)",
-      "2030-02-07": "Ramazan Bayramı (4. Gün)",
-      "2030-04-13": "Kurban Bayramı (1. Gün)",
-      "2030-04-14": "Kurban Bayramı (2. Gün)",
-      "2030-04-15": "Kurban Bayramı (3. Gün)",
-      "2030-04-16": "Kurban Bayramı (4. Gün)"
-    };
-
-    function getEligibleHoliday(isoDate) {
-      if (!isoDate || isoDate.length < 10) return null;
-
-      // 1) Dini bayramlar (2025-2030 tablosu - hafta içi/sonu fark etmeksizin)
-      if (RELIGIOUS_HOLIDAYS[isoDate]) {
-        return { name: RELIGIOUS_HOLIDAYS[isoDate] };
-      }
-
+    // Resmi tatil / Bayram kontrolü
+    function getHolidayInfo(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return null;
       const [y, m, d] = isoDate.split("-").map(Number);
-      const localDate = new Date(y, m - 1, d);
 
-      // 2) Diğer yıllar için Hicri takvim yedeği (Şevval 1-4 ve Zilhicce 10-13)
-      if (y < 2025 || y > 2030) {
-        try {
-          const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
-            month: "numeric",
-            day: "numeric"
-          }).formatToParts(localDate);
-          const hMonth = Number(parts.find(p => p.type === "month")?.value);
-          const hDay = Number(parts.find(p => p.type === "day")?.value);
-          if (hMonth === 10 && hDay >= 1 && hDay <= 4) {
-            return { name: `Ramazan Bayramı (${hDay}. Gün)` };
+      // 1) Ramazan & Kurban Bayramı ilk 4 gün (hafta içi / hafta sonu fark etmez)
+      const eidYear = EID_START_DATES[y];
+      if (eidYear) {
+        for (const [key, label] of [
+          ["ramazan", "Ramazan Bayramı"],
+          ["kurban", "Kurban Bayramı"]
+        ]) {
+          const startISO = eidYear[key];
+          if (startISO) {
+            const [sy, sm, sd] = startISO.split("-").map(Number);
+            const startMs = new Date(sy, sm - 1, sd).getTime();
+            const curMs = new Date(y, m - 1, d).getTime();
+            const diffDays = Math.round((curMs - startMs) / 86400000);
+            if (diffDays >= 0 && diffDays < 4) {
+              return { name: `${label} (${diffDays + 1}. Gün)` };
+            }
           }
-          if (hMonth === 12 && hDay >= 10 && hDay <= 13) {
-            return { name: `Kurban Bayramı (${hDay - 9}. Gün)` };
-          }
-        } catch {}
+        }
       }
 
-      // 3) Sabit resmi tatiller (Sadece Pazartesi=1 .. Cuma=5)
-      const dayOfWeek = localDate.getDay();
-      if (dayOfWeek >= 1 && dayOfWeek <= 5) {
-        const mmdd = isoDate.slice(5, 10);
-        if (FIXED_HOLIDAYS[mmdd]) {
-          return { name: FIXED_HOLIDAYS[mmdd] };
+      // 2) Sabit Resmi Tatiller (Sadece Pazartesi-Cuma)
+      const dow = new Date(y, m - 1, d).getDay();
+      if (dow >= 1 && dow <= 5) {
+        const mmdd = isoDate.slice(5);
+        if (FIXED_NATIONAL_HOLIDAYS[mmdd]) {
+          return { name: FIXED_NATIONAL_HOLIDAYS[mmdd] };
         }
       }
 
       return null;
     }
 
-    function updateHolidayBox(preserveChecked = false) {
-      const info = getEligibleHoliday(dateInput.value);
+    function updateHolidayBox(preserveCheck) {
+      const info = getHolidayInfo(dateInput.value);
       if (info) {
-        holidayLabel.textContent = info.name;
-        holidayMultiplierBox.style.display = "flex";
-        if (!preserveChecked) {
-          doubleShiftCheck.checked = false;
+        holidayInfoText.textContent = `Resmi Tatil: ${info.name}`;
+        holidayBox.classList.add("visible");
+        if (!preserveCheck) {
+          holiday2xCheck.checked = false;
         }
       } else {
-        holidayLabel.textContent = "";
-        holidayMultiplierBox.style.display = "none";
-        doubleShiftCheck.checked = false;
+        holidayBox.classList.remove("visible");
+        holiday2xCheck.checked = false;
       }
       updateDailyPreview();
     }
+
+    function updateLiveDateTime() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const min = String(now.getMinutes()).padStart(2, "0");
+      const sec = String(now.getSeconds()).padStart(2, "0");
+      liveDateTimeEl.textContent = `${dd}.${mm}.${yyyy} • ${hh}:${min}:${sec}`;
+      checkSilentShiftNotification(now);
+    }
+
+    // Sessiz Vardiya Bildirimi Kontrolü (Sadece Hafta İçi)
+    function checkSilentShiftNotification(now) {
+      if (!currentUser || !notifSettings.enabled) return;
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+
+      const dow = now.getDay();
+      if (dow === 0 || dow === 6) return; // Cumartesi ve Pazar gönderme
+
+      const targetH = notifSettings.shift === "evening" ? 2 : 18;
+      const targetM = 30;
+      if (now.getHours() === targetH && now.getMinutes() === targetM) {
+        const todayISO = getLocalTodayISO();
+        const key = `${todayISO}_${notifSettings.shift}`;
+        try {
+          if (localStorage.getItem(LAST_NOTIF_KEY) === key) return;
+          localStorage.setItem(LAST_NOTIF_KEY, key);
+        } catch {}
+
+        const shiftLabel = notifSettings.shift === "evening" ? "Akşamcı (02:30)" : "Sabahçı (18:30)";
+        try {
+          new Notification("Mesai Defteri Hatırlatma", {
+            body: `${shiftLabel} vardiyan bitti. Bugünkü mesaini kaydetmeyi unutma.`,
+            icon: "favicon.png.png?v=2",
+            silent: true
+          });
+        } catch {}
+      }
+    }
+
+    updateLiveDateTime();
+    setInterval(updateLiveDateTime, 1000);
 
     function usernameToInternalEmail(rawName) {
       const normalized = rawName.trim().toLocaleLowerCase("tr-TR");
@@ -1710,209 +1866,11 @@
       return "Kullanıcı";
     }
 
-    // İçeriden Para Aldım modalı
-    function showAdvanceModalError(msg) {
-      advanceModalMsg.textContent = msg;
-      advanceModalMsg.className = "profile-msg error";
+    function formatTL(amount) {
+      const num = Math.round(Number(amount || 0));
+      return `${num.toLocaleString("tr-TR")} TL`;
     }
 
-    function clearAdvanceModalMsg() {
-      advanceModalMsg.textContent = "";
-      advanceModalMsg.className = "profile-msg";
-    }
-
-    function openAdvanceModalForNew() {
-      editingAdvanceId = null;
-      clearAdvanceModalMsg();
-      advanceModalTitle.textContent = "İçeriden Para Aldım";
-      advanceModalDate.value = dateInput.value || getLocalTodayISO();
-      advanceModalAmount.value = "";
-      advanceAddActions.style.display = "flex";
-      advanceEditActions.style.display = "none";
-      advanceModalOverlay.classList.add("open");
-      setTimeout(() => advanceModalAmount.focus(), 50);
-    }
-
-    function openAdvanceModalForEdit(id) {
-      const target = advances.find(item => item.id === id);
-      if (!target) return;
-      editingAdvanceId = id;
-      clearAdvanceModalMsg();
-      advanceModalTitle.textContent = "İçeriden Alınan Parayı Düzenle";
-      advanceModalDate.value = target.date || getLocalTodayISO();
-      advanceModalAmount.value = target.amount || "";
-      advanceAddActions.style.display = "none";
-      advanceEditActions.style.display = "flex";
-      advanceModalOverlay.classList.add("open");
-      setTimeout(() => advanceModalAmount.focus(), 50);
-    }
-
-    function closeAdvanceModal() {
-      advanceModalOverlay.classList.remove("open");
-      clearAdvanceModalMsg();
-      editingAdvanceId = null;
-    }
-
-    openAdvanceModalBtn.addEventListener("click", openAdvanceModalForNew);
-    closeAdvanceModalBtn.addEventListener("click", closeAdvanceModal);
-    cancelAdvanceEditBtn.addEventListener("click", closeAdvanceModal);
-    advanceModalOverlay.addEventListener("click", (e) => {
-      if (e.target === advanceModalOverlay) {
-        closeAdvanceModal();
-      }
-    });
-
-    // 1. Sadece Para Kaydet (Mesai Yok)
-    saveAdvanceOnlyBtn.addEventListener("click", async () => {
-      if (!currentUser || saveAdvanceOnlyBtn.disabled) return;
-      clearAdvanceModalMsg();
-
-      const modalDate = advanceModalDate.value;
-      const rawAmount = parseFloat(advanceModalAmount.value);
-
-      if (!modalDate) {
-        showAdvanceModalError("Lütfen geçerli bir tarih seçin.");
-        return;
-      }
-
-      if (isNaN(rawAmount) || rawAmount <= 0) {
-        showAdvanceModalError("Lütfen geçerli bir tutar girin.");
-        return;
-      }
-
-      const amount = Math.round(rawAmount * 100) / 100;
-      saveAdvanceOnlyBtn.disabled = true;
-      saveAdvanceWithShiftBtn.disabled = true;
-      saveAdvanceOnlyBtn.textContent = "Kaydediliyor...";
-
-      try {
-        await addDoc(collection(db, "users", currentUser.uid, "advances"), {
-          date: modalDate,
-          time: getCurrentClockTime(),
-          amount: amount,
-          createdAt: Date.now()
-        });
-
-        const [yStr, mStr] = modalDate.split("-");
-        currentYear = Number(yStr);
-        currentMonth = Number(mStr) - 1;
-
-        closeAdvanceModal();
-        renderAll();
-      } catch {
-        showAdvanceModalError("Kayıt buluta gönderilemedi. Bağlantınızı kontrol edin.");
-      } finally {
-        saveAdvanceOnlyBtn.disabled = false;
-        saveAdvanceWithShiftBtn.disabled = false;
-        saveAdvanceOnlyBtn.textContent = "Sadece Para Kaydet (Mesai Yok)";
-      }
-    });
-
-    // 2. Mesai ile Birlikte Ekle
-    saveAdvanceWithShiftBtn.addEventListener("click", async () => {
-      if (!currentUser || saveAdvanceWithShiftBtn.disabled) return;
-      clearAdvanceModalMsg();
-
-      const modalDate = advanceModalDate.value;
-      const rawAmount = parseFloat(advanceModalAmount.value);
-
-      if (!modalDate) {
-        showAdvanceModalError("Lütfen geçerli bir tarih seçin.");
-        return;
-      }
-
-      if (isNaN(rawAmount) || rawAmount <= 0) {
-        showAdvanceModalError("Lütfen geçerli bir tutar girin.");
-        return;
-      }
-
-      const amount = Math.round(rawAmount * 100) / 100;
-      const startVal = startSelect.value;
-      const endVal = endSelect.value;
-      const baseHours = calcHours(startVal, endVal);
-      const holidayInfo = getEligibleHoliday(modalDate);
-      const isDouble = Boolean(holidayInfo && modalDate === dateInput.value && doubleShiftCheck.checked);
-      const multiplier = isDouble ? 2 : 1;
-      const hoursVal = Math.round(baseHours * multiplier * 10) / 10;
-      const holidayName = isDouble ? holidayInfo.name : "";
-
-      saveAdvanceOnlyBtn.disabled = true;
-      saveAdvanceWithShiftBtn.disabled = true;
-      saveAdvanceWithShiftBtn.textContent = "Kaydediliyor...";
-
-      try {
-        const shiftDocRef = await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
-          date: modalDate,
-          start: startVal,
-          end: endVal,
-          hours: hoursVal,
-          baseHours: baseHours,
-          multiplier: multiplier,
-          holidayName: holidayName,
-          createdAt: Date.now()
-        });
-
-        await addDoc(collection(db, "users", currentUser.uid, "advances"), {
-          date: modalDate,
-          time: getCurrentClockTime(),
-          amount: amount,
-          shiftId: shiftDocRef.id,
-          createdAt: Date.now()
-        });
-
-        const [yStr, mStr] = modalDate.split("-");
-        currentYear = Number(yStr);
-        currentMonth = Number(mStr) - 1;
-
-        resetForm();
-        closeAdvanceModal();
-        renderAll();
-      } catch {
-        showAdvanceModalError("Kayıt buluta gönderilemedi. Bağlantınızı kontrol edin.");
-      } finally {
-        saveAdvanceOnlyBtn.disabled = false;
-        saveAdvanceWithShiftBtn.disabled = false;
-        saveAdvanceWithShiftBtn.textContent = "Mesai ile Birlikte Ekle";
-      }
-    });
-
-    // Mevcut avansı güncelle
-    updateAdvanceBtn.addEventListener("click", async () => {
-      if (!currentUser || !editingAdvanceId || updateAdvanceBtn.disabled) return;
-      clearAdvanceModalMsg();
-
-      const modalDate = advanceModalDate.value;
-      const rawAmount = parseFloat(advanceModalAmount.value);
-
-      if (!modalDate) {
-        showAdvanceModalError("Lütfen geçerli bir tarih seçin.");
-        return;
-      }
-
-      if (isNaN(rawAmount) || rawAmount <= 0) {
-        showAdvanceModalError("Lütfen geçerli bir tutar girin.");
-        return;
-      }
-
-      const amount = Math.round(rawAmount * 100) / 100;
-      updateAdvanceBtn.disabled = true;
-      updateAdvanceBtn.textContent = "Güncelleniyor...";
-
-      try {
-        await updateDoc(doc(db, "users", currentUser.uid, "advances", editingAdvanceId), {
-          date: modalDate,
-          amount: amount
-        });
-        closeAdvanceModal();
-      } catch {
-        showAdvanceModalError("Güncelleme sırasında bir hata oluştu.");
-      } finally {
-        updateAdvanceBtn.disabled = false;
-        updateAdvanceBtn.textContent = "Güncelle";
-      }
-    });
-
-    // Profil UI ve Modalı
     function renderProfileUI() {
       const displayName = currentDisplayName || "Kullanıcı";
       const initial = displayName.trim().charAt(0).toLocaleUpperCase("tr-TR") || "K";
@@ -1935,22 +1893,35 @@
       removePhotoBtn.style.display = currentPhotoUrl ? "inline-block" : "none";
     }
 
-    function showProfileMsg(msg, type) {
-      profileMsg.textContent = msg;
-      profileMsg.className = `profile-msg ${type}`;
+    function renderNotifTriggerUI() {
+      if (notifSettings.enabled) {
+        notifTriggerBtn.textContent = "🔔";
+        notifTriggerBtn.classList.add("active");
+        notifTriggerBtn.title = `Sessiz Bildirim Açık (${notifSettings.shift === "evening" ? "Akşamcı 02:30" : "Sabahçı 18:30"})`;
+      } else {
+        notifTriggerBtn.textContent = "🔕";
+        notifTriggerBtn.classList.remove("active");
+        notifTriggerBtn.title = "Sessiz Vardiya Bildirimi (Kapalı)";
+      }
     }
 
-    function clearProfileMsg() {
-      profileMsg.textContent = "";
-      profileMsg.className = "profile-msg";
+    function showModalMsg(el, msg, type) {
+      el.textContent = msg;
+      el.className = `profile-msg ${type}`;
     }
 
+    function clearModalMsg(el) {
+      el.textContent = "";
+      el.className = "profile-msg";
+    }
+
+    // Profil Modalı
     function openProfileModal() {
-      clearProfileMsg();
-      const savedPwd = currentUser ? getLocalPassword(currentUser.uid) : "";
+      clearModalMsg(profileMsg);
+      const savedPass = getLocalPass();
       profileNewUsername.value = currentDisplayName;
-      profileUsernamePass.value = savedPwd;
-      profileCurrentPass.value = savedPwd;
+      profileUsernamePass.value = savedPass;
+      profileCurrentPass.value = savedPass;
       profileNewPass.value = "";
       profileConfirmPass.value = "";
       renderProfileUI();
@@ -1959,24 +1930,252 @@
 
     function closeProfileModal() {
       profileModalOverlay.classList.remove("open");
-      clearProfileMsg();
+      clearModalMsg(profileMsg);
     }
 
     profileTriggerBtn.addEventListener("click", openProfileModal);
     closeProfileBtn.addEventListener("click", closeProfileModal);
     profileModalOverlay.addEventListener("click", (e) => {
-      if (e.target === profileModalOverlay) {
-        closeProfileModal();
+      if (e.target === profileModalOverlay) closeProfileModal();
+    });
+
+    // Bildirim Modalı
+    function updateNotifShiftButtons() {
+      if (notifSettings.shift === "evening") {
+        notifEveningBtn.classList.add("active");
+        notifMorningBtn.classList.remove("active");
+      } else {
+        notifMorningBtn.classList.add("active");
+        notifEveningBtn.classList.remove("active");
       }
+    }
+
+    function openNotifModal() {
+      clearModalMsg(notifMsg);
+      notifEnabledCheck.checked = Boolean(notifSettings.enabled);
+      updateNotifShiftButtons();
+      notifModalOverlay.classList.add("open");
+    }
+
+    function closeNotifModal() {
+      notifModalOverlay.classList.remove("open");
+      clearModalMsg(notifMsg);
+    }
+
+    notifTriggerBtn.addEventListener("click", openNotifModal);
+    closeNotifBtn.addEventListener("click", closeNotifModal);
+    notifModalOverlay.addEventListener("click", (e) => {
+      if (e.target === notifModalOverlay) closeNotifModal();
+    });
+
+    notifMorningBtn.addEventListener("click", () => {
+      notifSettings.shift = "morning";
+      updateNotifShiftButtons();
+    });
+
+    notifEveningBtn.addEventListener("click", () => {
+      notifSettings.shift = "evening";
+      updateNotifShiftButtons();
+    });
+
+    saveNotifBtn.addEventListener("click", async () => {
+      if (!currentUser) return;
+      clearModalMsg(notifMsg);
+
+      const wantEnabled = notifEnabledCheck.checked;
+      if (wantEnabled && "Notification" in window && Notification.permission === "default") {
+        try {
+          const perm = await Notification.requestPermission();
+          if (perm !== "granted") {
+            showModalMsg(notifMsg, "Tarayıcı bildirim izni verilmedi.", "error");
+            return;
+          }
+        } catch {}
+      }
+
+      notifSettings.enabled = wantEnabled;
+      saveNotifBtn.disabled = true;
+      saveNotifBtn.textContent = "Kaydediliyor...";
+
+      try {
+        await setDoc(doc(db, "users", currentUser.uid, "profile", "info"), {
+          notifEnabled: notifSettings.enabled,
+          notifShift: notifSettings.shift,
+          updatedAt: Date.now()
+        }, { merge: true });
+        renderNotifTriggerUI();
+        showModalMsg(notifMsg, "Bildirim ayarlarınız kaydedildi.", "success");
+      } catch {
+        showModalMsg(notifMsg, "Ayarlar kaydedilirken bir hata oluştu.", "error");
+      } finally {
+        saveNotifBtn.disabled = false;
+        saveNotifBtn.textContent = "Ayarları Kaydet";
+      }
+    });
+
+    testNotifBtn.addEventListener("click", async () => {
+      clearModalMsg(notifMsg);
+      if (!("Notification" in window)) {
+        showModalMsg(notifMsg, "Bu tarayıcı masaüstü/mobil web bildirimlerini desteklemiyor.", "error");
+        return;
+      }
+
+      let perm = Notification.permission;
+      if (perm === "default") {
+        perm = await Notification.requestPermission();
+      }
+      if (perm !== "granted") {
+        showModalMsg(notifMsg, "Bildirim izni engellenmiş. Tarayıcı ayarlarından izin verin.", "error");
+        return;
+      }
+
+      const shiftLabel = notifSettings.shift === "evening" ? "Akşamcı (02:30)" : "Sabahçı (18:30)";
+      try {
+        new Notification("Mesai Defteri (Sessiz Test)", {
+          body: `${shiftLabel} sessiz hatırlatıcısı sorunsuz çalışıyor.`,
+          icon: "favicon.png.png?v=2",
+          silent: true
+        });
+        showModalMsg(notifMsg, "Sessiz test bildirimi gönderildi.", "success");
+      } catch {
+        showModalMsg(notifMsg, "Bildirim gönderilemedi.", "error");
+      }
+    });
+
+    // Avans Modalı
+    function openAdvanceModal(editTarget = null) {
+      clearModalMsg(advanceMsg);
+      if (editTarget) {
+        editingAdvanceId = editTarget.id;
+        advanceModalTitle.textContent = "Alınan Tutarı Düzenle";
+        advanceDateInput.value = editTarget.date;
+        advanceAmountInput.value = editTarget.amount;
+        advanceCreateBtns.style.display = "none";
+        advanceEditBtns.style.display = "flex";
+      } else {
+        editingAdvanceId = null;
+        advanceModalTitle.textContent = "İçeriden Para Aldım";
+        advanceDateInput.value = dateInput.value || getLocalTodayISO();
+        advanceAmountInput.value = "";
+        advanceCreateBtns.style.display = "flex";
+        advanceEditBtns.style.display = "none";
+      }
+      advanceModalOverlay.classList.add("open");
+      setTimeout(() => advanceAmountInput.focus(), 50);
+    }
+
+    function closeAdvanceModal() {
+      advanceModalOverlay.classList.remove("open");
+      editingAdvanceId = null;
+      clearModalMsg(advanceMsg);
+    }
+
+    openAdvanceBtn.addEventListener("click", () => openAdvanceModal(null));
+    closeAdvanceBtn.addEventListener("click", closeAdvanceModal);
+    advanceModalOverlay.addEventListener("click", (e) => {
+      if (e.target === advanceModalOverlay) closeAdvanceModal();
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (profileModalOverlay.classList.contains("open")) closeProfileModal();
         if (advanceModalOverlay.classList.contains("open")) closeAdvanceModal();
+        if (notifModalOverlay.classList.contains("open")) closeNotifModal();
       }
     });
 
+    async function saveAdvanceRecord(alsoSaveShift) {
+      if (!currentUser) return;
+      clearModalMsg(advanceMsg);
+
+      const advDate = advanceDateInput.value;
+      const amount = Number(advanceAmountInput.value);
+
+      if (!advDate) {
+        showModalMsg(advanceMsg, "Lütfen geçerli bir tarih seçin.", "error");
+        return;
+      }
+      if (!amount || amount <= 0) {
+        showModalMsg(advanceMsg, "Lütfen 0'dan büyük bir tutar girin.", "error");
+        return;
+      }
+
+      saveAdvanceOnlyBtn.disabled = true;
+      saveAdvanceWithShiftBtn.disabled = true;
+
+      try {
+        await addDoc(collection(db, "users", currentUser.uid, "advances"), {
+          date: advDate,
+          time: getLocalTimeNowStr(),
+          amount: Math.round(amount),
+          createdAt: Date.now()
+        });
+
+        if (alsoSaveShift) {
+          const startVal = startSelect.value;
+          const endVal = endSelect.value;
+          const baseHours = calcHours(startVal, endVal);
+          const is2x = holidayBox.classList.contains("visible") && holiday2xCheck.checked;
+          const finalHours = is2x ? Math.round(baseHours * 2 * 10) / 10 : baseHours;
+
+          await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
+            date: advDate,
+            start: startVal,
+            end: endVal,
+            hours: finalHours,
+            isHoliday2x: is2x,
+            createdAt: Date.now()
+          });
+        }
+
+        const [yStr, mStr] = advDate.split("-");
+        currentYear = Number(yStr);
+        currentMonth = Number(mStr) - 1;
+
+        closeAdvanceModal();
+        resetForm();
+        renderAll();
+      } catch {
+        showModalMsg(advanceMsg, "Kayıt buluta gönderilemedi. Bağlantınızı kontrol edin.", "error");
+      } finally {
+        saveAdvanceOnlyBtn.disabled = false;
+        saveAdvanceWithShiftBtn.disabled = false;
+      }
+    }
+
+    saveAdvanceOnlyBtn.addEventListener("click", () => saveAdvanceRecord(false));
+    saveAdvanceWithShiftBtn.addEventListener("click", () => saveAdvanceRecord(true));
+
+    updateAdvanceBtn.addEventListener("click", async () => {
+      if (!currentUser || !editingAdvanceId) return;
+      clearModalMsg(advanceMsg);
+
+      const advDate = advanceDateInput.value;
+      const amount = Number(advanceAmountInput.value);
+
+      if (!advDate || !amount || amount <= 0) {
+        showModalMsg(advanceMsg, "Lütfen geçerli tarih ve tutar girin.", "error");
+        return;
+      }
+
+      updateAdvanceBtn.disabled = true;
+      updateAdvanceBtn.textContent = "Güncelleniyor...";
+
+      try {
+        await updateDoc(doc(db, "users", currentUser.uid, "advances", editingAdvanceId), {
+          date: advDate,
+          amount: Math.round(amount)
+        });
+        closeAdvanceModal();
+      } catch {
+        showModalMsg(advanceMsg, "Tutar güncellenirken bir hata oluştu.", "error");
+      } finally {
+        updateAdvanceBtn.disabled = false;
+        updateAdvanceBtn.textContent = "Tutarı Güncelle";
+      }
+    });
+
+    // Profil Fotoğrafı Yükleme
     function compressAvatarImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -2002,9 +2201,7 @@
       });
     }
 
-    choosePhotoBtn.addEventListener("click", () => {
-      photoFileInput.click();
-    });
+    choosePhotoBtn.addEventListener("click", () => photoFileInput.click());
 
     photoFileInput.addEventListener("change", async () => {
       const file = photoFileInput.files && photoFileInput.files[0];
@@ -2012,11 +2209,11 @@
       if (!file || !currentUser) return;
 
       if (!file.type.startsWith("image/")) {
-        showProfileMsg("Lütfen geçerli bir resim dosyası seçin.", "error");
+        showModalMsg(profileMsg, "Lütfen geçerli bir resim dosyası seçin.", "error");
         return;
       }
 
-      clearProfileMsg();
+      clearModalMsg(profileMsg);
       choosePhotoBtn.disabled = true;
       choosePhotoBtn.textContent = "Yükleniyor...";
 
@@ -2029,9 +2226,9 @@
         }, { merge: true });
         currentPhotoUrl = dataUrl;
         renderProfileUI();
-        showProfileMsg("Profil fotoğrafınız güncellendi.", "success");
+        showModalMsg(profileMsg, "Profil fotoğrafınız güncellendi.", "success");
       } catch {
-        showProfileMsg("Fotoğraf kaydedilirken bir hata oluştu.", "error");
+        showModalMsg(profileMsg, "Fotoğraf kaydedilirken bir hata oluştu.", "error");
       } finally {
         choosePhotoBtn.disabled = false;
         choosePhotoBtn.textContent = "Fotoğraf Seç";
@@ -2040,7 +2237,7 @@
 
     removePhotoBtn.addEventListener("click", async () => {
       if (!currentUser) return;
-      clearProfileMsg();
+      clearModalMsg(profileMsg);
       removePhotoBtn.disabled = true;
       try {
         await setDoc(doc(db, "users", currentUser.uid, "profile", "info"), {
@@ -2049,9 +2246,9 @@
         }, { merge: true });
         currentPhotoUrl = "";
         renderProfileUI();
-        showProfileMsg("Profil fotoğrafınız kaldırıldı.", "success");
+        showModalMsg(profileMsg, "Profil fotoğrafınız kaldırıldı.", "success");
       } catch {
-        showProfileMsg("Fotoğraf kaldırılırken bir hata oluştu.", "error");
+        showModalMsg(profileMsg, "Fotoğraf kaldırılırken bir hata oluştu.", "error");
       } finally {
         removePhotoBtn.disabled = false;
       }
@@ -2059,23 +2256,23 @@
 
     saveUsernameBtn.addEventListener("click", async () => {
       if (!currentUser || saveUsernameBtn.disabled) return;
-      clearProfileMsg();
+      clearModalMsg(profileMsg);
 
       const newName = profileNewUsername.value.trim();
       const curPass = profileUsernamePass.value;
 
       if (newName.length < 2) {
-        showProfileMsg("Kullanıcı adı en az 2 karakter olmalıdır.", "error");
+        showModalMsg(profileMsg, "Kullanıcı adı en az 2 karakter olmalıdır.", "error");
         return;
       }
 
       if (newName === currentDisplayName) {
-        showProfileMsg("Yeni kullanıcı adı mevcut kullanıcı adınızla aynı.", "error");
+        showModalMsg(profileMsg, "Yeni kullanıcı adı mevcut kullanıcı adınızla aynı.", "error");
         return;
       }
 
       if (!curPass) {
-        showProfileMsg("Değişikliği onaylamak için mevcut şifrenizi girin.", "error");
+        showModalMsg(profileMsg, "Değişikliği onaylamak için mevcut şifrenizi girin.", "error");
         return;
       }
 
@@ -2097,19 +2294,18 @@
           updatedAt: Date.now()
         }, { merge: true });
 
-        saveLocalPassword(currentUser.uid, curPass);
         currentDisplayName = newName;
         renderProfileUI();
-        showProfileMsg("Kullanıcı adınız güncellendi. Bundan sonra yeni kullanıcı adınızla giriş yapabilirsiniz.", "success");
+        showModalMsg(profileMsg, "Kullanıcı adınız güncellendi. Bundan sonra yeni kullanıcı adınızla giriş yapabilirsiniz.", "success");
       } catch (err) {
         if (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {
-          showProfileMsg("Mevcut şifreniz hatalı.", "error");
+          showModalMsg(profileMsg, "Mevcut şifreniz hatalı.", "error");
         } else if (err.code === "auth/email-already-in-use") {
-          showProfileMsg("Bu kullanıcı adı zaten başka bir hesapta kullanılıyor.", "error");
+          showModalMsg(profileMsg, "Bu kullanıcı adı zaten başka bir hesapta kullanılıyor.", "error");
         } else if (err.code === "auth/operation-not-allowed") {
-          showProfileMsg("Kullanıcı adı değişikliği için Firebase Authentication > Settings > User actions bölümünden 'Email enumeration protection' ayarını kapatın.", "error");
+          showModalMsg(profileMsg, "Kullanıcı adı değişikliği için Firebase Authentication > Settings > User actions bölümünden 'Email enumeration protection' ayarını kapatın.", "error");
         } else {
-          showProfileMsg("Kullanıcı adı güncellenirken bir hata oluştu.", "error");
+          showModalMsg(profileMsg, "Kullanıcı adı güncellenirken bir hata oluştu.", "error");
         }
       } finally {
         saveUsernameBtn.disabled = false;
@@ -2119,24 +2315,24 @@
 
     savePasswordBtn.addEventListener("click", async () => {
       if (!currentUser || savePasswordBtn.disabled) return;
-      clearProfileMsg();
+      clearModalMsg(profileMsg);
 
       const curPass = profileCurrentPass.value;
       const newPass = profileNewPass.value;
       const cfmPass = profileConfirmPass.value;
 
       if (!curPass) {
-        showProfileMsg("Mevcut şifrenizi girin.", "error");
+        showModalMsg(profileMsg, "Mevcut şifrenizi girin.", "error");
         return;
       }
 
       if (newPass.length < 6) {
-        showProfileMsg("Yeni şifre en az 6 karakter olmalıdır.", "error");
+        showModalMsg(profileMsg, "Yeni şifre en az 6 karakter olmalıdır.", "error");
         return;
       }
 
       if (newPass !== cfmPass) {
-        showProfileMsg("Yeni şifreler birbiriyle uyuşmuyor.", "error");
+        showModalMsg(profileMsg, "Yeni şifreler birbiriyle uyuşmuyor.", "error");
         return;
       }
 
@@ -2148,19 +2344,19 @@
         await reauthenticateWithCredential(currentUser, credential);
         await updatePassword(currentUser, newPass);
 
-        saveLocalPassword(currentUser.uid, newPass);
+        saveLocalPass(newPass);
         profileUsernamePass.value = newPass;
         profileCurrentPass.value = newPass;
         profileNewPass.value = "";
         profileConfirmPass.value = "";
-        showProfileMsg("Şifreniz başarıyla değiştirildi.", "success");
+        showModalMsg(profileMsg, "Şifreniz başarıyla değiştirildi.", "success");
       } catch (err) {
         if (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {
-          showProfileMsg("Mevcut şifreniz hatalı.", "error");
+          showModalMsg(profileMsg, "Mevcut şifreniz hatalı.", "error");
         } else if (err.code === "auth/weak-password") {
-          showProfileMsg("Yeni şifre en az 6 karakter olmalıdır.", "error");
+          showModalMsg(profileMsg, "Yeni şifre en az 6 karakter olmalıdır.", "error");
         } else {
-          showProfileMsg("Şifre değiştirilirken bir hata oluştu.", "error");
+          showModalMsg(profileMsg, "Şifre değiştirilirken bir hata oluştu.", "error");
         }
       } finally {
         savePasswordBtn.disabled = false;
@@ -2168,7 +2364,6 @@
       }
     });
 
-    // Hata mesajları ve Auth akışı
     function showAuthError(msg) {
       authError.textContent = msg;
       authError.style.display = "block";
@@ -2254,8 +2449,8 @@
         if (authMode === "register") {
           pendingDisplayName = rawName;
           const cred = await createUserWithEmailAndPassword(auth, internalEmail, rawPass);
-          saveLocalPassword(cred.user.uid, rawPass);
           await updateProfile(cred.user, { displayName: rawName });
+          saveLocalPass(rawPass);
           currentDisplayName = rawName;
           renderProfileUI();
           await setDoc(doc(db, "users", cred.user.uid, "profile", "info"), {
@@ -2264,8 +2459,8 @@
           }, { merge: true });
         } else {
           pendingDisplayName = rawName;
-          const cred = await signInWithEmailAndPassword(auth, internalEmail, rawPass);
-          saveLocalPassword(cred.user.uid, rawPass);
+          await signInWithEmailAndPassword(auth, internalEmail, rawPass);
+          saveLocalPass(rawPass);
         }
       } catch (err) {
         pendingDisplayName = "";
@@ -2288,9 +2483,8 @@
 
     logoutBtn.addEventListener("click", async () => {
       try {
-        const uidToClear = currentUser ? currentUser.uid : null;
         closeProfileModal();
-        closeAdvanceModal();
+        clearLocalPass();
         if (unsubscribeShifts) {
           unsubscribeShifts();
           unsubscribeShifts = null;
@@ -2303,7 +2497,6 @@
           unsubscribeProfile();
           unsubscribeProfile = null;
         }
-        clearLocalPassword(uidToClear);
         await signOut(auth);
       } catch {
         showAppError("Çıkış yapılırken bir hata oluştu.");
@@ -2332,13 +2525,15 @@
         currentPhotoUrl = "";
         entries = [];
         advances = [];
-        editingShiftId = null;
+        editingId = null;
         editingAdvanceId = null;
         pendingDisplayName = "";
+        missedDayDismissed = false;
         authUsername.value = "";
         authPassword.value = "";
         closeProfileModal();
         closeAdvanceModal();
+        closeNotifModal();
         setAuthMode("login");
         appContainer.style.display = "none";
         authWrapper.style.display = "flex";
@@ -2350,11 +2545,14 @@
       currentDisplayName = getFallbackDisplayName(user);
       currentPhotoUrl = "";
       renderProfileUI();
+      renderNotifTriggerUI();
 
       const now = new Date();
       currentYear = now.getFullYear();
       currentMonth = now.getMonth();
       dateInput.value = getLocalTodayISO();
+      if (rangeStartDateInput) rangeStartDateInput.value = getLocalMonthStartISO();
+      if (rangeEndDateInput) rangeEndDateInput.value = getLocalTodayISO();
       resetForm();
 
       authWrapper.style.display = "none";
@@ -2367,11 +2565,12 @@
         (snap) => {
           if (snap.exists()) {
             const data = snap.data();
-            if (data.displayName) {
-              currentDisplayName = data.displayName;
-            }
+            if (data.displayName) currentDisplayName = data.displayName;
             currentPhotoUrl = data.photoDataUrl || "";
+            notifSettings.enabled = Boolean(data.notifEnabled);
+            notifSettings.shift = data.notifShift === "evening" ? "evening" : "morning";
             renderProfileUI();
+            renderNotifTriggerUI();
           }
         },
         () => {}
@@ -2382,17 +2581,14 @@
         shiftsRef,
         (snapshot) => {
           clearAppError();
-          entries = snapshot.docs.map((d) => ({
-            id: d.id,
-            ...d.data()
-          }));
+          entries = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
           renderAll();
         },
         (err) => {
           if (err.code === "permission-denied") {
             showAppError("Veritabanı erişim izni reddedildi. Firestore kurallarının yayınlandığından emin olun.");
           } else {
-            showAppError("Mesai verileri yüklenirken bir bağlantı hatası oluştu.");
+            showAppError("Veriler yüklenirken bir bağlantı hatası oluştu.");
           }
         }
       );
@@ -2401,17 +2597,13 @@
       unsubscribeAdvances = onSnapshot(
         advancesRef,
         (snapshot) => {
-          advances = snapshot.docs.map((d) => ({
-            id: d.id,
-            ...d.data()
-          }));
+          advances = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
           renderAll();
         },
         () => {}
       );
     });
 
-    // Saat ve Süre Hesaplama
     function populateHalfHourOptions() {
       const options = [];
       for (let h = 0; h < 24; h++) {
@@ -2443,520 +2635,85 @@
       return Math.round((endH - startH) * 10) / 10;
     }
 
+    function formatHours(val) {
+      const clean = Math.round(val * 10) / 10;
+      return `${Number.isInteger(clean) ? clean : clean.toFixed(1)} saat`;
+    }
+
+    function formatDateTR(isoDate) {
+      if (!isoDate || !isoDate.includes("-")) return isoDate || "";
+      const [y, m, d] = isoDate.split("-");
+      return `${d}.${m}.${y}`;
+    }
+
     function updateDailyPreview() {
       const baseHrs = calcHours(startSelect.value, endSelect.value);
-      const isDouble = holidayMultiplierBox.style.display !== "none" && doubleShiftCheck.checked;
-      if (isDouble) {
-        const totalHrs = Math.round(baseHrs * 2 * 10) / 10;
-        const baseText = Number.isInteger(baseHrs) ? baseHrs : baseHrs.toFixed(1);
-        dailyDurationText.textContent = `${formatHours(totalHrs)} (${baseText} × 2x)`;
-      } else {
-        dailyDurationText.textContent = formatHours(baseHrs);
-      }
+      const is2x = holidayBox.classList.contains("visible") && holiday2xCheck.checked;
+      const finalHrs = is2x ? Math.round(baseHrs * 2 * 10) / 10 : baseHrs;
+      dailyDurationText.textContent = is2x ? `${formatHours(finalHrs)} (2x)` : formatHours(finalHrs);
     }
 
-    // Tüm Aylar Toplamı & Tarih Aralığı Hesaplaması
-    function renderAllTimeAndRange() {
-      const validShifts = entries.filter(
-        item => item.date && Number(item.hours || 0) > 0
-      );
-
-      const grandTotalHours = Math.round(
-        validShifts.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
-      ) / 10;
-
-      const distinctMonths = new Set(validShifts.map(item => item.date.slice(0, 7)));
-
-      allTimeTotalHoursEl.textContent = formatHours(grandTotalHours);
-      allTimeMetaEl.textContent = `Toplam ${validShifts.length} kayıt • ${distinctMonths.size} farklı ay`;
-
-      const startVal = rangeStartDateInput.value;
-      const endVal = rangeEndDateInput.value;
-
-      if (!startVal || !endVal) {
-        rangeWarningEl.style.display = "none";
-        rangeResultBoxEl.style.display = "flex";
-        rangeResultMetaEl.textContent = "0 kayıt";
-        rangeResultHoursEl.textContent = "0 saat";
+    // Unutulan Gün Uyarısı (Sadece Hafta İçi)
+    function updateMissedDayBanner() {
+      if (missedDayDismissed || !currentUser) {
+        missedDayBanner.style.display = "none";
         return;
       }
 
-      if (startVal > endVal) {
-        rangeWarningEl.textContent = "Başlangıç tarihi, bitiş tarihinden sonra olamaz.";
-        rangeWarningEl.style.display = "block";
-        rangeResultBoxEl.style.display = "none";
+      const todayISO = getLocalTodayISO();
+      const todayDow = getDayOfWeekFromISO(todayISO);
+      // Cumartesi (6) veya Pazar (0) ise uyarı gösterme
+      if (todayDow === 0 || todayDow === 6) {
+        missedDayBanner.style.display = "none";
         return;
       }
 
-      rangeWarningEl.style.display = "none";
-      rangeResultBoxEl.style.display = "flex";
-
-      const rangeShifts = validShifts.filter(
-        item => item.date >= startVal && item.date <= endVal
-      );
-
-      const rangeTotalHours = Math.round(
-        rangeShifts.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
-      ) / 10;
-
-      rangeResultMetaEl.textContent = `${rangeShifts.length} kayıt`;
-      rangeResultHoursEl.textContent = formatHours(rangeTotalHours);
-
-      updateExportScopeUI();
-    }
-
-    // Döküm ve Çıktı (Özeti Kopyala & PDF İndir / Yazdır)
-    function toSafeFilenameSlug(str) {
-      return str
-        .replace(/ğ/g, "g").replace(/Ğ/g, "G")
-        .replace(/ü/g, "u").replace(/Ü/g, "U")
-        .replace(/ş/g, "s").replace(/Ş/g, "S")
-        .replace(/ı/g, "i").replace(/İ/g, "I")
-        .replace(/ö/g, "o").replace(/Ö/g, "O")
-        .replace(/ç/g, "c").replace(/Ç/g, "C")
-        .replace(/[^a-zA-Z0-9_-]+/g, "_");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function showExportFeedback(msg, type) {
-      if (exportFeedbackTimer) {
-        clearTimeout(exportFeedbackTimer);
-      }
-      exportFeedback.textContent = msg;
-      exportFeedback.className = `export-feedback ${type}`;
-      exportFeedbackTimer = setTimeout(() => {
-        exportFeedback.textContent = "";
-        exportFeedback.className = "export-feedback";
-      }, 2500);
-    }
-
-    function updateExportScopeUI() {
-      const monthLabel = `${TR_MONTHS[currentMonth]} ${currentYear}`;
-      scopeMonthBtn.textContent = `Seçili Ay (${monthLabel})`;
-      scopeRangeBtn.textContent = "Tarih Aralığı";
-
-      if (exportScope === "month") {
-        scopeMonthBtn.classList.add("active");
-        scopeRangeBtn.classList.remove("active");
-        exportScopeInfo.textContent = `Döküm kapsamı: ${monthLabel} ayı mesai ve avans kayıtları`;
-      } else {
-        scopeRangeBtn.classList.add("active");
-        scopeMonthBtn.classList.remove("active");
-        const s = rangeStartDateInput.value;
-        const e = rangeEndDateInput.value;
-        if (s && e && s <= e) {
-          exportScopeInfo.textContent = `Döküm kapsamı: ${formatDateTR(s)} – ${formatDateTR(e)} tarih aralığı`;
-        } else {
-          exportScopeInfo.textContent = "Yukarıdaki Belirli Tarih Aralığı bölümünden geçerli bir başlangıç ve bitiş tarihi seçin.";
-        }
-      }
-    }
-
-    function getExportData() {
-      let periodLabel = "";
-      let fileSlug = "";
-      let filteredShifts = [];
-      let filteredAdvances = [];
-
-      if (exportScope === "month") {
-        const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-`;
-        periodLabel = `${TR_MONTHS[currentMonth]} ${currentYear}`;
-        fileSlug = toSafeFilenameSlug(`Mesai_Defteri_${TR_MONTHS[currentMonth]}_${currentYear}`);
-
-        filteredShifts = entries
-          .filter(item => item.date && item.date.startsWith(prefix) && Number(item.hours || 0) > 0)
-          .sort((a, b) => a.date.localeCompare(b.date));
-
-        filteredAdvances = advances
-          .filter(item => item.date && item.date.startsWith(prefix) && Number(item.amount || 0) > 0)
-          .sort((a, b) => {
-            const cmp = a.date.localeCompare(b.date);
-            return cmp !== 0 ? cmp : (a.time || "").localeCompare(b.time || "");
-          });
-      } else {
-        const startVal = rangeStartDateInput.value;
-        const endVal = rangeEndDateInput.value;
-        if (!startVal || !endVal || startVal > endVal) {
-          return { error: "Lütfen yukarıdaki tarih aralığı alanından geçerli bir başlangıç ve bitiş tarihi seçin." };
-        }
-        periodLabel = `${formatDateTR(startVal)} – ${formatDateTR(endVal)}`;
-        fileSlug = toSafeFilenameSlug(`Mesai_Defteri_${startVal}_${endVal}`);
-
-        filteredShifts = entries
-          .filter(item => item.date && Number(item.hours || 0) > 0 && item.date >= startVal && item.date <= endVal)
-          .sort((a, b) => a.date.localeCompare(b.date));
-
-        filteredAdvances = advances
-          .filter(item => item.date && Number(item.amount || 0) > 0 && item.date >= startVal && item.date <= endVal)
-          .sort((a, b) => {
-            const cmp = a.date.localeCompare(b.date);
-            return cmp !== 0 ? cmp : (a.time || "").localeCompare(b.time || "");
-          });
-      }
-
-      const totalHours = Math.round(
-        filteredShifts.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
-      ) / 10;
-
-      const totalAdvance = Math.round(
-        filteredAdvances.reduce((sum, item) => sum + Number(item.amount || 0), 0) * 100
-      ) / 100;
-
-      return {
-        userName: currentDisplayName || "Kullanıcı",
-        periodLabel,
-        fileSlug,
-        shifts: filteredShifts,
-        advances: filteredAdvances,
-        totalHours,
-        totalAdvance
-      };
-    }
-
-    function buildSummaryText(data) {
-      const lines = [];
-      lines.push("MESAİ DEFTERİ ÖZETİ");
-      lines.push(`Kullanıcı: ${data.userName}`);
-      lines.push(`Dönem: ${data.periodLabel}`);
-      lines.push("");
-
-      lines.push("--- MESAİ KAYITLARI ---");
-      if (data.shifts.length === 0) {
-        lines.push("Bu dönem için mesai kaydı bulunmuyor.");
-      } else {
-        data.shifts.forEach((item) => {
-          const dayAdv = Math.round(
-            data.advances
-              .filter(a => a.date === item.date)
-              .reduce((s, a) => s + Number(a.amount || 0), 0) * 100
-          ) / 100;
-          const multTag = item.multiplier === 2 ? " [2x]" : "";
-          const advTag = dayAdv > 0 ? ` | Avans: ${formatTL(dayAdv)}` : "";
-          lines.push(`${formatDateTR(item.date)} | ${item.start} - ${item.end} | ${formatHours(item.hours)}${multTag}${advTag}`);
-        });
-      }
-
-      if (data.advances.length > 0) {
-        lines.push("");
-        lines.push("--- İÇERİDEN ALINAN PARALAR ---");
-        data.advances.forEach((adv) => {
-          const timePart = adv.time ? ` (${adv.time})` : "";
-          lines.push(`${formatDateTR(adv.date)}${timePart} | ${formatTL(adv.amount)}`);
-        });
-      }
-
-      lines.push("");
-      lines.push("--- GENEL TOPLAM ---");
-      lines.push(`Toplam Mesai Saati: ${formatHours(data.totalHours)}`);
-      lines.push(`Toplam Kayıt: ${data.shifts.length} vardiya`);
-      lines.push(`Toplam İçeriden Alınan Para: ${formatTL(data.totalAdvance)}`);
-
-      return lines.join("\n");
-    }
-
-    function copyTextToClipboard(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.left = "-9999px";
-      ta.style.top = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      let ok = false;
-      try {
-        ok = document.execCommand("copy");
-      } catch {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-      return ok;
-    }
-
-    function printOrSavePdf(data) {
-      const nowStr = `${formatDateTR(getLocalTodayISO())} ${getCurrentClockTime()}`;
-
-      const shiftRowsHtml = data.shifts.length === 0
-        ? `<tr><td colspan="5" style="text-align:center;color:#666;padding:14px;">Bu dönem için mesai kaydı bulunmuyor.</td></tr>`
-        : data.shifts.map((item) => {
-            const dayAdv = Math.round(
-              data.advances
-                .filter(a => a.date === item.date)
-                .reduce((s, a) => s + Number(a.amount || 0), 0) * 100
-            ) / 100;
-            const multText = item.multiplier === 2 ? "2x" : "1x";
-            return `
-              <tr>
-                <td>${escapeHtml(formatDateTR(item.date))}</td>
-                <td>${escapeHtml(item.start)} – ${escapeHtml(item.end)}</td>
-                <td style="text-align:center;">${multText}</td>
-                <td style="text-align:right;font-weight:600;">${escapeHtml(formatHours(item.hours))}</td>
-                <td style="text-align:right;">${dayAdv > 0 ? escapeHtml(formatTL(dayAdv)) : "–"}</td>
-              </tr>
-            `;
-          }).join("");
-
-      const advanceSectionHtml = data.advances.length === 0
-        ? ""
-        : `
-          <h2>İçeriden Alınan Paralar / Avanslar</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Tarih</th>
-                <th>Saat</th>
-                <th style="text-align:right;">Tutar</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${data.advances.map((adv) => `
-                <tr>
-                  <td>${escapeHtml(formatDateTR(adv.date))}</td>
-                  <td>${escapeHtml(adv.time || "–")}</td>
-                  <td style="text-align:right;font-weight:600;">${escapeHtml(formatTL(adv.amount))}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        `;
-
-      const reportHtml = `<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <title>${escapeHtml(data.fileSlug)}</title>
-  <style>
-    @page { size: A4; margin: 14mm; }
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color: #111827;
-      background: #ffffff;
-      margin: 0;
-      padding: 0;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    .report-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 2px solid #111827;
-      padding-bottom: 10px;
-      margin-bottom: 16px;
-    }
-    .report-header h1 {
-      margin: 0 0 4px 0;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-    }
-    .report-meta {
-      font-size: 11px;
-      color: #4b5563;
-      text-align: right;
-    }
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .summary-item {
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      padding: 10px 12px;
-      background: #f9fafb;
-    }
-    .summary-item .lbl {
-      font-size: 10px;
-      text-transform: uppercase;
-      color: #6b7280;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .summary-item .val {
-      font-size: 15px;
-      font-weight: 800;
-      color: #111827;
-    }
-    h2 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #374151;
-      margin: 16px 0 8px 0;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 14px;
-    }
-    th, td {
-      border: 1px solid #d1d5db;
-      padding: 7px 9px;
-      text-align: left;
-    }
-    th {
-      background: #f3f4f6;
-      font-weight: 700;
-      font-size: 11px;
-      color: #1f2937;
-    }
-    .sign-footer {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      margin-top: 36px;
-      page-break-inside: avoid;
-    }
-    .sign-box {
-      border-top: 1px solid #6b7280;
-      padding-top: 6px;
-      font-size: 11px;
-      color: #374151;
-      text-align: center;
-    }
-  </style>
-</head>
-<body>
-  <div class="report-header">
-    <div>
-      <h1>Mesai Defteri — Dönemlik Döküm</h1>
-      <div><strong>Kullanıcı:</strong> ${escapeHtml(data.userName)} &nbsp;|&nbsp; <strong>Dönem:</strong> ${escapeHtml(data.periodLabel)}</div>
-    </div>
-    <div class="report-meta">
-      <div><strong>Oluşturma Tarihi:</strong></div>
-      <div>${escapeHtml(nowStr)}</div>
-    </div>
-  </div>
-
-  <div class="summary-grid">
-    <div class="summary-item">
-      <div class="lbl">Toplam Mesai Saati</div>
-      <div class="val">${escapeHtml(formatHours(data.totalHours))}</div>
-    </div>
-    <div class="summary-item">
-      <div class="lbl">Toplam Vardiya</div>
-      <div class="val">${data.shifts.length} kayıt</div>
-    </div>
-    <div class="summary-item">
-      <div class="lbl">Toplam Alınan Avans</div>
-      <div class="val">${escapeHtml(formatTL(data.totalAdvance))}</div>
-    </div>
-  </div>
-
-  <h2>Mesai Kayıtları</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Tarih</th>
-        <th>Vardiya</th>
-        <th style="text-align:center;">Çarpan</th>
-        <th style="text-align:right;">Süre</th>
-        <th style="text-align:right;">Günlük Avans</th>
-      </tr>
-    </thead>
-    <tbody>
-      ${shiftRowsHtml}
-    </tbody>
-  </table>
-
-  ${advanceSectionHtml}
-
-  <div class="sign-footer">
-    <div class="sign-box">Çalışan İmza / Tarih</div>
-    <div class="sign-box">İşveren / Yetkili İmza</div>
-  </div>
-</body>
-</html>`;
-
-      const prevTitle = document.title;
-      document.title = data.fileSlug;
-
-      const iframe = document.createElement("iframe");
-      iframe.style.position = "fixed";
-      iframe.style.right = "0";
-      iframe.style.bottom = "0";
-      iframe.style.width = "0";
-      iframe.style.height = "0";
-      iframe.style.border = "0";
-      document.body.appendChild(iframe);
-
-      const docRef = iframe.contentWindow.document;
-      docRef.open();
-      docRef.write(reportHtml);
-      docRef.close();
-
-      setTimeout(() => {
-        try {
-          iframe.contentWindow.focus();
-          iframe.contentWindow.print();
-        } catch {
-          showExportFeedback("Yazdırma penceresi açılamadı.", "error");
-        } finally {
-          setTimeout(() => {
-            document.title = prevTitle;
-            if (iframe.parentNode) {
-              iframe.parentNode.removeChild(iframe);
-            }
-          }, 1000);
-        }
-      }, 250);
-    }
-
-    scopeMonthBtn.addEventListener("click", () => {
-      exportScope = "month";
-      updateExportScopeUI();
-    });
-
-    scopeRangeBtn.addEventListener("click", () => {
-      exportScope = "range";
-      updateExportScopeUI();
-    });
-
-    copySummaryBtn.addEventListener("click", () => {
-      const data = getExportData();
-      if (data.error) {
-        showExportFeedback(data.error, "error");
+      const yesterdayISO = shiftISODate(todayISO, -1);
+      const yesterdayDow = getDayOfWeekFromISO(yesterdayISO);
+      // Dün hafta sonu ise uyarı gösterme
+      if (yesterdayDow === 0 || yesterdayDow === 6) {
+        missedDayBanner.style.display = "none";
         return;
       }
-      const text = buildSummaryText(data);
-      const copied = copyTextToClipboard(text);
-      if (copied) {
-        showExportFeedback("Panoya Kopyalandı ✓", "success");
-      } else {
-        showExportFeedback("Panoya kopyalama başarısız oldu.", "error");
-      }
+
+      const hasYesterdayShift = entries.some(item => item.date === yesterdayISO);
+      missedDayBanner.style.display = hasYesterdayShift ? "none" : "flex";
+    }
+
+    addYesterdayBtn.addEventListener("click", () => {
+      const yesterdayISO = shiftISODate(getLocalTodayISO(), -1);
+      dateInput.value = yesterdayISO;
+      updateHolidayBox(false);
+      shiftForm.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
-    printPdfBtn.addEventListener("click", () => {
-      const data = getExportData();
-      if (data.error) {
-        showExportFeedback(data.error, "error");
-        return;
-      }
-      printOrSavePdf(data);
+    dismissMissedDayBtn.addEventListener("click", () => {
+      missedDayDismissed = true;
+      missedDayBanner.style.display = "none";
     });
 
-    // Ana Render Fonksiyonu
     function renderAll() {
       monthTitleEl.textContent = `${TR_MONTHS[currentMonth]} ${currentYear}`;
       const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-`;
 
-      // Seçili ayın geçerli mesai kayıtları
-      const monthShifts = entries
-        .filter(item => item.date && item.date.startsWith(prefix) && Number(item.hours || 0) > 0)
+      // Aylık mesailer
+      const monthEntries = entries
+        .filter(item => item.date && item.date.startsWith(prefix))
         .sort((a, b) => a.date.localeCompare(b.date));
 
+      // Aylık avanslar
+      const monthAdvances = advances
+        .filter(item => item.date && item.date.startsWith(prefix))
+        .sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || 0) - (b.createdAt || 0));
+
+      // Tarihe göre toplam avans haritası (mesai satırında turuncu göstermek için)
+      const advanceByDate = {};
+      monthAdvances.forEach((adv) => {
+        advanceByDate[adv.date] = (advanceByDate[adv.date] || 0) + Number(adv.amount || 0);
+      });
+
       const totalHours = Math.round(
-        monthShifts.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
+        monthEntries.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
       ) / 10;
 
       totalHoursText.textContent = formatHours(totalHours);
@@ -2982,35 +2739,26 @@
       }
 
       // Mesai Listesi
-      entryCountText.textContent = `${monthShifts.length} kayıt`;
-
-      if (monthShifts.length === 0) {
+      entryCountText.textContent = `${monthEntries.length} kayıt`;
+      if (monthEntries.length === 0) {
         entryListEl.innerHTML = `<div class="empty-state">${TR_MONTHS[currentMonth]} ${currentYear} için henüz mesai kaydı girilmemiş.</div>`;
       } else {
-        entryListEl.innerHTML = monthShifts
+        const shownAdvanceDate = new Set();
+        entryListEl.innerHTML = monthEntries
           .map(item => {
-            // Aynı tarihte alınan toplam avans tutarı
-            const dateAdvanceTotal = Math.round(
-              advances
-                .filter(adv => adv.date === item.date)
-                .reduce((sum, adv) => sum + Number(adv.amount || 0), 0) * 100
-            ) / 100;
-
-            const advHtml = dateAdvanceTotal > 0
-              ? `<span class="entry-advance">${formatTL(dateAdvanceTotal)}</span>`
-              : "";
-
-            const badge2xHtml = item.multiplier === 2
-              ? `<span class="badge-2x" title="${item.holidayName || "2x Resmi Tatil Mesaisi"}">2x</span>`
-              : "";
-
+            const badge2x = item.isHoliday2x ? `<span class="badge-2x">2x</span>` : "";
+            let advHtml = "";
+            if (advanceByDate[item.date] && !shownAdvanceDate.has(item.date)) {
+              shownAdvanceDate.add(item.date);
+              advHtml = `<span class="entry-advance">${formatTL(advanceByDate[item.date])}</span>`;
+            }
             return `
               <div class="entry-item">
                 <div class="entry-main">
                   <span class="entry-date">${formatDateTR(item.date)}</span>
                   <span class="entry-range">${item.start} – ${item.end}</span>
                   <span class="entry-duration">${formatHours(item.hours)}</span>
-                  ${badge2xHtml}
+                  ${badge2x}
                   ${advHtml}
                 </div>
                 <div class="entry-actions">
@@ -3023,44 +2771,223 @@
           .join("");
       }
 
-      // İçeriden Alınan Para ve Borçlarım Listesi (seçili ay)
-      const monthAdvances = advances
-        .filter(item => item.date && item.date.startsWith(prefix) && Number(item.amount || 0) > 0)
-        .sort((a, b) => {
-          const dateCmp = a.date.localeCompare(b.date);
-          if (dateCmp !== 0) return dateCmp;
-          return (a.time || "").localeCompare(b.time || "");
-        });
-
-      const monthAdvanceTotal = Math.round(
-        monthAdvances.reduce((sum, item) => sum + Number(item.amount || 0), 0) * 100
-      ) / 100;
-
-      advanceTotalText.textContent = `Toplam: ${formatTL(monthAdvanceTotal)}`;
+      // İçeriden Alınan Para ve Borçlarım Listesi
+      const totalAdvances = monthAdvances.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      advanceMonthTotalText.textContent = `Toplam: ${formatTL(totalAdvances)}`;
 
       if (monthAdvances.length === 0) {
-        advanceListEl.innerHTML = `<div class="empty-state">${TR_MONTHS[currentMonth]} ${currentYear} için içeriden alınan para kaydı bulunmuyor.</div>`;
+        advanceListEl.innerHTML = `<div class="empty-state">${TR_MONTHS[currentMonth]} ${currentYear} için içeriden alınan para kaydı yok.</div>`;
       } else {
         advanceListEl.innerHTML = monthAdvances
           .map(item => `
             <div class="entry-item">
               <div class="entry-main">
                 <span class="entry-date">${formatDateTR(item.date)}</span>
-                <span class="advance-time">${item.time || ""}</span>
-                <span class="advance-amount-val">${formatTL(item.amount)}</span>
+                <span class="entry-range">${item.time || ""}</span>
+                <span class="entry-advance">${formatTL(item.amount)}</span>
               </div>
               <div class="entry-actions">
-                <button type="button" class="icon-btn" data-action="edit-advance" data-id="${item.id}">Düzenle</button>
-                <button type="button" class="icon-btn del" data-action="delete-advance" data-id="${item.id}">Sil</button>
+                <button type="button" class="icon-btn" data-adv-action="edit" data-id="${item.id}">Düzenle</button>
+                <button type="button" class="icon-btn del" data-adv-action="delete" data-id="${item.id}">Sil</button>
               </div>
             </div>
           `)
           .join("");
       }
 
-      // En alt kart: Tüm aylar ve tarih aralığı
+      updateMissedDayBanner();
       renderAllTimeAndRange();
     }
+
+    function updateExportScopeUI() {
+      if (exportScope === "month") {
+        exportScopeMonthBtn.classList.add("active");
+        exportScopeRangeBtn.classList.remove("active");
+        exportScopeHint.textContent = `Çıktı kapsamı: ${TR_MONTHS[currentMonth]} ${currentYear} (Seçili Ay)`;
+      } else {
+        exportScopeRangeBtn.classList.add("active");
+        exportScopeMonthBtn.classList.remove("active");
+        const s = rangeStartDateInput ? rangeStartDateInput.value : "";
+        const e = rangeEndDateInput ? rangeEndDateInput.value : "";
+        exportScopeHint.textContent = s && e
+          ? `Çıktı kapsamı: ${formatDateTR(s)} – ${formatDateTR(e)} (Tarih Aralığı)`
+          : "Çıktı kapsamı: Yukarıdan başlangıç ve bitiş tarihi seçin.";
+      }
+    }
+
+    function renderAllTimeAndRange() {
+      const validShifts = entries.filter(item => item.date && Number(item.hours || 0) > 0);
+      const grandTotalHours = Math.round(
+        validShifts.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
+      ) / 10;
+      const distinctMonths = new Set(validShifts.map(item => item.date.slice(0, 7)));
+
+      if (allTimeTotalHoursEl) {
+        allTimeTotalHoursEl.textContent = formatHours(grandTotalHours);
+      }
+      if (allTimeMetaEl) {
+        allTimeMetaEl.textContent = `Toplam ${validShifts.length} kayıt • ${distinctMonths.size} farklı ay`;
+      }
+
+      const startVal = rangeStartDateInput ? rangeStartDateInput.value : "";
+      const endVal = rangeEndDateInput ? rangeEndDateInput.value : "";
+
+      if (!startVal || !endVal) {
+        if (rangeWarningEl) rangeWarningEl.style.display = "none";
+        if (rangeResultBoxEl) rangeResultBoxEl.style.display = "flex";
+        if (rangeResultMetaEl) rangeResultMetaEl.textContent = "0 kayıt";
+        if (rangeResultHoursEl) rangeResultHoursEl.textContent = "0 saat";
+        updateExportScopeUI();
+        return;
+      }
+
+      if (startVal > endVal) {
+        if (rangeWarningEl) {
+          rangeWarningEl.textContent = "Başlangıç tarihi, bitiş tarihinden sonra olamaz.";
+          rangeWarningEl.style.display = "block";
+        }
+        if (rangeResultBoxEl) rangeResultBoxEl.style.display = "none";
+        updateExportScopeUI();
+        return;
+      }
+
+      if (rangeWarningEl) rangeWarningEl.style.display = "none";
+      if (rangeResultBoxEl) rangeResultBoxEl.style.display = "flex";
+
+      const rangeShifts = validShifts.filter(item => item.date >= startVal && item.date <= endVal);
+      const rangeTotalHours = Math.round(
+        rangeShifts.reduce((sum, item) => sum + Number(item.hours || 0), 0) * 10
+      ) / 10;
+
+      if (rangeResultMetaEl) rangeResultMetaEl.textContent = `${rangeShifts.length} kayıt`;
+      if (rangeResultHoursEl) rangeResultHoursEl.textContent = formatHours(rangeTotalHours);
+
+      updateExportScopeUI();
+    }
+
+    exportScopeMonthBtn.addEventListener("click", () => {
+      exportScope = "month";
+      updateExportScopeUI();
+    });
+
+    exportScopeRangeBtn.addEventListener("click", () => {
+      exportScope = "range";
+      updateExportScopeUI();
+    });
+
+    exportPdfBtn.addEventListener("click", () => {
+      let periodTitle = "";
+      let filteredShifts = [];
+      let filteredAdvances = [];
+
+      if (exportScope === "month") {
+        periodTitle = `${TR_MONTHS[currentMonth]} ${currentYear}`;
+        const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-`;
+        filteredShifts = entries
+          .filter(i => i.date && i.date.startsWith(prefix))
+          .sort((a, b) => a.date.localeCompare(b.date));
+        filteredAdvances = advances
+          .filter(i => i.date && i.date.startsWith(prefix))
+          .sort((a, b) => a.date.localeCompare(b.date));
+      } else {
+        const s = rangeStartDateInput ? rangeStartDateInput.value : "";
+        const e = rangeEndDateInput ? rangeEndDateInput.value : "";
+        if (!s || !e || s > e) {
+          showAppError("PDF çıktısı için geçerli bir başlangıç ve bitiş tarihi seçin.");
+          return;
+        }
+        clearAppError();
+        periodTitle = `${formatDateTR(s)} – ${formatDateTR(e)}`;
+        filteredShifts = entries
+          .filter(i => i.date && i.date >= s && i.date <= e)
+          .sort((a, b) => a.date.localeCompare(b.date));
+        filteredAdvances = advances
+          .filter(i => i.date && i.date >= s && i.date <= e)
+          .sort((a, b) => a.date.localeCompare(b.date));
+      }
+
+      const totalHrs = Math.round(
+        filteredShifts.reduce((sum, i) => sum + Number(i.hours || 0), 0) * 10
+      ) / 10;
+      const totalAdv = filteredAdvances.reduce((sum, i) => sum + Number(i.amount || 0), 0);
+
+      const shiftRows = filteredShifts.length
+        ? filteredShifts.map((s, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${formatDateTR(s.date)}</td>
+              <td>${s.start} – ${s.end}</td>
+              <td>${formatHours(s.hours)}${s.isHoliday2x ? " (2x)" : ""}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="4" style="text-align:center;color:#666;">Bu dönemde mesai kaydı bulunmuyor.</td></tr>`;
+
+      const advRows = filteredAdvances.length
+        ? filteredAdvances.map((a, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${formatDateTR(a.date)}</td>
+              <td>${a.time || "-"}</td>
+              <td>${formatTL(a.amount)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="4" style="text-align:center;color:#666;">Bu dönemde alınan avans kaydı bulunmuyor.</td></tr>`;
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        showAppError("PDF penceresi açılamadı. Tarayıcı açılır pencere engelleyicisini kontrol edin.");
+        return;
+      }
+
+      win.document.write(`<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mesai Dökümü - ${periodTitle}</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111; padding: 28px; max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .meta { font-size: 13px; color: #444; margin-bottom: 18px; }
+    .summary { display: flex; gap: 16px; margin-bottom: 20px; }
+    .sum-box { flex: 1; border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; }
+    .sum-label { font-size: 12px; color: #555; }
+    .sum-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin: 18px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 7px 10px; text-align: left; }
+    th { background: #f3f4f6; font-weight: 600; }
+    .signatures { display: flex; justify-content: space-between; margin-top: 42px; padding-top: 12px; }
+    .sig-box { width: 42%; text-align: center; font-size: 13px; }
+    .sig-line { border-top: 1px solid #333; margin-top: 38px; padding-top: 6px; }
+    @media print { body { padding: 10px; } }
+  </style>
+</head>
+<body>
+  <h1>Mesai Defteri — Döküm Raporu</h1>
+  <div class="meta">Personel: <strong>${currentDisplayName}</strong> &nbsp;|&nbsp; Dönem: <strong>${periodTitle}</strong> &nbsp;|&nbsp; Tarih: ${formatDateTR(getLocalTodayISO())}</div>
+  <div class="summary">
+    <div class="sum-box"><div class="sum-label">Toplam Mesai Saati</div><div class="sum-val">${formatHours(totalHrs)} (${filteredShifts.length} gün)</div></div>
+    <div class="sum-box"><div class="sum-label">Toplam Alınan Avans</div><div class="sum-val">${formatTL(totalAdv)}</div></div>
+  </div>
+  <h2>Mesai Kayıtları</h2>
+  <table>
+    <thead><tr><th>#</th><th>Tarih</th><th>Vardiya</th><th>Süre</th></tr></thead>
+    <tbody>${shiftRows}</tbody>
+  </table>
+  <h2>İçeriden Alınan Para / Avanslar</h2>
+  <table>
+    <thead><tr><th>#</th><th>Tarih</th><th>Saat</th><th>Tutar</th></tr></thead>
+    <tbody>${advRows}</tbody>
+  </table>
+  <div class="signatures">
+    <div class="sig-box"><div class="sig-line">Personel İmza (${currentDisplayName})</div></div>
+    <div class="sig-box"><div class="sig-line">Yetkili / Onay İmza</div></div>
+  </div>
+  <script>window.onload = function() { window.print(); };<\/script>
+</body>
+</html>`);
+      win.document.close();
+    });
 
     // Mesai Listesi Düzenle / Sil
     entryListEl.addEventListener("click", async (e) => {
@@ -3073,26 +3000,22 @@
       if (action === "edit") {
         const target = entries.find(item => item.id === id);
         if (!target) return;
-        editingShiftId = id;
+        editingId = id;
         dateInput.value = target.date;
-        startSelect.value = target.start || "10:30";
-        endSelect.value = target.end || "18:30";
-        formTitle.textContent = "MESAİ KAYDINI DÜZENLE";
+        startSelect.value = target.start;
+        endSelect.value = target.end;
+        updateHolidayBox(true);
+        holiday2xCheck.checked = Boolean(target.isHoliday2x);
+        formTitle.textContent = "Mesai Kaydını Düzenle";
         saveBtn.textContent = "Güncelle";
         cancelEditBtn.style.display = "inline-block";
-        updateHolidayBox(false);
-        if (target.multiplier === 2 && holidayMultiplierBox.style.display !== "none") {
-          doubleShiftCheck.checked = true;
-        }
         updateDailyPreview();
         shiftForm.scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (action === "delete") {
         btn.disabled = true;
         try {
           await deleteDoc(doc(db, "users", currentUser.uid, "shifts", id));
-          if (editingShiftId === id) {
-            resetForm();
-          }
+          if (editingId === id) resetForm();
         } catch {
           btn.disabled = false;
           showAppError("Kayıt silinirken bir hata oluştu.");
@@ -3100,35 +3023,35 @@
       }
     });
 
-    // İçeriden Alınan Para Listesi Düzenle / Sil
+    // Avans Listesi Düzenle / Sil
     advanceListEl.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-action]");
+      const btn = e.target.closest("button[data-adv-action]");
       if (!btn || !currentUser) return;
 
-      const action = btn.dataset.action;
+      const action = btn.dataset.advAction;
       const id = btn.dataset.id;
 
-      if (action === "edit-advance") {
-        openAdvanceModalForEdit(id);
-      } else if (action === "delete-advance") {
+      if (action === "edit") {
+        const target = advances.find(item => item.id === id);
+        if (target) openAdvanceModal(target);
+      } else if (action === "delete") {
         btn.disabled = true;
         try {
           await deleteDoc(doc(db, "users", currentUser.uid, "advances", id));
         } catch {
           btn.disabled = false;
-          showAppError("İçeriden alınan para kaydı silinirken bir hata oluştu.");
+          showAppError("Avans kaydı silinirken bir hata oluştu.");
         }
       }
     });
 
     function resetForm() {
-      editingShiftId = null;
-      formTitle.textContent = "GÜNLÜK MESAİ EKLE";
+      editingId = null;
+      formTitle.textContent = "Günlük Mesai Ekle";
       saveBtn.textContent = "Kaydet";
       cancelEditBtn.style.display = "none";
       startSelect.value = "10:30";
       endSelect.value = "18:30";
-      doubleShiftCheck.checked = false;
       updateHolidayBox(false);
     }
 
@@ -3142,26 +3065,21 @@
       if (!dateVal) return;
 
       const baseHours = calcHours(startVal, endVal);
-      const holidayInfo = getEligibleHoliday(dateVal);
-      const isDouble = Boolean(holidayInfo && doubleShiftCheck.checked);
-      const multiplier = isDouble ? 2 : 1;
-      const hoursVal = Math.round(baseHours * multiplier * 10) / 10;
-      const holidayName = isDouble ? holidayInfo.name : "";
+      const is2x = holidayBox.classList.contains("visible") && holiday2xCheck.checked;
+      const hoursVal = is2x ? Math.round(baseHours * 2 * 10) / 10 : baseHours;
 
       clearAppError();
       saveBtn.disabled = true;
-      saveBtn.textContent = editingShiftId ? "Güncelleniyor..." : "Kaydediliyor...";
+      saveBtn.textContent = editingId ? "Güncelleniyor..." : "Kaydediliyor...";
 
       try {
-        if (editingShiftId) {
-          await updateDoc(doc(db, "users", currentUser.uid, "shifts", editingShiftId), {
+        if (editingId) {
+          await updateDoc(doc(db, "users", currentUser.uid, "shifts", editingId), {
             date: dateVal,
             start: startVal,
             end: endVal,
             hours: hoursVal,
-            baseHours: baseHours,
-            multiplier: multiplier,
-            holidayName: holidayName
+            isHoliday2x: is2x
           });
         } else {
           await addDoc(collection(db, "users", currentUser.uid, "shifts"), {
@@ -3169,9 +3087,7 @@
             start: startVal,
             end: endVal,
             hours: hoursVal,
-            baseHours: baseHours,
-            multiplier: multiplier,
-            holidayName: holidayName,
+            isHoliday2x: is2x,
             createdAt: Date.now()
           });
         }
@@ -3186,11 +3102,25 @@
         showAppError("Kayıt buluta gönderilemedi. Bağlantınızı veya Firestore kurallarını kontrol edin.");
       } finally {
         saveBtn.disabled = false;
-        saveBtn.textContent = editingShiftId ? "Güncelle" : "Kaydet";
+        saveBtn.textContent = editingId ? "Güncelle" : "Kaydet";
       }
     });
 
     cancelEditBtn.addEventListener("click", resetForm);
+
+    // Tarih İleri / Geri Ok Butonları
+    prevDateBtn.addEventListener("click", () => {
+      dateInput.value = shiftISODate(dateInput.value, -1);
+      updateHolidayBox(false);
+    });
+
+    nextDateBtn.addEventListener("click", () => {
+      dateInput.value = shiftISODate(dateInput.value, 1);
+      updateHolidayBox(false);
+    });
+
+    dateInput.addEventListener("change", () => updateHolidayBox(false));
+    holiday2xCheck.addEventListener("change", updateDailyPreview);
 
     document.getElementById("presetMorning").addEventListener("click", () => {
       startSelect.value = "10:30";
@@ -3206,8 +3136,6 @@
 
     startSelect.addEventListener("change", updateDailyPreview);
     endSelect.addEventListener("change", updateDailyPreview);
-    dateInput.addEventListener("change", () => updateHolidayBox(false));
-    doubleShiftCheck.addEventListener("change", updateDailyPreview);
 
     document.getElementById("prevMonthBtn").addEventListener("click", () => {
       currentMonth--;
@@ -3227,13 +3155,17 @@
       renderAll();
     });
 
-    rangeStartDateInput.addEventListener("change", renderAllTimeAndRange);
-    rangeEndDateInput.addEventListener("change", renderAllTimeAndRange);
+    if (rangeStartDateInput) {
+      rangeStartDateInput.addEventListener("change", renderAllTimeAndRange);
+    }
+    if (rangeEndDateInput) {
+      rangeEndDateInput.addEventListener("change", renderAllTimeAndRange);
+    }
 
     populateHalfHourOptions();
     dateInput.value = getLocalTodayISO();
-    rangeStartDateInput.value = getLocalMonthStartISO();
-    rangeEndDateInput.value = getLocalTodayISO();
+    if (rangeStartDateInput) rangeStartDateInput.value = getLocalMonthStartISO();
+    if (rangeEndDateInput) rangeEndDateInput.value = getLocalTodayISO();
     updateHolidayBox(false);
   </script>
 </body>
